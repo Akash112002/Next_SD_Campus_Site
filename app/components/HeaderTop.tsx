@@ -124,6 +124,35 @@ export default function HeaderTop() {
           </div>
         </div>
       </div>
+
+      {/* Explore Courses Section */}
+      <div className="container mx-auto max-w-6xl px-4 lg:px-0 mb-16">
+        <h4 className="text-2xl font-bold mb-6 text-gray-800">Explore Courses</h4>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          {[1, 2, 3, 4].map((course) => (
+            <div
+              key={course}
+              className="bg-white shadow-md rounded-xl p-4 flex flex-col justify-between"
+            >
+              <div className="h-40 bg-gray-200 rounded-lg mb-4 flex items-center justify-center">
+                {/* Placeholder for course image */}
+                <span className="text-gray-500 text-sm">Course Image {course}</span>
+              </div>
+              <button className="mt-auto bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded">
+                EXPLORE COURSES
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <button className="bg-gradient-to-r from-orange-400 to-yellow-400 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:from-orange-500 hover:to-yellow-500 transition duration-300">
+            Explore More Courses
+          </button>
+        </div>
+      </div>
     </>
   );
 }
+
