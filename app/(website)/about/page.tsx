@@ -1,12 +1,13 @@
 //Website Url: http://localhost:3000/about
 import React from 'react'
+import About from '@/components/home/About';
 
 function AboutPage() {
   return (
-    <div>
-      About US
-    </div>
+    <>
+      <About />
+    </>
   )
 }
 
-export default AboutPage
+export default AboutPage;

@@ -49,7 +49,7 @@ export default function HeaderTop() {
   return (
     <>
       {/* Navigation Bar */}
-      {/* <div className="bg-white shadow-md py-4 mb-6">
+      <div className="bg-white shadow-md py-4 mb-6">
         <div className="container mx-auto flex items-center justify-between px-4 lg:px-32">
           <div className="flex items-center gap-4">
             <img
@@ -106,10 +106,10 @@ export default function HeaderTop() {
             </button>
           </div>
         </div>
-      </div> */}
+      </div>
 
       {/* Slider Card */}
-      {/* <div className="container mx-auto max-w-6xl mb-10 px-4 lg:px-0">
+      <div className="container mx-auto max-w-6xl mb-10 px-4 lg:px-0">
         <div className="bg-white shadow-lg rounded-lg overflow-hidden">
           <div className="relative">
             {images.slice(0, 2).map((img, index) => (
@@ -143,7 +143,7 @@ export default function HeaderTop() {
             </button>
           </div>
         </div>
-      </div> */}
+      </div>
 
       {/* Explore Courses Section */}
       <div className="container mx-auto max-w-6xl px-4 lg:px-0 mb-16">
@@ -516,21 +516,15 @@ export default function HeaderTop() {
         </div>
       </div>
       {/* Final Frame Section */}
-<div className="w-full flex justify-center mt-20">
-  <div className="w-[1440px] h-[958px]">
-    <img
-      src="https://via.placeholder.com/1440x958" // Replace with your actual image URL
-      alt="Final Frame"
-      className="w-full h-full object-cover"
-    />
-  </div>
-</div>
-
-
-
-
-
-
+      <div className="w-full flex justify-center mt-20">
+        <div className="w-[1440px] h-[958px]">
+          <img
+            src="https://via.placeholder.com/1440x958" // Replace with your actual image URL
+            alt="Final Frame"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
     </>
   );
 }
