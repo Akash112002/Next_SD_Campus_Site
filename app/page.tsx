@@ -1,8 +1,6 @@
-import React from 'react'
-
-const page = () => {
-  return (
-    <div>Home page</div>
-  )
-}
-export default page;
+import React from "react";
+import Home from "@/components/Home";
+const HomePage = () => {
+  return <Home />;
+};
+export default HomePage;
