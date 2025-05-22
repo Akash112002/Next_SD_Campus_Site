@@ -25,8 +25,8 @@ export default function Navbar() {
     { name: "Free Study Material", href: "#" },
     { name: "Test Series", href: "#" },
     { name: "Blog", href: "#" },
-    { name: "Books", href: "#" },
-    { name: "18002", href: "#" },
+    { name: "About", href: "/about" },
+    { name: "contact-us", href: "/contact-us" },
   ];
 
   return (
