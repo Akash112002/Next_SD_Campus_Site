@@ -1,11 +1,7 @@
 "use client";
 import React from "react";
 
-import Footer from "@/components/home/Footer";
-// import HeaderTop from "@/components/home/HeaderTop";
-
 const About = () => {
-
   const advantages = [
     {
       title: " Batch Lectures & Notes from India ‘s best Educator",
@@ -41,8 +37,7 @@ const About = () => {
 
   return (
     <>
-    <div>
-
+      <div className="py-3">
         <div className="aboutus_wrapper">
           <div className="aboutus-container">
             {" "}
@@ -50,25 +45,34 @@ const About = () => {
               {" "}
               <h1>ABOUT US</h1>
             </div>
-            <p style={{ border: "1px solid #efefef" }}></p>
+            <hr className="border-1 border-gray-500"></hr>
             <div className="about-us-descrip">
               {" "}
               <p data-aos="fade-left">
-                SD Empire began its journey in 2018 with SD Publication and SD Campus offline centers, driven by a vision to transform education through academic excellence and holistic development. Dedicated to nurturing future leaders with integrity and dedication, SD Empire has grown into a beacon of hope for students across India.
+                SD Empire began its journey in 2018 with SD Publication and SD
+                Campus offline centers, driven by a vision to transform
+                education through academic excellence and holistic development.
+                Dedicated to nurturing future leaders with integrity and
+                dedication, SD Empire has grown into a beacon of hope for
+                students across India.
               </p>
               <p data-aos="fade-left">
-                In 2024, SD Campus expanded into the digital realm, breaking barriers of geography and accessibility. Supported by a passionate team of experts, SD Empire stands by its motto: "Our Efforts & Your Success" emphasizing the organization's commitment to every student's journey.
+                In 2024, SD Campus expanded into the digital realm, breaking
+                barriers of geography and accessibility. Supported by a
+                passionate team of experts, SD Empire stands by its motto: "Our
+                Efforts & Your Success" emphasizing the organization's
+                commitment to every student's journey.
               </p>
               <p data-aos="fade-left">
-                The place where unshakeable dedication and academic
-                achievement collide! Founded with the goal of revolutionising
-                the educational experience, we are proud of our outstanding
-                faculty and innovative approach to content that equips
-                students to succeed in any exam.
+                The place where unshakeable dedication and academic achievement
+                collide! Founded with the goal of revolutionising the
+                educational experience, we are proud of our outstanding faculty
+                and innovative approach to content that equips students to
+                succeed in any exam.
               </p>
             </div>
           </div>
-          
+
           <div className="aboutus-container" style={{ marginTop: "1rem" }}>
             {" "}
             <div className="about-us-title">
@@ -87,12 +91,9 @@ const About = () => {
             </div>
           </div>
         </div>
-      <Footer />
       </div>
     </>
   );
 };
 
 export default About;
-
-    
