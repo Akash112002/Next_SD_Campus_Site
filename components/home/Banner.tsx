@@ -23,7 +23,8 @@ import Image from "next/image";
 import SainikImg from "@/assets/images/home/sainik.png";
 import JNV from "@/assets/images/home/JNV.png";
 import Tuition from "@/assets/images/home/Tuition.png";
-
+import card1 from "@/assets/images/course-card/card1.png";
+import MobileWithMsg from "@/assets/images/course-card/Course-Features.png";
 
 export default function Banner() {
   const sliderImages = [
@@ -61,7 +62,7 @@ export default function Banner() {
       <h2 className="text-2xl py-2">Card Design</h2>
       <div className="grid grid-cols-4 gap-4 h-100">
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/sainik.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -85,7 +86,7 @@ export default function Banner() {
           </CardContent>
         </Card>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -109,12 +110,10 @@ export default function Banner() {
           </CardContent>
         </Card>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/JNV.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">
-              tuition Classes
-            </CardTitle>
+            <CardTitle className="text-xl">tuition Classes</CardTitle>
             <CardDescription>Class 4th to 10th</CardDescription>
           </CardHeader>
           <CardContent>
@@ -133,7 +132,7 @@ export default function Banner() {
           </CardContent>
         </Card>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/Tuition-')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -200,9 +199,29 @@ export default function Banner() {
                 </div>
               </CardContent>
             </Card>
+
+            <Card className={`hover:shadow-xl`}>
+              <CardContent>
+                <div className="flex flex-col text-center items-center align-middle">
+                  <Image src={card1} width={253} height={160} alt="Course" />
+                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className={`hover:shadow-xl`}>
+              <CardContent>
+                <div className="flex flex-col text-center items-center align-middle">
+                  <Image src={card1} width={253} height={160} alt="Course" />
+                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
-        <div></div>
+        <div className="w-1/2">
+          <Image src={MobileWithMsg} className="" alt="" />
+        </div>
       </div>
 
       <div className="py-3 flex gap-2"></div>
