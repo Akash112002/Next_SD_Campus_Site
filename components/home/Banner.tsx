@@ -21,8 +21,9 @@ import {
 
 import Image from "next/image";
 import SainikImg from "@/assets/images/home/sainik.png";
-import cardBgImage from "@/assets/images/home/card.png";
-import card1 from "@/assets/images/course-card/card1.png";
+import JNV from "@/assets/images/home/JNV.png";
+import Tuition from "@/assets/images/home/Tuition.png";
+
 
 export default function Banner() {
   const sliderImages = [
@@ -60,7 +61,7 @@ export default function Banner() {
       <h2 className="text-2xl py-2">Card Design</h2>
       <div className="grid grid-cols-4 gap-4 h-100">
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/sainik.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -88,7 +89,7 @@ export default function Banner() {
         >
           <CardHeader>
             <CardTitle className="text-xl">
-              Sainik Schools Entrance Exams(AISSEE)
+              Jawahar Navodaya Vidyalaya Exams
             </CardTitle>
             <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
@@ -108,19 +109,19 @@ export default function Banner() {
           </CardContent>
         </Card>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/JNV.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
-              Sainik Schools Entrance Exams(AISSEE)
+              tuition Classes
             </CardTitle>
-            <CardDescription>Class 6th & 9th</CardDescription>
+            <CardDescription>Class 4th to 10th</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col w-1/2 gap-2">
-              <Button>Class 6th </Button>
+              <Button>CBSE Board</Button>
               <Button className="" variant="secondary">
-                Class 9th{" "}
+                State Board{" "}
               </Button>
             </div>
 
@@ -132,19 +133,22 @@ export default function Banner() {
           </CardContent>
         </Card>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/Tuition-')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
-              Sainik Schools Entrance Exams(AISSEE)
+              Combo (Sainik, JNV, Tuition)Exams
             </CardTitle>
-            <CardDescription>Class 6th & 9th</CardDescription>
+            <CardDescription>All Exams Courses</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col w-1/2 gap-2">
-              <Button>Class 6th </Button>
+              <Button>SAINIK</Button>
               <Button className="" variant="secondary">
-                Class 9th{" "}
+                JNV{" "}
+              </Button>
+              <Button className="" variant="secondary">
+                TUITIONS{" "}
               </Button>
             </div>
 
