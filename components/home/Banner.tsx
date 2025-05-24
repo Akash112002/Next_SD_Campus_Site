@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/card";
 
 import Image from "next/image";
+import SainikImg from "@/assets/images/home/sainik.png";
+import cardBgImage from "@/assets/images/home/card.png";
 
 export default function Banner() {
   const sliderImages = [
@@ -54,9 +56,28 @@ export default function Banner() {
         <CarouselNext className="right-2" />
       </Carousel>
 
-      <h2>Card Design</h2>
-      <div className="py-3 flex gap-2">
-        <Card className="w-[350px] hover:shadow-xl">
+      <h2 className="text-2xl py-2">Card Design</h2>
+      <div className="grid grid-cols-4 gap-4 h-100">
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+        >
+          <CardHeader>
+            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardDescription>Class 6th & 9th</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-col w-1/2 gap-2">
+              <Button>Class 6th </Button>
+              <Button className="" variant="secondary">
+                Class 9th{" "}
+              </Button>
+            </div>
+            <div className="mt-25">
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="hover:shadow-xl">
           <CardHeader>
             <CardTitle>Create project</CardTitle>
             <CardDescription>
@@ -73,7 +94,7 @@ export default function Banner() {
             <Button>Deploy</Button>
           </CardFooter>
         </Card>
-        <Card className="w-[350px] hover:shadow-xl">
+        <Card className="hover:shadow-xl">
           <CardHeader>
             <CardTitle>Create project</CardTitle>
             <CardDescription>
@@ -90,7 +111,7 @@ export default function Banner() {
             <Button>Deploy</Button>
           </CardFooter>
         </Card>
-        <Card className="w-[350px] hover:shadow-xl">
+        <Card className="hover:shadow-xl">
           <CardHeader>
             <CardTitle>Create project</CardTitle>
             <CardDescription>
@@ -108,6 +129,7 @@ export default function Banner() {
           </CardFooter>
         </Card>
       </div>
+      <div className="py-3 flex gap-2"></div>
     </div>
   );
 }

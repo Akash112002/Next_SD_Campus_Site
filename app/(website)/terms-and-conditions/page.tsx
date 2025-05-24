@@ -2,7 +2,7 @@ import React from "react";
 
 function TermCondition() {
   return (
-    <div className="flex flex-col h-screen bg-gray-100 text-gray-600 px-5 py-3">
+    <div className="container flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-3">
       <h1 className="text-3xl font-bold">Terms & Conditions</h1>
       <hr className="border-1 border-gray-500"></hr>
       <h2 className="text-2xl font-bold py-2">Terms & Conditions</h2>
