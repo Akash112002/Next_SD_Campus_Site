@@ -72,62 +72,74 @@ export default function Banner() {
                 Class 9th{" "}
               </Button>
             </div>
+
             <div className="mt-25">
               <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
             </div>
           </CardContent>
         </Card>
-        <Card className="hover:shadow-xl">
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
-            <CardTitle>Create project</CardTitle>
-            <CardDescription>
-              Deploy your new project in one-click.
-            </CardDescription>
+            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
-            <form>
-              <div className="grid w-full items-center gap-4"></div>
-            </form>
+            <div className="flex flex-col w-1/2 gap-2">
+              <Button>Class 6th </Button>
+              <Button className="" variant="secondary">
+                Class 9th{" "}
+              </Button>
+            </div>
+
+            <div className="mt-25">
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+            </div>
           </CardContent>
-          <CardFooter className="flex justify-between">
-            <Button variant="outline">Cancel</Button>
-            <Button>Deploy</Button>
-          </CardFooter>
         </Card>
-        <Card className="hover:shadow-xl">
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
-            <CardTitle>Create project</CardTitle>
-            <CardDescription>
-              Deploy your new project in one-click.
-            </CardDescription>
+            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
-            <form>
-              <div className="grid w-full items-center gap-4"></div>
-            </form>
+            <div className="flex flex-col w-1/2 gap-2">
+              <Button>Class 6th </Button>
+              <Button className="" variant="secondary">
+                Class 9th{" "}
+              </Button>
+            </div>
+
+            <div className="mt-25">
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+            </div>
           </CardContent>
-          <CardFooter className="flex justify-between">
-            <Button variant="outline">Cancel</Button>
-            <Button>Deploy</Button>
-          </CardFooter>
         </Card>
-        <Card className="hover:shadow-xl">
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
-            <CardTitle>Create project</CardTitle>
-            <CardDescription>
-              Deploy your new project in one-click.
-            </CardDescription>
+            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
-            <form>
-              <div className="grid w-full items-center gap-4"></div>
-            </form>
+            <div className="flex flex-col w-1/2 gap-2">
+              <Button>Class 6th </Button>
+              <Button className="" variant="secondary">
+                Class 9th{" "}
+              </Button>
+            </div>
+
+            <div className="mt-25">
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+            </div>
           </CardContent>
-          <CardFooter className="flex justify-between">
-            <Button variant="outline">Cancel</Button>
-            <Button>Deploy</Button>
-          </CardFooter>
         </Card>
+
+        
       </div>
       <div className="py-3 flex gap-2"></div>
     </div>
