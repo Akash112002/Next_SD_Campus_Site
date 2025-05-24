@@ -55,9 +55,9 @@ body {
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #FF3D00;
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
+  --secondary: #D9D9D9;
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
@@ -82,7 +82,7 @@ body {
   --sidebar-ring: oklch(0.708 0 0);
   --footer-bg-color: #FFFDE9;
   --footer-text-color: #303030;
-
+  --button-bg-color:linear-gradient(272deg, #FF3D00 0.42%, #FA0 100%);
 }
 
 .dark {
@@ -131,5 +131,9 @@ body {
   p {
     padding-top: .25rem;
     padding-bottom: 1rem;
+  }
+
+  .bg-button{
+    background: linear-gradient(272deg, #FF3D00 0.42%, #FA0 100%) !important;
   }
 }

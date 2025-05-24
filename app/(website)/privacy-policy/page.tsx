@@ -2,7 +2,7 @@ import React from 'react'
 
 function PrivacyPolicy () {
   return (
-    <div className="flex flex-col h-screen bg-gray-100 text-gray-600 px-14 py-5">
+    <div className="flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-5">
         <h1 className="text-2xl font-bold">Privacy Policy</h1>
         <p>Last updated: May 2, 2024</p>
         <p>
