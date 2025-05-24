@@ -22,6 +22,7 @@ import {
 import Image from "next/image";
 import SainikImg from "@/assets/images/home/sainik.png";
 import cardBgImage from "@/assets/images/home/card.png";
+import card1 from "@/assets/images/course-card/card1.png";
 
 export default function Banner() {
   const sliderImages = [
@@ -62,7 +63,9 @@ export default function Banner() {
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardTitle className="text-xl">
+              Sainik Schools Entrance Exams(AISSEE)
+            </CardTitle>
             <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
@@ -74,7 +77,9 @@ export default function Banner() {
             </div>
 
             <div className="mt-25">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+                Explore Courses
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -82,7 +87,9 @@ export default function Banner() {
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardTitle className="text-xl">
+              Sainik Schools Entrance Exams(AISSEE)
+            </CardTitle>
             <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
@@ -94,7 +101,9 @@ export default function Banner() {
             </div>
 
             <div className="mt-25">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+                Explore Courses
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -102,7 +111,9 @@ export default function Banner() {
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardTitle className="text-xl">
+              Sainik Schools Entrance Exams(AISSEE)
+            </CardTitle>
             <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
@@ -114,7 +125,9 @@ export default function Banner() {
             </div>
 
             <div className="mt-25">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+                Explore Courses
+              </Button>
             </div>
           </CardContent>
         </Card>
@@ -122,7 +135,9 @@ export default function Banner() {
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">Sainik Schools Entrance Exams(AISSEE)</CardTitle>
+            <CardTitle className="text-xl">
+              Sainik Schools Entrance Exams(AISSEE)
+            </CardTitle>
             <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent>
@@ -134,13 +149,58 @@ export default function Banner() {
             </div>
 
             <div className="mt-25">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">Explore Courses</Button>
+              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+                Explore Courses
+              </Button>
             </div>
           </CardContent>
         </Card>
-
-        
       </div>
+
+      <h2 className="text-2xl py-2">Course Features</h2>
+      <div className="flex flex-row">
+        <div className="w-1/2">
+          <div className="grid grid-cols-2 gap-4 h-1/2">
+            <Card className={`hover:shadow-xl`}>
+              <CardContent>
+                <div className="flex flex-col text-center items-center align-middle">
+                  <Image src={card1} width={253} height={160} alt="Course" />
+                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className={`hover:shadow-xl`}>
+              <CardContent>
+                <div className="flex flex-col text-center items-center align-middle">
+                  <Image src={card1} width={253} height={160} alt="Course" />
+                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className={`hover:shadow-xl`}>
+              <CardContent>
+                <div className="flex flex-col text-center items-center align-middle">
+                  <Image src={card1} width={253} height={160} alt="Course" />
+                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className={`hover:shadow-xl`}>
+              <CardContent>
+                <div className="flex flex-col text-center items-center align-middle">
+                  <Image src={card1} width={253} height={160} alt="Course" />
+                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+        <div></div>
+      </div>
+
       <div className="py-3 flex gap-2"></div>
     </div>
   );
