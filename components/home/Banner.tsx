@@ -25,6 +25,11 @@ import JNV from "@/assets/images/home/JNV.png";
 import Tuition from "@/assets/images/home/Tuition.png";
 import card1 from "@/assets/images/course-card/card1.png";
 import MobileWithMsg from "@/assets/images/course-card/Course-Features.png";
+import exploreNow from "@/assets/images/home/explore-now.png";
+import headingUnderline from "@/assets/images/home/heading-underline.png";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import QueryForm from "@/assets/images/home/query--form.png";
 
 export default function Banner() {
   const sliderImages = [
@@ -59,8 +64,18 @@ export default function Banner() {
         <CarouselNext className="right-2" />
       </Carousel>
 
-      <h2 className="text-2xl py-2">Card Design</h2>
-      <div className="grid grid-cols-4 gap-4 h-100">
+      <div className="flex flex-row py-4">
+        {" "}
+        <span>
+          <Image src={exploreNow} alt="" />
+        </span>
+        <span>
+          <h1 className="text-2xl py-2 -ml-2">
+            Explore <span className="text-primary">courses</span>
+          </h1>
+        </span>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <Card
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
@@ -160,71 +175,126 @@ export default function Banner() {
         </Card>
       </div>
 
-      <h2 className="text-2xl py-2">Course Features</h2>
-      <div className="flex flex-row">
-        <div className="w-1/2">
-          <div className="grid grid-cols-2 gap-4 h-1/2">
-            <Card className={`hover:shadow-xl`}>
-              <CardContent>
-                <div className="flex flex-col text-center items-center align-middle">
-                  <Image src={card1} width={253} height={160} alt="Course" />
-                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
-                </div>
-              </CardContent>
-            </Card>
+      <div className="flex flex-row gap-2 text-2xl py-5">
+        Course
+        <span className="flex flex-col">
+          <span>Features</span>
+          <span>
+            <Image
+              src={headingUnderline}
+              width={100}
+              height={100}
+              alt="Course"
+            />
+          </span>
+        </span>
+      </div>
 
-            <Card className={`hover:shadow-xl`}>
-              <CardContent>
-                <div className="flex flex-col text-center items-center align-middle">
-                  <Image src={card1} width={253} height={160} alt="Course" />
-                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`hover:shadow-xl`}>
-              <CardContent>
-                <div className="flex flex-col text-center items-center align-middle">
-                  <Image src={card1} width={253} height={160} alt="Course" />
-                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`hover:shadow-xl`}>
-              <CardContent>
-                <div className="flex flex-col text-center items-center align-middle">
-                  <Image src={card1} width={253} height={160} alt="Course" />
-                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`hover:shadow-xl`}>
-              <CardContent>
-                <div className="flex flex-col text-center items-center align-middle">
-                  <Image src={card1} width={253} height={160} alt="Course" />
-                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={`hover:shadow-xl`}>
-              <CardContent>
-                <div className="flex flex-col text-center items-center align-middle">
-                  <Image src={card1} width={253} height={160} alt="Course" />
-                  <p className="text-xl font-bold">Mock Tests & Quizzes</p>
-                </div>
-              </CardContent>
-            </Card>
+      <div className="flex flex-col lg:flex-row w-full gap-6">
+        <div className="w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {Array(6)
+              .fill(0)
+              .map((_, index) => (
+                <Card
+                  key={index}
+                  className="hover:shadow-xl transition-shadow h-full"
+                >
+                  <CardContent className="p-4 flex flex-col items-center text-center h-full">
+                    <div className="mb-4">
+                      <Image
+                        src={card1}
+                        width={200}
+                        height={130}
+                        alt="Feature"
+                        className="w-full max-w-[253px] h-auto"
+                      />
+                    </div>
+                    <p className="text-lg font-bold">Mock Tests & Quizzes</p>
+                  </CardContent>
+                </Card>
+              ))}
           </div>
         </div>
-        <div className="w-1/2">
-          <Image src={MobileWithMsg} className="" alt="" />
+        <div className="w-full lg:w-1/2 flex justify-center items-start">
+          <div className="relative w-full max-w-[400px] lg:max-w-[500px] aspect-[9/16]">
+            <Image
+              src={MobileWithMsg}
+              alt="Mobile Features"
+              fill
+              className="object-contain"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
         </div>
       </div>
 
-      <div className="py-3 flex gap-2"></div>
+      <div className="flex flex-col lg:flex-row gap-8 items-center bg-(--footer-bg-color)">
+       <div className="w-full p-10">
+         <div className={`flex flex-col gap-6`}>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-2xl">Login</CardTitle>
+              <CardDescription>
+                Enter your email below to login to your account
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form>
+                <div className="flex flex-col gap-6">
+                  <div className="grid gap-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="m@example.com"
+                      required
+                    />
+                  </div>
+                  <div className="grid gap-2">
+                    <div className="flex items-center">
+                      <Label htmlFor="password">Password</Label>
+                      <a
+                        href="#"
+                        className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                      >
+                        Forgot your password?
+                      </a>
+                    </div>
+                    <Input id="password" type="password" required />
+                  </div>
+                  <Button type="submit" className="w-full">
+                    Login
+                  </Button>
+                  <Button variant="outline" className="w-full">
+                    Login with Google
+                  </Button>
+                </div>
+                <div className="mt-4 text-center text-sm">
+                  Don&apos;t have an account?{" "}
+                  <a href="#" className="underline underline-offset-4">
+                    Sign up
+                  </a>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+       </div>
+
+        {/* Image Section */}
+        <div className="w-full lg:w-1/2 flex justify-center">
+          <div className="relative aspect-square w-full max-w-[450px]">
+            <Image
+              src={QueryForm}
+              alt="Happy students learning"
+              fill
+              className="object-contain"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
