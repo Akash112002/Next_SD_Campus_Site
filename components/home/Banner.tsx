@@ -230,57 +230,57 @@ export default function Banner() {
       </div>
 
       <div className="flex flex-col lg:flex-row gap-8 items-center bg-(--footer-bg-color)">
-       <div className="w-full p-10">
-         <div className={`flex flex-col gap-6`}>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">Login</CardTitle>
-              <CardDescription>
-                Enter your email below to login to your account
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form>
-                <div className="flex flex-col gap-6">
-                  <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="m@example.com"
-                      required
-                    />
-                  </div>
-                  <div className="grid gap-2">
-                    <div className="flex items-center">
-                      <Label htmlFor="password">Password</Label>
-                      <a
-                        href="#"
-                        className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                      >
-                        Forgot your password?
-                      </a>
+        <div className="w-full p-10">
+          <div className={`flex flex-col gap-6`}>
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl">Login</CardTitle>
+                <CardDescription>
+                  Enter your email below to login to your account
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form>
+                  <div className="flex flex-col gap-6">
+                    <div className="grid gap-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="m@example.com"
+                        required
+                      />
                     </div>
-                    <Input id="password" type="password" required />
+                    <div className="grid gap-2">
+                      <div className="flex items-center">
+                        <Label htmlFor="password">Password</Label>
+                        <a
+                          href="#"
+                          className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                        >
+                          Forgot your password?
+                        </a>
+                      </div>
+                      <Input id="password" type="password" required />
+                    </div>
+                    <Button type="submit" className="w-full">
+                      Login
+                    </Button>
+                    <Button variant="outline" className="w-full">
+                      Login with Google
+                    </Button>
                   </div>
-                  <Button type="submit" className="w-full">
-                    Login
-                  </Button>
-                  <Button variant="outline" className="w-full">
-                    Login with Google
-                  </Button>
-                </div>
-                <div className="mt-4 text-center text-sm">
-                  Don&apos;t have an account?{" "}
-                  <a href="#" className="underline underline-offset-4">
-                    Sign up
-                  </a>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
+                  <div className="mt-4 text-center text-sm">
+                    Don&apos;t have an account?{" "}
+                    <a href="#" className="underline underline-offset-4">
+                      Sign up
+                    </a>
+                  </div>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
         </div>
-       </div>
 
         {/* Image Section */}
         <div className="w-full lg:w-1/2 flex justify-center">
@@ -294,7 +294,152 @@ export default function Banner() {
             />
           </div>
         </div>
+
+      </div>
+      <div className="flex flex-row py-4">
+        <h1 className="text-2xl py-2 -ml-2">
+          Study Resources for<span className="text-primary"> Exam Preparation</span>
+        </h1>
+      </div>
+
+      {/* {Books Sections} */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+        >
+
+          <div className="mt-25">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Buy Now
+            </Button>
+          </div>
+
+        </Card>
+
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+        >
+
+          <div className="mt-25">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Buy Now
+            </Button>
+          </div>
+
+        </Card>
+
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+        >
+
+          <div className="mt-25">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Buy Now
+            </Button>
+          </div>
+
+        </Card>
+
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+        >
+
+          <div className="mt-25">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Buy Now
+            </Button>
+          </div>
+
+        </Card>
+
+      </div>
+
+      <div className="flex flex-raw py-4">
+        <h1 className="text-2xl py-2 -ml-2">
+          Inspired students. <span className="text-primary">Inspired results</span>
+        </h1>
+      </div>
+      <div>
+        <p>Giving wings to a millions dreams,
+          a million more to go</p>
+      </div>
+
+      {/* Rest banner will put here */}
+
+      {/* {Educator section} */}
+
+      <div className="flex flex-col lg:flex-row gap-8 items-center bg-(--footer-bg-color)">
+        <div className="w-full p-10">
+          <div className="flex flex-row gap-2 text-2xl py-5">
+            India's top
+            <span className="flex flex-col">
+              <span className="text-primary font-bold">Educators</span>
+              <span>
+                <Image
+                  src={headingUnderline}
+                  width={100}
+                  height={100}
+                  alt="Course"
+                />
+              </span>
+              <span>
+                <Image
+                  src={headingUnderline}
+                  width={100}
+                  height={100}
+                  alt="Course"
+                />
+              </span>
+            </span>
+            To learn from
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+            <Card
+              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+            >
+              <CardContent>
+                <div className="mt-25">
+                  <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+                    Explore Courses
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+            <Card
+              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+            >
+            </Card>
+            <Card
+              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+            >
+            </Card>
+            <Card
+              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+            >
+            </Card>
+            <Card
+              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+            >
+            </Card>
+
+          </div>
+
+        </div>
       </div>
     </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   );
 }
