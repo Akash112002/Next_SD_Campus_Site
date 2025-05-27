@@ -29,7 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
-        <main className="flex-grow container mx-auto px-4">
+        <main className="flex-grow container mx-auto">
           <Header />
           {children}
           <Footer />
