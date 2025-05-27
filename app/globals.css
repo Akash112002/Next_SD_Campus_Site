@@ -128,11 +128,6 @@ body {
     @apply bg-background text-foreground;
   }
 
-  p {
-    padding-top: .25rem;
-    padding-bottom: 1rem;
-  }
-
   .bg-button{
     background: linear-gradient(272deg, #FF3D00 0.42%, #FA0 100%) !important;
   }

@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-
+import "@/assets/css/common.css"
 const About = () => {
   const advantages = [
     {
@@ -37,7 +37,7 @@ const About = () => {
 
   return (
     <>
-      <div className="py-3">
+      <div className="py-3 px-3">
         <div className="aboutus_wrapper">
           <div className="aboutus-container">
             {" "}

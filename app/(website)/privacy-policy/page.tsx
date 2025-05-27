@@ -1,5 +1,5 @@
 import React from 'react'
-
+import "@/assets/css/common.css"
 function PrivacyPolicy () {
   return (
     <div className="flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-5">

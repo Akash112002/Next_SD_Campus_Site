@@ -1,5 +1,5 @@
 import React from "react";
-
+import "@/assets/css/common.css"
 function TermCondition() {
   return (
     <div className="container flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-3">
