@@ -1,0 +1,120 @@
+import React from "react";
+import Image from "next/image";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
+import Sachin from "@/assets/images/home/teachers/sachin.png";
+import Sanjay from "@/assets/images/home/teachers/sanjay.png";
+import Mannu from "@/assets/images/home/teachers/mannu.png";
+import Juhi from "@/assets/images/home/teachers/juhi.png";
+import Amit from "@/assets/images/home/teachers/amit.png";
+import headingUnderline from "@/assets/images/home/heading-underline.png";
+import { SpanButton } from "../ui/spanBtn";
+const EducatorsSection = () => {
+  const educators = [
+    {
+      id: 1,
+      name: "Sanjay Sir",
+      qualification: "M.Sc. (CSB, M University, Kanpur)",
+      image: Sanjay,
+      experience: 4,
+    },
+    {
+      id: 2,
+      name: "Sechin Sir",
+      qualification: "M.Sc. (CSB, M University, Kanpur)",
+      image: Sachin,
+      experience: 4,
+    },
+    {
+      id: 3,
+      name: "Juhi Ma'am",
+      qualification: "M.Sc. (CSB, M University, Kanpur)",
+      image: Juhi,
+      experience: 4,
+    },
+    {
+      id: 4,
+      name: "Mannu Sir",
+      qualification: "M.Sc. (CSB, M University, Kanpur)",
+      image: Mannu,
+      experience: 4,
+    },
+    {
+      id: 5,
+      name: "Amit Sir",
+      qualification: "M.Sc. (CSB, M University, Kanpur)",
+      image: Amit,
+      experience: 4,
+    },
+  ];
+  return (
+    <section className="py-12 px-10 bg-(--buttery-white)">
+      <h2 className="flex flex-row gap-2 text-3xl py-5 font-semibold">
+        India's top
+        <span className="flex flex-col">
+          <span className="text-primary ">Educators</span>
+          <span>
+            <Image
+              src={headingUnderline}
+              width={100}
+              height={100}
+              alt="Course"
+            />
+          </span>
+          <span>
+            <Image
+              src={headingUnderline}
+              width={100}
+              height={100}
+              alt="Course"
+            />
+          </span>
+        </span>
+        To learn from
+      </h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        {educators.map((educator) => (
+          <Card
+            key={educator.id}
+            className="hover:shadow-xl transition-shadow h-full p-0"
+          >
+            <CardContent
+              className="p-4 flex flex-col items-center text-center h-full"
+              style={{
+                background:
+                  "linear-gradient(180deg, #fef9e6 0%, #fef9e6 30%, white 30%, white 100%)",
+              }}
+            >
+              <div className="mb-4 w-full">
+                <Image
+                  src={educator.image}
+                  width={200}
+                  height={200}
+                  alt={educator.name}
+                  className="w-full max-w-[200px] h-auto  mx-auto"
+                />
+              </div>
+            </CardContent>
+            <CardFooter className="p-5 flex flex-col items-center justify-center text-center text-white bg-black">
+              <SpanButton
+                className="bg-white hover:bg-white text-black rounded-full"
+                variant="default"
+              >{`${educator.experience}+ Years Exp.`}</SpanButton>
+              <h3 className="text-lg font-bold">{educator.name}</h3>
+              <p className="text-sm mt-1 font-medium">
+                {educator.qualification}
+              </p>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+    </section>
+  );
+};
+
+export default EducatorsSection;
