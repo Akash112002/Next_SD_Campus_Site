@@ -1,10 +1,37 @@
-import axios from "axios";
+import axios from 'axios';
 
-const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://your-api-url.com",
+// Create an Axios instance
+const axiosInstance = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // Set your API base URL from environment variables
   headers: {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
   },
 });
 
-export default api;
+// Add a request interceptor to include the authentication token
+axiosInstance.interceptors.request.use(
+  (config) => {
+    // Retrieve the token from wherever it's stored (e.g., localStorage, cookies, etc.)
+    // const token = localStorage.getItem('authToken'); // Replace with your token retrieval logic
+    // if (token) {
+    //   config.headers.Authorization = `Bearer ${token}`;
+    // }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      // Handle unauthorized access (e.g., redirect to login page)
+      console.error('Unauthorized access. Redirecting to login...');
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default axiosInstance;
