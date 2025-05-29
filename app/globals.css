@@ -80,6 +80,7 @@ body {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --buttery-white:#FFFDE9;
   --footer-bg-color: #FFFDE9;
   --footer-text-color: #303030;
   --button-bg-color:linear-gradient(272deg, #FF3D00 0.42%, #FA0 100%);

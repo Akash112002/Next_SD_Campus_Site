@@ -33,7 +33,7 @@ import QueryFormImg from "@/assets/images/home/query--form.png";
 import BookImg from "@/assets/images/home/book.png";
 import secondBannerImg from "@/assets/images/home/secondBanner.png"
 import QueryForm from "./QueryForm";
-
+import EducatorsSection from "./EducatorsSection";
 export default function Banner() {
   const sliderImages = [
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
@@ -344,6 +344,7 @@ export default function Banner() {
       {/* Rest banner will put here */}
 
       {/* {Educator section} */}
+      <EducatorsSection />
 
       <div className="flex flex-col lg:flex-row gap-8 items-center bg-(--footer-bg-color)">
         <div className="w-full p-10">
