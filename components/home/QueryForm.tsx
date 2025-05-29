@@ -25,12 +25,11 @@ const formSchema = z.object({
   username: z.string().min(2, {
     message: "Username must be at least 2 characters.",
   }),
-  course: z
-    .string({
-      required_error: "Please select an email to display.",
-    }),
+  course: z.string({
+    required_error: "Please select an email to display.",
+  }),
   mobileNumber: z
-    .string({required_error: "Mobile Number is Required."})
+    .string({ required_error: "Mobile Number is Required." })
     .min(10, {
       message: "Mobile number must be 10 digits.",
     })

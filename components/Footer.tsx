@@ -11,7 +11,7 @@ import { LiaLinkedin } from "react-icons/lia";
 import { Button } from "./ui/button";
 import Logo from "@/public/logo.png";
 import PlayStoreImg from "@/assets/images/footer/playStore.png";
-import QrImage from "@/assets/images/footer/QR.png";
+import QrImage from "@/assets/images/footer/qr-img.png";
 import FooterSideImage from "@/assets/images/footer/footer-side-image.png";
 import Image from "next/image";
 
