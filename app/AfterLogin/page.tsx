@@ -103,10 +103,13 @@ export default function AfterLoginHomePage() {
 
                 {/* Carousel Section */}
                 <section className="px-10">
-                    <div className="flex flex-row py-4">
+                    <div className="flex flex-row flex-col-2 py-4">
                         <h1 className="text-2xl py-2 -ml-2 font-semibold">
                             Offering Courses for UP Police
                         </h1>
+                        <button className="flex flex-justify-right">
+                            View All
+                        </button>
                     </div>
                     <h6>Let’s start with these most popular  courses</h6>
                     <Carousel className="rounded-lg shadow-lg">
@@ -122,8 +125,11 @@ export default function AfterLoginHomePage() {
                                         >
                                             <Image src={Artboard} alt="Books" />
                                         </CardContent>
-                                        <CardFooter className="flex justify-between p-0">
-                                            <Button className="w-full bg-primary py-5 hover:shadow-xl shadow text-lg">
+                                        <CardFooter className="flex justify-between flex-col-2 py-2">
+                                            <Button className="w-1/2 bg-primary py-5 hover:shadow-xl shadow text-lg">
+                                                Explore
+                                            </Button>
+                                            <Button className="w-1/2 bg-primary py-5 hover:shadow-xl shadow text-lg">
                                                 Buy Now
                                             </Button>
                                         </CardFooter>
@@ -135,6 +141,35 @@ export default function AfterLoginHomePage() {
                         <CarouselNext className="right-2" />
                     </Carousel>
                 </section>
+                <div className="flex flex-col-2 py-6 px-6">
+                    <h6 className="bg-orange-400 text-x text-white">REFER AND EARN</h6>
+                </div>
+                <h5 className="text-x px-6 font-bold">Learn Together. Earn Together</h5>
+                <p className="px-6 py-2 text-gray-500">
+                    Share app to your friends to learn and crack the exam For every successful referral win
+                    up to 21 INR<br />
+                    <span>
+                        & your friend will get 51 INR.
+                    </span>
+                </p>
+                <div className="bg-orange-300 flex-col-3 gap-5 px-6 text-white">
+                    <input 
+                        className="bg-rounded"
+                        type="text">
+                            SDV23Z
+                    </input>
+                    <input 
+                        className="bg-rounded"
+                        type="text">
+                            Invite Your Friend
+                            
+                    </input>
+
+
+                </div>
+
+
+
             </div>
         </div>
     );
