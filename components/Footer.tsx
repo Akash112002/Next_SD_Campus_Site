@@ -11,17 +11,17 @@ import { LiaLinkedin } from "react-icons/lia";
 import { Button } from "./ui/button";
 import Logo from "@/public/logo.png";
 import PlayStoreImg from "@/assets/images/footer/playStore.png";
-import QrImage from "@/assets/images/footer/qr.png";
+import QrImage from "@/assets/images/footer/QR.png";
 import FooterSideImage from "@/assets/images/footer/footer-side-image.png";
 import Image from "next/image";
 
 function Footer() {
   return (
-    <footer className="bg-(--footer-bg-color) text-gray-600 py-12 px-5 w-full">
-      <div className="mx-auto px-5 align-middle">
+    <footer className="bg-(--footer-bg-color) text-gray-600 py-12 px-9 w-full">
+      <div className="mx-auto px-12 align-middle">
         {/* QR Code and App Download Section */}
 
-        <div className="grid grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-2 px-12 gap-8 mb-12">
           <div>
             <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
             <h3 className="text-xl text-primary">Download Our App </h3>
