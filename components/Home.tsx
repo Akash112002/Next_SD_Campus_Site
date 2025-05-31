@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import Banner from "@/components/home/Banner";
 import EducatorsSection from "./home/EducatorsSection";
 import ExploreCourses from "./home/ExploreCourses";
@@ -7,11 +7,23 @@ import CourseFearure from "./home/CourseFearure";
 import FormSection from "./home/FormSection";
 import StudyResources from "./home/StudyResources";
 import InspiredStudents from "./home/InspiredStudents";
+// import useFetch from "@/hooks/use-fetch";
+// import { getBanner } from "@/actions/home";
+function Home({ bannerData }: { bannerData: any }) {
 
-function Home() {
+
+  // const { loading, error, fn: fnGetBanner } = useFetch(getBanner);
+
+  // useEffect(() => {
+  //   const fetchBanner = async () => {
+  //     await fnGetBanner();
+  //   };
+  //   fetchBanner();
+  // }, []);
+
   return (
     <div className="w-full max-w-7xl mx-auto">
-      <Banner />
+      <Banner bannerData={bannerData} />
       <ExploreCourses />
       <CourseFearure />
       <FormSection />

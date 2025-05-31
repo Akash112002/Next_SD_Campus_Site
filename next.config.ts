@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     domains: [
       'www.sdcampus.com',
-      'static.sdcampus.com'
+      'static.sdcampus.com',
+      'd1mbj426mo5twu.cloudfront.net'
     ],
   },
 };
