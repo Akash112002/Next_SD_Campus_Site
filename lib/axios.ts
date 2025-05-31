@@ -1,5 +1,6 @@
 import axios from 'axios';
 
+console.log(process.env.NEXT_PUBLIC_API_BASE,"tesst env read var");
 // Create an Axios instance
 const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // Set your API base URL from environment variables
@@ -11,6 +12,7 @@ const axiosInstance = axios.create({
 // Add a request interceptor to include the authentication token
 axiosInstance.interceptors.request.use(
   (config) => {
+    console.log(config,"test configuration");
     // Retrieve the token from wherever it's stored (e.g., localStorage, cookies, etc.)
     // const token = localStorage.getItem('authToken'); // Replace with your token retrieval logic
     // if (token) {
@@ -19,6 +21,7 @@ axiosInstance.interceptors.request.use(
     return config;
   },
   (error) => {
+    console.log(error);
     return Promise.reject(error);
   }
 );

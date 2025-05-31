@@ -11,7 +11,9 @@ import {
 
 import Image from "next/image";
 
-export default function Banner() {
+export default function Banner({bannerData}:{bannerData:any}) {
+
+  console.log(bannerData,"get banner");
   const sliderImages = [
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
@@ -25,13 +27,13 @@ export default function Banner() {
       <section className="px-10">
         <Carousel className="rounded-lg shadow-lg">
           <CarouselContent>
-            {sliderImages.map((img, index) => (
+            {bannerData && bannerData.map((item:any, index:number) => (
               <CarouselItem key={index}>
                 <div className="relative h-64 w-full">
                   {" "}
                   {/* Container must have position:relative */}
                   <Image
-                    src={img}
+                    src={item?.banner}
                     alt="Banner"
                     fill
                     className="object-cover" // or object-contain

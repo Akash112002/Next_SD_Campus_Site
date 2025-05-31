@@ -1,9 +1,12 @@
+"use server"
 import React from "react";
 import Home from "@/components/Home";
+import { getBanner } from "@/actions/home";
 // import WebsiteLayout from "@/app/(website)/Layout";
-const HomePage = () => {
+const HomePage = async () => {
+  const response = await getBanner();
   return (
-   <Home />
+   <Home bannerData={response} />
   );
 };
 export default HomePage;
