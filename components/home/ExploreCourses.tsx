@@ -12,7 +12,8 @@ import {
 import Image from "next/image";
 import exploreNow from "@/assets/images/home/explore-now.png";
 
-function ExploreCourses() {
+function ExploreCourses({categoryData} : {categoryData : any}) {
+  console.log(categoryData);
   return (
     <section className="px-10">
       <div className="flex flex-row py-4">

@@ -14,13 +14,13 @@ import Image from "next/image";
 export default function Banner({bannerData}:{bannerData:any}) {
 
   console.log(bannerData,"get banner");
-  const sliderImages = [
-    "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
-    "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
-    "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
-    "https://static.sdcampus.com/Banner/SD_Publication/TEACHING_EXAMS_1745495327.jpg",
-    "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
-  ];
+  // const sliderImages = [
+  //   "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
+  //   "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
+  //   "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
+  //   "https://static.sdcampus.com/Banner/SD_Publication/TEACHING_EXAMS_1745495327.jpg",
+  //   "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
+  // ];
 
   return (
     <>
@@ -33,7 +33,7 @@ export default function Banner({bannerData}:{bannerData:any}) {
                   {" "}
                   {/* Container must have position:relative */}
                   <Image
-                    src={item?.banner}
+                    src={item?.url}
                     alt="Banner"
                     fill
                     className="object-cover" // or object-contain
