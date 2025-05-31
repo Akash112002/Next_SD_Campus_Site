@@ -7,6 +7,7 @@ import CourseFearure from "./home/CourseFearure";
 import FormSection from "./home/FormSection";
 import StudyResources from "./home/StudyResources";
 import InspiredStudents from "./home/InspiredStudents";
+import StudentSuccess from "./home/StudentSuccess";
 // import useFetch from "@/hooks/use-fetch";
 // import { getBanner } from "@/actions/home";
 function Home({ bannerData }: { bannerData: any }) {
@@ -30,6 +31,7 @@ function Home({ bannerData }: { bannerData: any }) {
       <StudyResources />
       <InspiredStudents />
       <EducatorsSection />
+      <StudentSuccess/>
     </div>
   );
 }

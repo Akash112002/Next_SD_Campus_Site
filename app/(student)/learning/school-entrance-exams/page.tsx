@@ -62,6 +62,6 @@ export default function SchoolEntrance() {
           structured content, and smart learning tools.
         </p>
       </section>
-    </main>
+    </>
   );
 }
