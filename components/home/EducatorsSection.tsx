@@ -82,12 +82,13 @@ const EducatorsSection = () => {
           <Card
             key={educator.id}
             className="hover:shadow-xl transition-shadow h-full p-0"
+            style={{ background: "#F2F9FF" }}
           >
             <CardContent
-              className="p-4 flex flex-col items-center text-center h-full"
+              className="p-4 flex flex-col items-center text-center h-[200px]"
               style={{
                 background:
-                  "linear-gradient(180deg, #fef9e6 0%, #fef9e6 30%, white 30%, white 100%)",
+                  "linear-gradient(180deg, #fef9e6 0%, #fef9e6 50%, white 50%, #F2F9FF 100%)",
               }}
             >
               <div className="mb-4 w-full">
@@ -100,15 +101,20 @@ const EducatorsSection = () => {
                 />
               </div>
             </CardContent>
-            <CardFooter className="p-5 flex flex-col items-center justify-center text-center text-white bg-black">
-              <SpanButton
-                className="bg-white hover:bg-white text-black rounded-full"
-                variant="default"
-              >{`${educator.experience}+ Years Exp.`}</SpanButton>
-              <h3 className="text-lg font-bold">{educator.name}</h3>
-              <p className="text-sm mt-1 font-medium">
-                {educator.qualification}
-              </p>
+            <CardFooter
+              className="px-2 pt-0 pb-2 flex flex-col items-center justify-center text-center rounded"
+              style={{ background: "#F2F9FF" }}
+            >
+              <div className="w-full bg-black px-5 py-2 rounded text-white">
+                <SpanButton
+                  className="bg-white hover:bg-white text-black rounded-full"
+                  variant="default"
+                >{`${educator.experience}+ Years Exp.`}</SpanButton>
+                <h3 className="text-lg font-bold">{educator.name}</h3>
+                <p className="text-sm mt-1 font-medium">
+                  {educator.qualification}
+                </p>
+              </div>
             </CardFooter>
           </Card>
         ))}

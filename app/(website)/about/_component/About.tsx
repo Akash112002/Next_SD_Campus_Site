@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import "@/assets/css/common.css"
+import "@/assets/css/common.css";
 const About = () => {
   const advantages = [
     {
@@ -73,13 +73,13 @@ const About = () => {
             </div>
           </div>
 
-          <div className="aboutus-container" style={{ marginTop: "1rem" }}>
+          <div className="aboutus-container mt-2">
             {" "}
             <div className="about-us-title">
               {" "}
               <h1>The Advantage of SD Campus </h1>
             </div>
-            <p style={{ border: "1px solid #efefef" }}></p>
+            {/* <p style={{ border: "1px solid #efefef" }}></p> */}
             <div className="about-us-descrip">
               {advantages.map((item, index) => (
                 <div key={index} className="inner-about-descrip">
