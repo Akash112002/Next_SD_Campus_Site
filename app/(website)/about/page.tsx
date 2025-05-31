@@ -1,6 +1,6 @@
 //Website Url: http://localhost:3000/about
 import React from 'react'
-import About from '@/app/(website)/about/_component.tsx/About';
+import About from '@/app/(website)/about/_component/About';
 
 function AboutPage() {
   return (
