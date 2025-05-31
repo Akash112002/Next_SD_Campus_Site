@@ -10,7 +10,7 @@ import InspiredStudents from "./home/InspiredStudents";
 import StudentSuccess from "./home/StudentSuccess";
 // import useFetch from "@/hooks/use-fetch";
 // import { getBanner } from "@/actions/home";
-function Home({ bannerData }: { bannerData: any }) {
+function Home({ bannerData,categoryData }: { bannerData: any,categoryData: any }) {
 
 
   // const { loading, error, fn: fnGetBanner } = useFetch(getBanner);
@@ -25,7 +25,7 @@ function Home({ bannerData }: { bannerData: any }) {
   return (
     <div className="w-full max-w-7xl mx-auto">
       <Banner bannerData={bannerData} />
-      <ExploreCourses />
+      <ExploreCourses categoryData = {categoryData} />
       <CourseFearure />
       <FormSection />
       <StudyResources />
