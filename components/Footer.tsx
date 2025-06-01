@@ -24,13 +24,13 @@ function Footer() {
         <div className="grid grid-cols-2 px-12 gap-8 mb-12">
           <div>
             <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
-            <h3 className="text-xl text-primary">Download Our App </h3>
+            <h3 className="text-xl text-primary font-semibold">Download Our App </h3>
 
             <div className="flex flex-col gap-3 mt-3 w-full">
               <div>
-                <Image src={QrImage} alt="SD Campus App" />
+                <Image width={200} height={200} src={QrImage} alt="SD Campus App" />
               </div>
-              <div className="w-[180px] -ml-3">
+              <div className="w-[180px]">
                 <Image src={PlayStoreImg} alt="SD Campus App" />
               </div>
             </div>
@@ -137,22 +137,22 @@ function Footer() {
         </div>
         <hr className="border-1 border-gray-500 mb-5"></hr>
         {/* Social Media Links */}
-        <div className="flex flex-row justify-center">
+        <div className="flex flex-row justify-center gap-2">
           <div className="border-gray-700">
             Copyright © 2024 SD Campus EdTech Pvt. Ltd. All Rights Reserved.
           </div>
-          <div className="flex space-x-6">
+          <div className="flex space-x-2 text-center justify-center items-center">
             <Link href="#" className="text-gray-400 hover:text-white">
-              <BsFacebook size={20} />
+              <BsFacebook size={18} />
             </Link>
             <Link href="#" className="text-gray-400 hover:text-white">
-              <BsTwitterX size={20} />
+              <BsTwitterX size={18} />
             </Link>
             <Link href="#" className="text-gray-400 hover:text-white">
-              <BsInstagram size={20} />
+              <BsInstagram size={18} />
             </Link>
             <Link href="#" className="text-gray-400 hover:text-white">
-              <BsLinkedin size={20} />
+              <BsLinkedin size={18} />
             </Link>
           </div>
         </div>

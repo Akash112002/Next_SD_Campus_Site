@@ -8,6 +8,8 @@ import FormSection from "./home/FormSection";
 import StudyResources from "./home/StudyResources";
 import InspiredStudents from "./home/InspiredStudents";
 import StudentSuccess from "./home/StudentSuccess";
+import OurImpactSection from "./home/OurImpactSection";
+import YouTubeSection from "./home/YouTubeSection";
 // import useFetch from "@/hooks/use-fetch";
 // import { getBanner } from "@/actions/home";
 function Home({ bannerData,categoryData }: { bannerData: any,categoryData: any }) {
@@ -32,6 +34,8 @@ function Home({ bannerData,categoryData }: { bannerData: any,categoryData: any }
       <InspiredStudents />
       <EducatorsSection />
       <StudentSuccess/>
+      <OurImpactSection />
+      <YouTubeSection />
     </div>
   );
 }
