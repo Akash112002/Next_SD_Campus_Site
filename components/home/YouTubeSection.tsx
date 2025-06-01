@@ -1,0 +1,54 @@
+import { Button } from "@/components/ui/button";
+import { Play } from "lucide-react";
+import YouTubePlayBtn from "@/assets/images/home/youtube-play-btn.png";
+import Image from "next/image";
+export default function YouTubeSection() {
+  const channels = [
+    {
+      name: "SD CAMPUS : SAINIK | JNV | RMS",
+      link: "https://youtube.com/@sdcampus_sainik", // example URL
+    },
+    {
+      name: "SD CAMPUS",
+      link: "https://youtube.com/@sdcampus",
+    },
+    {
+      name: "SD CAMPUS : SAINIK | JNV | RMS",
+      link: "https://youtube.com/@sdcampus_sainik2",
+    },
+  ];
+
+  return (
+    <section className="py-10 px-10">
+      <h2 className="lg:text-2xl text-lg font-semibold mb-8">
+        Stay Tune With <span className="text-primary">Sd Campus YouTube</span>{" "}
+        Channels    
+      </h2>
+
+      <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-2 items-center">
+        {channels.map((channel, i) => (
+          <a
+            key={i}
+            href={channel.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl p-6 flex flex-col items-center shadow-md hover:scale-90 transition"
+            style={{
+              background:
+                "linear-gradient(181.4deg, #FFC44E 1.26%, #FFFFFF 49.77%, #F4BF54 95.97%)",
+            }}
+          >
+            <Image
+              src={YouTubePlayBtn}
+              className="mb-4"
+              alt="You Tube Play btn"
+            />
+            <span className="text-lg font-semibold text-black text-center">
+              {channel.name}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
