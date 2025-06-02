@@ -12,7 +12,7 @@ import OurImpactSection from "./home/OurImpactSection";
 import YouTubeSection from "./home/YouTubeSection";
 // import useFetch from "@/hooks/use-fetch";
 // import { getBanner } from "@/actions/home";
-function Home({ bannerData,categoryData }: { bannerData: any,categoryData: any }) {
+function Home({ bannerData,categoryData,teachersData, testimonalData }: { bannerData: any,categoryData: any, teachersData: any, testimonalData: any }) {
 
 
   // const { loading, error, fn: fnGetBanner } = useFetch(getBanner);
@@ -27,13 +27,13 @@ function Home({ bannerData,categoryData }: { bannerData: any,categoryData: any }
   return (
     <div className="w-full max-w-7xl mx-auto">
       <Banner bannerData={bannerData} />
-      <ExploreCourses categoryData = {categoryData} />
+      <ExploreCourses categoryData={categoryData} />
       <CourseFearure />
       <FormSection />
       <StudyResources />
       <InspiredStudents />
-      <EducatorsSection />
-      <StudentSuccess/>
+      <EducatorsSection teachersData={teachersData} />
+      <StudentSuccess testimonalData={testimonalData} />
       <OurImpactSection />
       <YouTubeSection />
     </div>

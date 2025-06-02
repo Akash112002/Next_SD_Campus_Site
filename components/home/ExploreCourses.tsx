@@ -47,7 +47,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
             <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
-              Explore Coursesss
+              Explore Courses
             </Button>
           </CardFooter>
         </Card>
@@ -70,7 +70,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
             <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
-              Explore Coursesss
+              Explore Courses
             </Button>
           </CardFooter>
         </Card>
@@ -78,7 +78,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">tuition Classes</CardTitle>
+            <CardTitle className="text-xl">Tuition Classes</CardTitle>
             <CardDescription>Class 4th to 10th</CardDescription>
           </CardHeader>
           <CardContent className="h-full">
@@ -91,7 +91,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
             <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
-              Explore Coursesss
+              Explore Courses
             </Button>
           </CardFooter>
         </Card>

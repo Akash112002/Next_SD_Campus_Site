@@ -13,7 +13,8 @@ import Juhi from "@/assets/images/home/teachers/juhi.png";
 import Amit from "@/assets/images/home/teachers/amit.png";
 import headingUnderline from "@/assets/images/home/heading-underline.png";
 import { SpanButton } from "../ui/spanBtn";
-const EducatorsSection = () => {
+const EducatorsSection = ({teachersData}:{teachersData:any}) => {
+  console.log(teachersData);
   const educators = [
     {
       id: 1,
@@ -78,9 +79,9 @@ const EducatorsSection = () => {
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-        {educators.map((educator) => (
+        {teachersData && teachersData.map((educator:any, index:number) => (
           <Card
-            key={educator.id}
+            key={index}
             className="hover:shadow-xl transition-shadow h-full p-0"
             style={{ background: "#F2F9FF" }}
           >
@@ -93,10 +94,10 @@ const EducatorsSection = () => {
             >
               <div className="mb-4 w-full">
                 <Image
-                  src={educator.image}
+                  src={educator.profilePhoto}
                   width={200}
                   height={200}
-                  alt={educator.name}
+                  alt={educator.FullName}
                   className="w-full max-w-[200px] h-auto  mx-auto"
                 />
               </div>
