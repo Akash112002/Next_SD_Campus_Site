@@ -72,7 +72,7 @@ export default function StudentSuccess({testimonalData}:{testimonalData: any}) {
         <Carousel className="rounded-lg shadow-lg">
           <CarouselContent>
             <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-6">
-              {testimonalData.slice(1).map((testimonal:any, index:number) => (
+              {testimonalData?.slice(1).map((testimonal:any, index:number) => (
                 <Card key={index} className="bg-white shadow-sm relative p-4">
                   <div className="relative">
                     <Image

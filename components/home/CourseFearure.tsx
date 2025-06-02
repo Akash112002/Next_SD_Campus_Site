@@ -11,6 +11,7 @@ import {
 import Image from "next/image";
 import headingUnderline from "@/assets/images/home/heading-underline.png";
 import card1 from "@/assets/images/course-card/card1.png";
+import card from "@/assets/images/course-card/card.png"
 import MobileWithMsg from "@/assets/images/course-card/Course-Features.png";
 
 function CourseFearure() {
@@ -53,7 +54,22 @@ function CourseFearure() {
                     <p className="text-lg font-bold">Mock Tests & Quizzes</p>
                   </CardContent>
                 </Card>
+                
               ))}
+              <Card className="hover:shadow-xl transition-shadow h-full">
+                  <CardContent className="p-4 flex flex-col items-center text-center h-full">
+                    <div className="mb-4">
+                      <Image
+                        src={card}
+                        width={200}
+                        height={130}
+                        alt="Feature"
+                        className="w-full max-w-[253px] h-auto"
+                      />
+                    </div>
+                    <p className="text-lg font-bold">Mock Tests & Quizzes</p>
+                  </CardContent>
+                </Card>
           </div>
         </div>
         <div className="w-full lg:w-1/2 flex justify-center items-start">
