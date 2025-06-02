@@ -20,9 +20,9 @@ export const getCatApi = async () => {
   }
 };
 
-export const getAllTeachersApi = async () => {
+export const getAllTeachersApi = async ({limit}:{limit: number}) => {
   try{
-    const response = await axiosInstance.get("webContains/getAllStaff");
+    const response = await axiosInstance.get(`webContains/getAllStaff?limit=${limit}`);
     return response.data;
   }catch(error){
     console.log("Error getting teachers:",error);
@@ -30,7 +30,7 @@ export const getAllTeachersApi = async () => {
   }
 }
 
-export const getAllTestimonal = async () => {
+export const getAllTestimonalApi = async () => {
   try{
     const response = await axiosInstance.get("webContains/getAllTestimonal");
     return response.data;
