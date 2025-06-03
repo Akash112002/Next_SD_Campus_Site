@@ -18,11 +18,11 @@ import Image from "next/image";
 function Footer() {
   return (
     <footer className="bg-(--footer-bg-color) text-gray-600 py-12 px-9 w-full">
-      <div className="mx-auto px-12 align-middle">
+      <div className="px-12">
         {/* QR Code and App Download Section */}
 
-        <div className="grid grid-cols-2 px-12 gap-8 mb-12">
-          <div>
+        <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-6">
+          <div className="w-full">
             <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
             <h3 className="text-xl text-primary font-semibold">Download Our App </h3>
 
@@ -35,7 +35,7 @@ function Footer() {
               </div>
             </div>
           </div>
-          <div>
+          <div className="">
             <Image src={FooterSideImage} alt="Sd Campus" />
           </div>
         </div>
