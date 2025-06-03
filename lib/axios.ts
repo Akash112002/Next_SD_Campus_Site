@@ -12,12 +12,12 @@ const axiosInstance = axios.create({
 // Add a request interceptor to include the authentication token
 axiosInstance.interceptors.request.use(
   (config) => {
-    console.log(config,"test configuration");
-    // Retrieve the token from wherever it's stored (e.g., localStorage, cookies, etc.)
-    // const token = localStorage.getItem('authToken'); // Replace with your token retrieval logic
-    // if (token) {
-    //   config.headers.Authorization = `Bearer ${token}`;
-    // }
+    if (typeof window !== 'undefined') {
+      const token = localStorage.getItem('authToken');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    }
     return config;
   },
   (error) => {

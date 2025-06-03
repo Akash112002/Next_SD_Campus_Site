@@ -3,13 +3,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import login from "@/app/login-img/login.png";
+import {signup} from "@/actions/home"
 
 export default function Login() {
   const [mobile, setMobile] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!mobile) {
@@ -19,7 +20,17 @@ export default function Login() {
 
     setError("");
     console.log("Sending OTP to:", mobile);
-    router.push("/dashboard");
+    const data = {
+      user_phone: mobile,
+      utm_campaign: "direct",
+      utm_medium: "signup",
+      utm_source: "sdcampusweb",
+      platform: "website",
+    };
+    const signupRes = await signup(data);
+    localStorage.setItem("authToken", signupRes?.data);
+    console.log(signupRes);
+    router.push("/otp");
   };
 
   return (
@@ -44,10 +55,6 @@ export default function Login() {
             <span className="text-2xl font-bold text-black">Sd Campus</span>
           </h2>
 
-          {error && (
-            <p className="text-red-500 text-sm text-center mb-4">{error}</p>
-          )}
-
           <div className="mb-4">
             <input
               type="tel"
@@ -59,7 +66,9 @@ export default function Login() {
               onChange={(e) => setMobile(e.target.value)}
             />
           </div>
-
+          {error && (
+            <p className="text-red-500 text-sm text-center mb-4">{error}</p>
+          )}
           <div className="flex flex-col gap-2">
             <button
               type="submit"
@@ -71,8 +80,14 @@ export default function Login() {
 
           <div>
             <p className="text-l py-2 text-center">
-              By continuing you agree to our{" "}
-              <span className="text-primary">Terms & Conditions</span>
+              By continuing, you agree to our {" "}
+              <a href="https://www.sdcampus.com/privacy-policy">
+                <span className="text-primary">Privacy Policy</span>
+              </a> {" "}
+              and {" "}
+              <a href="https://www.sdcampus.com/terms-and-conditions">
+                <span className="text-primary">Terms & Conditions</span>
+              </a>
             </p>
           </div>
         </form>
