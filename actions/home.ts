@@ -1,4 +1,4 @@
-import { getBannerApi, getCatApi, getAllTeachersApi, getAllTestimonalApi } from "@/api/Home";
+import { getBannerApi, getCatApi, getAllTeachersApi, getAllTestimonalApi, signupApi, verifyOtpApi } from "@/api/Home";
 
 export async function getBanner() {
   const bannerInfo = await getBannerApi();
@@ -20,4 +20,15 @@ export async function getAllTeachers({limit}:{limit: number}) {
 export async function getAllTestimonal() {
   const testimonalInfo = await getAllTestimonalApi();
   return testimonalInfo?.data;
+}
+
+export async function signup(userDetails:any) {
+  const signupInfo = await signupApi(userDetails);
+  return signupInfo;
+  
+}
+
+export async function verifyOtp(otp:any) {
+  const otpInfo = await verifyOtpApi(otp);
+  return otpInfo;
 }

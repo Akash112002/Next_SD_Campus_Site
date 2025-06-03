@@ -4,23 +4,33 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import EnterOTPImg from "@/app/login-img/Enter-OTP-Img.png";
 import OTP2 from "@/app/login-img/OTP-2.png"
+import {verifyOtp} from "@/actions/home"
 
 export default function OTP() {
-    const [mobile, setMobile] = useState("");
+    const [otp, setOtp] = useState("");
     const [error, setError] = useState("");
     const router = useRouter();
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        if (!mobile) {
-            setError("Mobile number is required.");
+        if (!otp) {
+            setError("Otp is required.");
             return;
         }
 
         setError("");
-        console.log("Sending OTP to:", mobile);
-        router.push("/dashboard");
+        const data = {
+            otp
+          };
+        const verifyOtpRes = await verifyOtp(data);
+        console.log(verifyOtpRes);
+        console.log("verifying OTP to:", otp);
+        if (verifyOtpRes?.status) {
+            router.push("/learning/home");
+        }else{
+            router.push("/")
+        }
     };
 
     return (
@@ -66,12 +76,12 @@ export default function OTP() {
                     <div className="mb-4 py-4">
                         <input
                             type="tel"
-                            pattern="[0-9]{10}"
+                            pattern="[0-9]{6}"
                             maxLength={10}
                             className="w-full px-4 py-2 border rounded-md  border-orange-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
-                            value={mobile}
-                            placeholder="Enter Mobile No"
-                            onChange={(e) => setMobile(e.target.value)}
+                            value={otp}
+                            placeholder="Enter Otp No"
+                            onChange={(e) => setOtp(e.target.value)}
                         />
                     </div>
 
@@ -85,11 +95,16 @@ export default function OTP() {
                     </div>
 
                     <div>
-                        <p className="text-l py-2 text-center">
-                            By continuing you agree to our{" "}
-                            <span className="text-primary">Terms of Services</span> and
+                    <p className="text-l py-2 text-center">
+                        By continuing, you agree to our {" "}
+                        <a href="https://www.sdcampus.com/privacy-policy">
                             <span className="text-primary">Privacy Policy</span>
-                        </p>
+                        </a> {" "}
+                        and {" "}
+                        <a href="https://www.sdcampus.com/terms-and-conditions">
+                            <span className="text-primary">Terms & Conditions</span>
+                        </a>
+                    </p>
                     </div>
                     {/* <Link a href=""> </Link> */}
                 </form>
