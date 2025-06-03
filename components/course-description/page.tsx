@@ -1,5 +1,5 @@
-// app/page.tsx or pages/index.tsx
-'use client'; // only for App Router
+
+'use client'; 
 import { useState } from 'react';
 
 export default function SainikSchoolPage() {
