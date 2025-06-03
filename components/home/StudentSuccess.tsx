@@ -18,8 +18,12 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
-export default function StudentSuccess({testimonalData}:{testimonalData: any}) {
-  console.log(testimonalData)
+export default function StudentSuccess({
+  testimonalData,
+}: {
+  testimonalData: any;
+}) {
+  // console.log(testimonalData);
   return (
     <section className="bg-[#FDFBF6] py-10 px-4">
       <div className="max-w-6xl mx-auto text-center">
@@ -71,15 +75,15 @@ export default function StudentSuccess({testimonalData}:{testimonalData: any}) {
 
         <Carousel className="rounded-lg shadow-lg">
           <CarouselContent>
-            <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-6">
-              {testimonalData?.slice(1).map((testimonal:any, index:number) => (
+            {testimonalData?.slice(1).map((testimonal: any, index: number) => (
+              <CarouselItem className="basis-1/3" key={index}>
                 <Card key={index} className="bg-white shadow-sm relative p-4">
                   <div className="relative">
                     <Image
                       src={testimonal?.photo}
                       alt="Student"
-                        width={350}
-                        height={100}
+                      width={350}
+                      height={100}
                       className="rounded-md object-cover"
                     />
                     {/* <Button className="absolute bottom-2 right-2 bg-white rounded-full p-1 shadow">
@@ -107,7 +111,9 @@ export default function StudentSuccess({testimonalData}:{testimonalData: any}) {
                         className="rounded-full"
                       />
                       <div className="text-left">
-                        <p className="text-lg font-medium">{testimonal?.studentName}</p>
+                        <p className="text-lg font-medium">
+                          {testimonal?.studentName}
+                        </p>
                         <p className="text-xs text-gray-400">
                           {testimonal?.exam}
                         </p>
@@ -117,8 +123,8 @@ export default function StudentSuccess({testimonalData}:{testimonalData: any}) {
 
                   <FaQuoteRight className="absolute bottom-2 right-2 text-primary -mb-3 w-5 h-6" />
                 </Card>
-              ))}
-            </div>
+              </CarouselItem>
+            ))}
           </CarouselContent>
           <CarouselPrevious className="left-2" />
           <CarouselNext className="right-2" />
