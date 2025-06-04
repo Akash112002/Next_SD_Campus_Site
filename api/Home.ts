@@ -1,6 +1,8 @@
 import axiosInstance from "@/lib/axios";
 import { EndPoints } from "./constant";
 import { error } from "console";
+import { IconEmpathizeOff } from "@tabler/icons-react";
+import { access } from "fs";
 export const getBannerApi = async () => {
   try {
     const response = await axiosInstance.get("webContains/getBanner");
@@ -56,8 +58,188 @@ export const verifyOtpApi = async (otp:any) => {
     const response = await axiosInstance.post("webContains/verifyOtp",otp);
     return response.data;
   }catch(error){
-    console.log("Error while login :", error)
+    console.log("Error while login :", error);
+    throw error;
   }
 }
 
+export const getAllBatchesApi = async (batchDetails:any) => {
+  const {categorySlug, subCategorySlug, limit} = {...batchDetails};
+  try{
+    const response = await axiosInstance.get(`webContains/getAllBatchesDetails?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}&limit=${limit}`);
+    return response.data;
+  }catch(error){
+    console.log("Error getting batches :", error);
+    throw error;
+  }
+}
 
+export const getFAQsApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getFAQs?type=${paramDetails?.type}&id=${paramDetails?.categoryId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting FAQs :",error);
+    throw error;
+  }
+}
+
+export const getBatchPlanApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`user/getBatchPlan?batchId=${paramDetails?.batchId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting batch plan");
+    throw error;
+  }
+}
+
+export const getSubjectDetailsOfBatchApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getSubjectDetailsOfBatch?batchSlug=${paramDetails?.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting subject details :",error);
+    throw error;
+  }
+}
+
+export const getAllNotificationsApi = async () => {
+  try {
+    const response = await axiosInstance.get(`Notification/getNotifications`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting notification :",error);
+    throw error;
+  }
+}
+
+export const getBatchDetailsBySlugApi = async (paramDetails:any) =>  {
+  try {
+    const response = await axiosInstance.get(`webContains/getBatchDetailsBySlug/${paramDetails?.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting batch details by slug :", error);
+    throw error;
+  }
+}
+
+export const getLecturesByBatchSlugApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getLecturesByBatchSlug/${paramDetails?.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting lecture :", error);
+    throw error;
+  }
+}
+
+export const getRecommendedCoursesApi = async () => {
+  try {
+    const response = await axiosInstance.get("webContains/getRecommendedCourses");
+    return response.data;
+  } catch (error) {
+    console.log("Error getting recommnded courses :", error);
+    throw error;
+  }
+}
+
+export const getMyCoursesApi = async () => {
+  try {
+    const response = await axiosInstance.get("webContains/getMyCourses");
+    return response.data;
+  } catch (error) {
+    console.log("Error getting my courses : ", error);
+    throw error;
+  }
+}
+
+export const getShortVideosApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`learning/getShortVideos?page=${paramDetails?.page}&pageSize=${paramDetails?.pageSize}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting short videos :", error);
+    throw error;
+  }
+}
+
+export const getFreeCoursesApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/freeCourses?categorySlug=${paramDetails?.categorySlug}&subCategorySlug=${paramDetails?.subCategorySlug}&limit=${paramDetails?.limit}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting free courses :", error);
+    throw error;
+  }
+}
+
+export const verifyCouponApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post("user/verifyCoupon",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while verifying coupon :", error);
+    throw error;
+  }
+}
+
+export const initiateCoursePaymentApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post("purchase/initiateCoursePayment",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while initiating payment :", error);
+    throw error;
+  }
+}
+
+export const getMyProfileApi = async () => {
+  try {
+    const response = await axiosInstance.get("webContains/myProfile");
+    return response.data;
+  } catch (error) {
+    console.log("Error getting my profile :", error);
+    throw error;
+  }
+}
+
+export const getLectureByIdApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getLecture?id=${paramDetails?.lectureId}&batchSlug=${paramDetails?.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting lecture by id :",error);
+    throw error;
+  }
+}
+
+export const getTodayClassesApi = async () => {
+  try {
+    const response = await axiosInstance.get("adminPanel/getTodayClasses");
+    return response.data;
+  } catch (error) {
+    console.log("Error getting today classes :", error);
+    throw error;
+  }
+}
+
+export const getMyCoursesByBatchApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getMyCoursesByBatch/${paramDetails.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting my courses by batch :", error);
+    throw error;
+  }
+}
+
+export const getSubjectOfBatchApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getSubjectOfBatch?batchSlug=${paramDetails.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting subject of batch :", error);
+    throw error;
+  }
+}
