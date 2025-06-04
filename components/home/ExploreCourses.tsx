@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/card";
 import Image from "next/image";
 import exploreNow from "@/assets/images/home/explore-now.png";
+import Link from 'next/link';
 
 function ExploreCourses({categoryData} : {categoryData : any}) {
   console.log(categoryData);
@@ -28,6 +29,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
         </span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <Link href="/all-courses-page" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
@@ -51,6 +53,8 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
             </Button>
           </CardFooter>
         </Card>
+      </Link>
+      <Link href="/all-courses-page" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
@@ -74,6 +78,8 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
             </Button>
           </CardFooter>
         </Card>
+      </Link>
+      <Link href="/all-courses-page" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
@@ -95,6 +101,8 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
             </Button>
           </CardFooter>
         </Card>
+      </Link>
+      <Link href="/all-courses-page" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
         >
@@ -127,6 +135,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
             </Button>
           </CardFooter>
         </Card>
+        </Link>
       </div>
     </section>
   );

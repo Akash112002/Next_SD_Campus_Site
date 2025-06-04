@@ -9,9 +9,9 @@ const tabs = [
     { id: "combo", label: "COMBO BATCH (JNV | SAINIK)" },
 ];
 
-const SchoolEntranceExams: NextPage = () => {
+const SchoolEntranceExams = ({batchesData}:{batchesData:any}) => {
     const [activeTab, setActiveTab] = useState("all");
-
+console.log(batchesData,"getbacthes");
     return (
         <div className="px-0 p-6 max-w-5xl mx-auto">
             <p className="text-gray-500 mb-2">Home &gt; School Entrance Exams</p>
@@ -41,7 +41,8 @@ const SchoolEntranceExams: NextPage = () => {
 
             {/* Tab Content */}
             <div className="mt-4 text-gray-700">
-                {activeTab === "all" && (
+                
+                   {batchesData &&  batchesData?.batches.map((batch:any,index:number) => (
                     <div className="w-[335px] h-[497px] rounded-[12px] border border-gray-300 shadow-md p-2">
                         <img
                             src="/sample-image.jpg"
@@ -62,7 +63,8 @@ const SchoolEntranceExams: NextPage = () => {
                             </button>
                         </div>
                     </div>
-                )}
+                   ))}
+                
                 {activeTab === "batches" && <p>Here are the dedicated batches for school entrance exams.</p>}
                 {activeTab === "jnv" && <p>Explore JNV school entrance batches here.</p>}
                 {activeTab === "combo" && <p>Combined JNV & SAINIK batch information.</p>}
