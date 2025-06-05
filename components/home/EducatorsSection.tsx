@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { Play } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -13,7 +14,7 @@ import Juhi from "@/assets/images/home/teachers/juhi.png";
 import Amit from "@/assets/images/home/teachers/amit.png";
 import headingUnderline from "@/assets/images/home/heading-underline.png";
 import { SpanButton } from "../ui/spanBtn";
-const EducatorsSection = ({teachersData}:{teachersData:any}) => {
+const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
   console.log(teachersData);
   const educators = [
     {
@@ -79,7 +80,7 @@ const EducatorsSection = ({teachersData}:{teachersData:any}) => {
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-        {teachersData && teachersData.map((educator:any, index:number) => (
+        {teachersData && teachersData.map((educator: any, index: number) => (
           <Card
             key={index}
             className="hover:shadow-xl transition-shadow h-full p-0"
@@ -119,6 +120,43 @@ const EducatorsSection = ({teachersData}:{teachersData:any}) => {
             </CardFooter>
           </Card>
         ))}
+
+        <div className="text-2xl py-2">
+          <div className="content-wrapper w-[356px] h-[99px]">
+            <img src="#" alt="Educator" className="w-[59px] h-[82px] rounded-full object-cover" />
+            <h1 className="text-2xl font-bold">Sanjay Sir</h1>
+            <h3 className="text-red-400">Reasoning</h3>
+
+            {/* Play Demo Button */}
+            <button className="mt-2 flex items-center gap-2 px-3 py-1 bg-orange-600 hover:bg-amber-700 text-white text-sm font-medium rounded-md transition">
+              <Play size={16} />
+              Play Demo
+            </button>
+          </div>
+          <div className="flex flex-col">
+            <h1 className="text-xl font-semibold">
+              Experience & Expertise
+            </h1>          
+          </div>
+           <hr/>
+           <div>
+            <h2 className="text-gray-500">5+ Years Teaching Experience</h2>
+           </div>
+           <div>
+            <h2 className="text-gray-500">B.Tech From (AKTU) B.Ed Form CCS</h2>
+           </div>
+           <div>
+            <h2 className="text-gray-500">Mentored 500K+ Students</h2>
+           </div>
+           <div>
+            <p className="text-gray-500">
+              CTET (Central Teacher Eligibility Test) Qualified, Railway NTPC Qualified, 
+              Haryana Group D Qualified, UPSSSC PET Qualified, UP पुलिस Qualified.
+            </p>
+           </div>
+
+
+        </div>
       </div>
     </section>
   );
