@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import ReferFrnd from "@/app/login-img/Refer-Frnd-Img.png";
-import Refer2 from "@/app/login-img/Refer-Earn-2.png";
+import ReferFrnd from "@/assets/login-img/Refer-Frnd-Img.png";
+import Refer2 from "@/assets/login-img/Refer-Earn-2.png";
 
 export default function ReferCode() {
     const [mobile, setCode] = useState("");
