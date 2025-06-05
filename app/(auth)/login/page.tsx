@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import login from "@/app/login-img/login.png";
+import login from "@/assets/login-img/login.png";
 import {signup} from "@/actions/home"
 
 export default function Login() {

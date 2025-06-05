@@ -30,8 +30,9 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       <Link href="/all-courses-page" passHref>
+      
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/sainikimg.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -56,7 +57,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
       </Link>
       <Link href="/all-courses-page" passHref>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/jnv-img.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -81,7 +82,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
       </Link>
       <Link href="/all-courses-page" passHref>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/tuition-img.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">Tuition Classes</CardTitle>
@@ -104,7 +105,7 @@ function ExploreCourses({categoryData} : {categoryData : any}) {
       </Link>
       <Link href="/all-courses-page" passHref>
         <Card
-          className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/combo.png')] bg-no-repeat bg-right`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
