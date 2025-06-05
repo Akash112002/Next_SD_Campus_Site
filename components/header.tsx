@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -9,6 +9,7 @@ import {
   CircleHelpIcon,
   CircleIcon,
   CircleCheckIcon,
+  Phone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,54 +21,29 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-
-const navItems = [
-  { name: "Courses", href: "#" },
-  { name: "Free Study Material", href: "#" },
-  { name: "Test Series", href: "#" },
-  { name: "Blog", href: "#" },
-  { name: "About", href: "/about" },
-  { name: "Contact Us", href: "/contact-us" },
-];
-
-const components = [
-  {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
-    description: "A modal dialog that interrupts the user and expects a response.",
-  },
-  {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
-    description: "Preview content available behind a link.",
-  },
-  {
-    title: "Progress",
-    href: "/docs/primitives/progress",
-    description: "Shows task completion progress with a bar.",
-  },
-  {
-    title: "Scroll Area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually separates scrollable content.",
-  },
-  {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
-    description: "Tabbed content sections shown one at a time.",
-  },
-  {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
-    description: "Popup with info when focused or hovered.",
-  },
-];
-
+import CartCheckout from "@/assets/images/home/cart.png";
+import { ChevronRight } from "lucide-react";
+import PlayStore from "@/assets/images/home/playstore.png";
+import { FaGooglePay, FaPhone } from "react-icons/fa";
+import { BsGooglePlay, BsPhone } from "react-icons/bs";
+import { getCat } from "@/actions/home";
+import useFetch from "@/hooks/use-fetch";
 export default function Navbar() {
+  const { loading, data:categoryData, fn: fnGetCat } = useFetch(getCat);
+
   const [isOpen, setIsOpen] = useState(false);
   const [submenuOpen, setSubmenuOpen] = useState<string | null>(null);
-  const logoImage = "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
+  const logoImage =
+    "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
+  const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
 
+  useEffect(() => {
+    const fetchBanner = async () => {
+      await fnGetCat();
+    };
+    fetchBanner();
+  }, []);
+  // console.log(hoveredCategory);
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
@@ -79,40 +55,67 @@ export default function Navbar() {
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
+                <NavigationMenuTrigger>
+                  School Entrance Exam
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr] p-4">
-                    <div className="row-span-3">
-                      <NavigationMenuLink asChild>
-                        <a
-                          className="flex h-full w-full flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                          href="/"
-                        >
-                          <div className="mb-2 text-lg font-medium">shadcn/ui</div>
-                          <p className="text-muted-foreground text-sm leading-tight">
-                            Beautifully designed components built with Tailwind CSS.
-                          </p>
-                        </a>
-                      </NavigationMenuLink>
+                    {/* Left: Categories */}
+                    <div className="w-full">
+                      {categoryData &&
+                        categoryData.map((category: any, index: number) => (
+                          <div
+                            key={index}
+                            className="p-2 hover:p-2"
+                            onMouseEnter={() => setHoveredCategory(index)}
+                            // onMouseLeave={() => setHoveredCategory(null)}
+                          >
+                            <ListItem
+                              href="/docs"
+                              title={category?.name ?? ""}
+                              icon={true}
+                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${
+                                hoveredCategory === index ? "bg-muted" : ""
+                              }`}
+                            />
+                          </div>
+                        ))}
                     </div>
-                    <ListItem href="/docs" title="Introduction">
-                      Re-usable components using Radix UI and Tailwind.
-                    </ListItem>
-                    <ListItem href="/docs/installation" title="Installation">
-                      How to install and structure your app.
-                    </ListItem>
-                    <ListItem href="/docs/primitives/typography" title="Typography">
-                      Styles for headings, paragraphs, lists.
-                    </ListItem>
+                    {/* Right: Subcategories */}
+                    <div className="row-span-3 min-h-[200px]">
+                      {hoveredCategory !== null && categoryData &&
+                      categoryData[hoveredCategory]?.subCategories &&
+                      categoryData[hoveredCategory].subCategories.length > 0 ? (
+                        categoryData[hoveredCategory].subCategories.map(
+                          (sub: any, subIdx: number) => (
+                            <ListItem
+                              key={subIdx}
+                              className="shadow p-2 hover:p-2"
+                              href={sub.slug}
+                              title={sub?.title ?? ""}
+                            />
+                          )
+                        )
+                      ) : (
+                        <div className="text-muted-foreground text-sm p-4">
+                          Hover a category to see subcategories
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Blogs</NavigationMenuTrigger>
+                <NavigationMenuTrigger>
+                  Free Study Material
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <div className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px] p-4">
-                    {components.map((component) => (
+                  <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
+                    <div className="text-muted-foreground text-sm p-4 text-center">
+                      Coming Soon
+                    </div>
+                    {/* {components.map((component) => (
                       <ListItem
                         key={component.title}
                         title={component.title}
@@ -120,13 +123,62 @@ export default function Navbar() {
                       >
                         {component.description}
                       </ListItem>
-                    ))}
+                    ))} */}
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
+                <NavigationMenuTrigger>Test Series</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
+                    <div className="text-muted-foreground text-sm p-4 text-center">
+                      Coming Soon
+                    </div>
+                    {/* {components.map((component) => (
+                      <ListItem
+                        key={component.title}
+                        title={component.title}
+                        href={component.href}
+                      >
+                        {component.description}
+                      </ListItem>
+                    ))} */}
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  className={navigationMenuTriggerStyle()}
+                  asChild
+                >
+                  <Link target="_blank" href="https://blog.sdcampus.com/">
+                    Blogs
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  className={navigationMenuTriggerStyle()}
+                  asChild
+                >
+                  <Link
+                    target="_blank"
+                    className="flex-row gap-2"
+                    href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+                  >
+                    <Image src={CartCheckout} alt="cart" />
+                    Books
+                  </Link>
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  className={navigationMenuTriggerStyle()}
+                  asChild
+                >
                   <Link href="/docs">About</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -134,10 +186,24 @@ export default function Navbar() {
           </NavigationMenu>
         </div>
 
-        <div className="hidden md:flex">
-          <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg">
-            Sign In
-          </Button>
+        <div className="hidden md:flex text-center items-center gap-2">
+          <div className="flex flex-row items-center gap-1">
+            <span className="text-primary">
+              <Phone size={18} />
+            </span>
+
+            <span>18002102030</span>
+          </div>
+          <div>
+            <span className="text-primary bg-primary  ">
+              <BsGooglePlay />
+            </span>
+          </div>
+          <div>
+            <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg">
+              Sign In
+            </Button>
+          </div>
         </div>
 
         <div className="md:hidden">
@@ -155,56 +221,46 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden px-4 pb-4 pt-2 space-y-4 animate-slide-down">
           <div>
-            <div className="font-semibold text-base mb-2">Menu</div>
+            {/* <div className="font-semibold text-base mb-2">Categories</div> */}
             <div className="space-y-1">
-              <button
-                onClick={() =>
-                  setSubmenuOpen((prev) => (prev === "components" ? null : "components"))
-                }
-                className="w-full text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
-              >
-                Components
-              </button>
-              {submenuOpen === "components" && (
-                <div className="ml-4 space-y-1">
-                  {components.map((component) => (
-                    <Link
-                      key={component.title}
-                      href={component.href}
-                      className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
-                      onClick={() => setIsOpen(false)}
+              {categoryData &&
+                categoryData.map((category: any, idx: number) => (
+                  <div key={idx}>
+                    <button
+                      onClick={() =>
+                        setSubmenuOpen((prev) =>
+                          prev === category.name ? null : category.name
+                        )
+                      }
+                      className="w-full flex items-center justify-between text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
                     >
-                      {component.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
-
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="block px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="font-semibold text-base mb-2">With Icon</div>
-            <div className="space-y-2">
-              <Link href="#" className="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-accent">
-                <CircleHelpIcon size={16} /> Backlog
-              </Link>
-              <Link href="#" className="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-accent">
-                <CircleIcon size={16} /> To Do
-              </Link>
-              <Link href="#" className="flex items-center gap-2 px-3 py-2 rounded-md hover:bg-accent">
-                <CircleCheckIcon size={16} /> Done
-              </Link>
+                      <span>{category.name}</span>
+                      <ChevronRight
+                        className={`ml-2 w-4 h-4 transition-transform ${
+                          submenuOpen === category.name ? "rotate-90" : ""
+                        }`}
+                      />
+                    </button>
+                    {submenuOpen === category.name &&
+                      category.subCategories &&
+                      category.subCategories.length > 0 && (
+                        <div className="ml-6 mt-1 space-y-1">
+                          {category.subCategories.map(
+                            (sub: any, subIdx: number) => (
+                              <Link
+                                key={subIdx}
+                                href={sub.slug}
+                                className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
+                                onClick={() => setIsOpen(false)}
+                              >
+                                {sub.title}
+                              </Link>
+                            )
+                          )}
+                        </div>
+                      )}
+                  </div>
+                ))}
             </div>
           </div>
 
@@ -221,14 +277,32 @@ function ListItem({
   title,
   children,
   href,
+  icon,
   ...props
-}: React.ComponentPropsWithoutRef<"div"> & { href: string; title: string }) {
+}: React.ComponentPropsWithoutRef<"div"> & {
+  href: string;
+  title: string;
+  icon?: boolean;
+}) {
   return (
     <div {...props}>
       <NavigationMenuLink asChild>
-        <Link href={href} className="block p-2 rounded-md hover:bg-muted transition">
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="text-muted-foreground text-sm leading-snug">{children}</p>
+        <Link
+          href={href}
+          className="block p-2 rounded-md hover:bg-muted transition"
+        >
+          <div className="text-sm font-medium leading-none">
+            {" "}
+            <span className="flex items-center justify-between w-full">
+              <span>{title}</span>
+              {icon && (
+                <ChevronRight className="ml-2 w-4 h-4 text-muted-foreground" />
+              )}
+            </span>
+          </div>
+          <p className="text-muted-foreground text-sm leading-snug">
+            {children}
+          </p>
         </Link>
       </NavigationMenuLink>
     </div>

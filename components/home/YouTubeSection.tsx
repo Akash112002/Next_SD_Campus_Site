@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Play } from "lucide-react";
 import YouTubePlayBtn from "@/assets/images/home/youtube-play-btn.png";
 import Image from "next/image";
+import Link from "next/link";
 export default function YouTubeSection() {
   const channels = [
     {
@@ -27,7 +28,7 @@ export default function YouTubeSection() {
 
       <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-2 items-center">
         {channels.map((channel, i) => (
-          <a
+          <Link
             key={i}
             href={channel.link}
             target="_blank"
@@ -46,7 +47,7 @@ export default function YouTubeSection() {
             <span className="text-lg font-semibold text-black text-center">
               {channel.name}
             </span>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
