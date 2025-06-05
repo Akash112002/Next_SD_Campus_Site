@@ -14,7 +14,9 @@ import { getBannerApi, getCatApi, getAllTeachersApi, getAllTestimonalApi, signup
   getLectureByIdApi,
   getTodayClassesApi,
   getMyCoursesByBatchApi,
-  getSubjectOfBatchApi} from "@/api/Home";
+  getSubjectOfBatchApi,
+  getBatchDoubtsApi,
+  getQuizzDetailsByBatchIdApi} from "@/api/Home";
 import axios from "axios";
 import { Eclipse } from "lucide-react";
 
@@ -141,3 +143,15 @@ export async function getSubjectOfBatch(paramDetails:any){
   const subjectByBatchInfo = await getSubjectOfBatchApi(paramDetails);
   return subjectByBatchInfo?.data;
 }
+
+export async function getBatchDoubt(paramDetails:any) {
+  const batchDoubtInfo = await getBatchDoubtsApi(paramDetails);
+  return batchDoubtInfo?.data;
+}
+
+export async function getQuizzDetailsByBatchId(paramDetails:any){
+  const quizzInfo = await getQuizzDetailsByBatchIdApi(paramDetails);
+  return quizzInfo;
+}
+
+// export async function getQuizById

@@ -243,3 +243,33 @@ export const getSubjectOfBatchApi = async (paramDetails:any) => {
     throw error;
   }
 }
+
+export const getBatchDoubtsApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`user/getBatchDoubts?batchId=${paramDetails?.batchId}&page=${paramDetails?.page}&pageSize=${paramDetails?.pageSize}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting batch Doubts :", error);
+    throw error;
+  }
+}
+
+export const getQuizzDetailsByBatchIdApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getQuizDetailsByBatchId/${paramDetails?.batchId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting quizzes :", error);
+    throw error;
+  }
+}
+
+export const getQuizzByIdApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getQuizById/${paramDetails?.quizzId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting quizz details :", error);
+    throw error;
+  }
+}
