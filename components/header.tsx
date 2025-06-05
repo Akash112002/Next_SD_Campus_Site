@@ -179,7 +179,7 @@ export default function Navbar() {
                   className={navigationMenuTriggerStyle()}
                   asChild
                 >
-                  <Link href="/docs">About</Link>
+                  <Link href="/about">About</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
@@ -263,10 +263,11 @@ export default function Navbar() {
                 ))}
             </div>
           </div>
-
-          <Button variant="default" className="w-full mt-2">
-            Sign In
-          </Button>
+          <Link href="/login" passHref>
+            <Button variant="default" className="w-full mt-2">
+              Sign In
+            </Button>
+          </Link>
         </div>
       )}
     </header>
