@@ -273,3 +273,192 @@ export const getQuizzByIdApi = async (paramDetails:any) => {
     throw error;
   }
 }
+
+export const getQuestionsByQuizzIdApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`adminPanel/getQuestionsByQuizId/${paramDetails?.quizzId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting questions by quizz id :", error);
+    throw error;
+  }
+}
+
+export const attemptQuizzApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post(`webContains/attemptQuiz/${paramDetails?.quizzId}`,paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while submitting quizz answer :", error);
+    throw error;
+  }
+}
+
+export const getQuizzResultApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getQuizResult?quizId=${paramDetails?.quizId}&attemptId=${paramDetails?.attemptId}`);
+    return response.data
+  } catch (error) {
+    console.log("Error getting quizz result :", error);
+    throw error;
+  }
+}
+
+export const getLeaderBoardApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getleaderBoard/${paramDetails?.quizzId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting leader board :", error);
+    throw error;
+  }
+}
+
+export const getLecturesOfSubjectApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getLecturesOfSubject?subjectId=${paramDetails?.subjectId}&batchSlug=${paramDetails?.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting lecture of Subject :", error);
+    throw error;
+  }
+}
+
+export const getBatchCommunityApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`getBatchCommunities?batchId=${paramDetails?.batchId}&page=${paramDetails?.page}&pageSize=${paramDetails?.pageAp}`);
+    return response.data;
+  } catch (error) {
+    console.log("Eerror getting battch community :", error);
+    throw error;
+  }
+}
+export const getBatchMycommunitiesApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`user/getBatchMyCommunities?batchId=${paramDetails?.batchId}&page=${paramDetails?.page}&pageSize=${paramDetails?.pageSize}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting my batch communities :", error);
+    throw error;
+  }
+}
+
+export const createCommunityApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post("user/createCommunity",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while creating cummunity :", error);
+    throw error;
+  }
+}
+
+export const getAnnouncementsByBatchApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`webContains/getAnnouncementsByBatch/${paramDetails?.batchSlug}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting announcements :", error);
+    throw error;
+  }
+}
+
+export const likeOrRemoveLikeOfShortApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post("learning/likeOrRemoveLikeOfShort",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while sending like :", error);
+    throw error;
+  }
+}
+
+export const viewedApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post("learning/viewed",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while sending viewed :", error);
+    throw error;
+  }
+}
+
+export const getReferralTransApi = async () => {
+  try {
+    const response = await axiosInstance.get("adminPanel/getRefaralTxn");
+    return response.data;
+  } catch (error) {
+    console.log("Error getting referral trans :", error);
+    throw error;
+  }
+}
+
+export const getAllPostsApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`community/getAllPosts?page=${paramDetails?.page}&pageSize=${paramDetails?.pageSize}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting all posts :", error);
+    throw error;
+  }
+}
+
+export const likeOrRemoveLikeApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post(`learning/likeOrRemoveLike?postId=${paramDetails?.postId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error while sending like :", error);
+    throw error;
+  }
+}
+
+export const getPostByIdApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`community/getPostById/${paramDetails?.postId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting post :", error);
+    throw error;
+  }
+}
+
+export const getCommentsByPostIdApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get(`community/getCommentsByPostId/${paramDetails?.postId}?page=${paramDetails?.page}&pageSize=${paramDetails?.pageSize}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error getting comments :", error);
+    throw error;
+  }
+}
+
+export const addCommentsToPostApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.get("community/addCommentToPost",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while sending comment :", error);
+    throw error;
+  }
+}
+
+export const updateIsReadNotificationApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.put(`Notification/updateIsRead/${paramDetails?.notificationId}`);
+    return response.data;
+  } catch (error) {
+    console.log("Error while is read :", error);
+    throw error;
+  }
+}
+
+export const createCtaApi = async (paramDetails:any) => {
+  try {
+    const response = await axiosInstance.post("webContains/createCTA",paramDetails);
+    return response.data;
+  } catch (error) {
+    console.log("Error while creating Cta :", error);
+    throw error;
+  }
+}

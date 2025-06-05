@@ -16,7 +16,27 @@ import { getBannerApi, getCatApi, getAllTeachersApi, getAllTestimonalApi, signup
   getMyCoursesByBatchApi,
   getSubjectOfBatchApi,
   getBatchDoubtsApi,
-  getQuizzDetailsByBatchIdApi} from "@/api/Home";
+  getQuizzDetailsByBatchIdApi,
+  getQuizzByIdApi,
+  getQuestionsByQuizzIdApi,
+  attemptQuizzApi,
+  getQuizzResultApi,
+  getLeaderBoardApi,
+  getLecturesOfSubjectApi,
+  getBatchCommunityApi,
+  getBatchMycommunitiesApi,
+  createCommunityApi,
+  getAnnouncementsByBatchApi,
+  likeOrRemoveLikeOfShortApi,
+  viewedApi,
+  getReferralTransApi,
+  getAllPostsApi,
+  likeOrRemoveLikeApi,
+  getPostByIdApi,
+  getCommentsByPostIdApi,
+  addCommentsToPostApi,
+  updateIsReadNotificationApi,
+  createCtaApi} from "@/api/Home";
 import axios from "axios";
 import { Eclipse } from "lucide-react";
 
@@ -154,4 +174,102 @@ export async function getQuizzDetailsByBatchId(paramDetails:any){
   return quizzInfo;
 }
 
-// export async function getQuizById
+export async function getQuizzById(paramDetails:any){
+  const quizzDetailsInfo = await getQuizzByIdApi(paramDetails);
+  return quizzDetailsInfo?.data;
+}
+
+export async function getQuestionsByQuizzId(paramDetails:any) {
+  const questionsInfo = await getQuestionsByQuizzIdApi(paramDetails);
+  return questionsInfo?.data;
+}
+
+export async function attemptQuizz(paramDetails:any) {
+  const attemptQuizzInfo = await attemptQuizzApi(paramDetails);
+  return attemptQuizzInfo?.data;
+}
+
+export async function getQuizzResult(paramDetails:any) {
+  const quizzResultInfo = await getQuizzResultApi(paramDetails);
+  return quizzResultInfo?.data;
+}
+
+export async function getLeaderBoard(paramDetails:any) {
+  const leaderBoardInfo = await getLeaderBoardApi(paramDetails);
+  return leaderBoardInfo?.data;
+}
+
+export async function getLecturesOfSubject(paramDetails:any) {
+  const lecturesOfSubjectInfo = await getLecturesOfSubjectApi(paramDetails);
+  return lecturesOfSubjectInfo?.data;
+}
+
+export async function getBatchCommunities (paramDetails:any) {
+  const batchCommunitiesInfo = await getBatchCommunityApi(paramDetails);
+  return batchCommunitiesInfo;
+}
+
+export async function getBatchMyCommunities (paramDetails:any) {
+  const batchMyCommunitiesInfo = await getBatchMycommunitiesApi(paramDetails);
+  return batchMyCommunitiesInfo?.data;
+}
+
+export async function createCommunity(paramDetails:any) {
+  const createCommunityInfo = await createCommunityApi(paramDetails);
+  return createCommunityInfo?.data;
+}
+
+export async function getAnnouncementsByBatch(paramDetails:any) {
+  const announcementsInfo = await getAnnouncementsByBatchApi(paramDetails);
+  return announcementsInfo?.data;
+}
+
+export async function likeOrRemoveLikeOfShort(paramDetails:any) {
+  const likeOrRemoveInfo = await likeOrRemoveLikeOfShortApi(paramDetails);
+  return likeOrRemoveInfo?.data;
+}
+
+export async function viewed(paramDetails:any) {
+  const viewInfo = await viewedApi(paramDetails);
+  return viewInfo?.data;
+}
+
+export async function getReferralTrans() {
+  const referralTransInfo = await getReferralTransApi();
+  return referralTransInfo?.data;
+}
+
+export async function getAllPosts(paramDetails:any) {
+  const allPostsInfo = await getAllPostsApi(paramDetails);
+  return allPostsInfo?.data;
+}
+
+export async function likeOrRemoveLike(paramDetails:any) {
+  const likeOrRemoveInfo = await likeOrRemoveLikeApi(paramDetails);
+  return likeOrRemoveInfo?.data;
+}
+
+export async function getPostById(paramDetails:any) {
+  const postInfo = await getPostByIdApi(paramDetails);
+  return postInfo?.data;
+}
+
+export async function getCommentsByPostId(paramDetails:any) {
+  const commentsInfo = await getCommentsByPostIdApi(paramDetails);
+  return commentsInfo?.data;
+}
+
+export async function addCommentsToPost(paramDetails:any) {
+  const addCommentInfo = await addCommentsToPostApi(paramDetails);
+  return addCommentInfo?.data;
+}
+
+export async function updateIsReadNotification(paramDetails:any) {
+  const isReadInfo = await updateIsReadNotificationApi(paramDetails);
+  return isReadInfo?.data;
+}
+
+export async function createCta(paramDetails:any) {
+  const createCtaInfo = await createCtaApi(paramDetails);
+  return createCtaInfo?.data;
+}
