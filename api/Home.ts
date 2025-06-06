@@ -226,7 +226,8 @@ export const getTodayClassesApi = async () => {
 
 export const getMyCoursesByBatchApi = async (paramDetails:any) => {
   try {
-    const response = await axiosInstance.get(`webContains/getMyCoursesByBatch/${paramDetails.batchSlug}`);
+    console.log("==========",paramDetails);
+    const response = await axiosInstance.get(`webContains/getMyCoursesByBatch/${paramDetails?.batchSlug}`);
     return response.data;
   } catch (error) {
     console.log("Error getting my courses by batch :", error);
@@ -236,7 +237,7 @@ export const getMyCoursesByBatchApi = async (paramDetails:any) => {
 
 export const getSubjectOfBatchApi = async (paramDetails:any) => {
   try {
-    const response = await axiosInstance.get(`webContains/getSubjectOfBatch?batchSlug=${paramDetails.batchSlug}`);
+    const response = await axiosInstance.get(`webContains/getSubjectOfBatch?batchSlug=${paramDetails?.batchSlug}`);
     return response.data;
   } catch (error) {
     console.log("Error getting subject of batch :", error);

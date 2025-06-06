@@ -12,12 +12,14 @@ const axiosInstance = axios.create({
 // Add a request interceptor to include the authentication token
 axiosInstance.interceptors.request.use(
   (config) => {
-    if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('authToken');
+    // if (typeof window !== 'undefined') {
+      // const token = localStorage.getItem('authToken');
+      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NDkyMTM4NDUsImV4cCI6MTc4MDc0OTg0NX0.AcDyXgSnMoQxJPBMPL8G9-7iqAe7PLLlVwrDLpfqSpI";
+      console.log("server token",token)
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       }
-    }
+    // }
     return config;
   },
   (error) => {
