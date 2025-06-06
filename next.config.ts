@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
     domains: [
       'www.sdcampus.com',
       'static.sdcampus.com',
-      'd1mbj426mo5twu.cloudfront.net'
+      'd1mbj426mo5twu.cloudfront.net',
+      'https://www.youtube.com'
     ],
   },
 };

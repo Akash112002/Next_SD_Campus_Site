@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import EnterOTPImg from "@/assets/login-img/Enter-OTP-Img.png";
-import OTP2 from "@/app/login-img/OTP-2.png"
+import OTP2 from "@/assets/login-img/otp-2.png"
 import {verifyOtp} from "@/actions/home"
 
 export default function OTP() {
