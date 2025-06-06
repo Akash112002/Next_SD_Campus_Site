@@ -3,26 +3,27 @@ import { Play } from "lucide-react";
 import YouTubePlayBtn from "@/assets/images/home/youtube-play-btn.png";
 import Image from "next/image";
 import Link from "next/link";
+
 export default function YouTubeSection() {
   const channels = [
     {
-      name: "SD CAMPUS : SAINIK | JNV | RMS",
-      link: "https://youtube.com/@sdcampus_sainik", // example URL
+      name: "SD Campus",
+      link: "https://www.youtube.com/@sdcampusofficial",
     },
     {
-      name: "SD CAMPUS",
-      link: "https://youtube.com/@sdcampus",
+      name: "SD CAMPUS : MyTuitionClass",
+      link: "https://www.youtube.com/@sdcampusmytuitionclass",
     },
     {
-      name: "SD CAMPUS : SAINIK | JNV | RMS",
-      link: "https://youtube.com/@sdcampus_sainik2",
+      name: "SD Campus Sainik & JNV School English",
+      link: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish",
     },
   ];
 
   return (
     <section className="py-10 px-10">
       <h2 className="lg:text-2xl text-lg font-semibold mb-8">
-        Stay Tune With <span className="text-primary">Sd Campus YouTube</span>{" "}
+        Stay Tuned With <span className="text-primary">SD Campus YouTube</span>{" "}
         Channels    
       </h2>
 
@@ -41,8 +42,10 @@ export default function YouTubeSection() {
           >
             <Image
               src={YouTubePlayBtn}
-              className="mb-4"
-              alt="You Tube Play btn"
+              className="mb-4 cursor-pointer"
+              alt="YouTube Play Button"
+              width={80}
+              height={80}
             />
             <span className="text-lg font-semibold text-black text-center">
               {channel.name}

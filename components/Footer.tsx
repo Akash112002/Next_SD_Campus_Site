@@ -6,8 +6,6 @@ import {
   BsLinkedin,
   BsTwitterX,
 } from "react-icons/bs";
-import { FaFacebook } from "react-icons/fa";
-import { LiaLinkedin } from "react-icons/lia";
 import { Button } from "./ui/button";
 import Logo from "@/public/logo.png";
 import PlayStoreImg from "@/assets/images/footer/playStore.png";
@@ -20,7 +18,6 @@ function Footer() {
     <footer className="bg-(--footer-bg-color) text-gray-600 py-12 px-9 w-full">
       <div className="px-12">
         {/* QR Code and App Download Section */}
-
         <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-6">
           <div className="w-full">
             <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
@@ -39,7 +36,8 @@ function Footer() {
             <Image src={FooterSideImage} alt="Sd Campus" />
           </div>
         </div>
-        <hr className="border-1 border-gray-500 mb-2"></hr>
+        <hr className="border-1 border-gray-500 mb-2" />
+
         {/* Footer Links */}
         <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8">
           {/* Company */}
@@ -74,7 +72,7 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">POLICIES</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="/terms-and-conditions" className="hover:text-blue-400">
                   Terms & Conditions
                 </Link>
               </li>
@@ -135,7 +133,9 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <hr className="border-1 border-gray-500 mb-5"></hr>
+
+        <hr className="border-1 border-gray-500 mb-5" />
+
         {/* Social Media Links */}
         <div className="flex flex-row justify-center gap-2">
           <div className="border-gray-700">
@@ -156,8 +156,6 @@ function Footer() {
             </Link>
           </div>
         </div>
-
-        {/* Copyright */}
       </div>
     </footer>
   );

@@ -1,105 +1,164 @@
-"use client";
+import Link from "next/link";
 import React from "react";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import {
-  FaWhatsapp,
-  FaBullhorn,
-  FaUserFriends,
-  FaHandHoldingUsd,
-} from "react-icons/fa";
+  BsFacebook,
+  BsInstagram,
+  BsLinkedin,
+  BsTwitterX,
+} from "react-icons/bs";
+import { Button } from "./ui/button";
+import Logo from "@/public/logo.png";
+import PlayStoreImg from "@/assets/images/footer/playStore.png";
+import QrImage from "@/assets/images/footer/qr-img.png";
+import FooterSideImage from "@/assets/images/footer/footer-side-image.png";
+import Image from "next/image";
 
-// Importing images correctly
-import referEarnBanner from "@/assets/images/explore-imgs/refer-earn-banner.png";
-import referralImage from "@/assets/images/explore-imgs/refer-earn-banner.png"; // ✅ Your image goes here
-
-const ReferPage: React.FC = () => {
+function Footer() {
   return (
-    <div className="flex flex-col items-center p-8 space-y-8">
+    <footer className="bg-(--footer-bg-color) text-gray-600 py-12 px-9 w-full">
+      <div className="px-12">
+        {/* QR Code and App Download Section */}
+        <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-6">
+          <div className="w-full">
+            <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
+            <h3 className="text-xl text-primary font-semibold">Download Our App </h3>
 
-      {/* Header Banner */}
-      <div className="w-[1020px] h-[150px] rounded-[12px] shadow bg-[#FFF8E5] p-6 flex justify-between items-center">
-        <h2 className="text-2xl font-semibold">
-          Earn Cash upto <span className="text-primary">₹20</span> in your bank account for Every Friend you refer
-        </h2>
-        <Image
-          src={referEarnBanner}
-          alt="Banner"
-          width={150}
-          height={100}
-          className="rounded-md"
-        />
-      </div>
+            <div className="flex flex-col gap-3 mt-3 w-full">
+              <div>
+                <Image width={200} height={200} src={QrImage} alt="SD Campus App" />
+              </div>
+              <div className="w-[180px]">
+                <Image src={PlayStoreImg} alt="SD Campus App" />
+              </div>
+            </div>
+          </div>
+          <div className="">
+            <Image src={FooterSideImage} alt="Sd Campus" />
+          </div>
+        </div>
+        <hr className="border-1 border-gray-500 mb-2" />
 
-      {/* Image Section */}
-      <div className="w-[1015px] h-[419px] bg-gray-100 rounded-[12px] overflow-hidden">
-        <Image
-          src={referralImage}
-          alt="Referral Banner"
-          width={1015}
-          height={419}
-          className="w-full h-full object-cover"
-        />
-      </div>
+        {/* Footer Links */}
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8">
+          {/* Company */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">COMPANY</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/" className="hover:text-blue-400">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-blue-400">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact-us" className="hover:text-blue-400">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  Exams
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-      {/* Rewards & Referral Code Section */}
-      <div className="flex space-x-4">
-        {/* Total Rewards Box */}
-        <div className="w-[494px] h-[141px] border rounded-[12px] p-4 flex flex-col justify-between">
-          <h3 className="text-lg font-semibold">Total Rewards Earned</h3>
-          <hr />
-          <div className="flex justify-between items-center">
-            <span className="text-red-600 text-2xl font-bold">₹0</span>
-            <Button className="bg-white text-orange-600 border-orange-500 hover:bg-orange-600">
-              Random Now
-            </Button>
+          {/* Policies */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">POLICIES</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/terms-and-conditions" className="hover:text-blue-400">
+                  Terms & Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  Return & Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-blue-400">
+                  Privacy Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Courses */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">COURSES</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  Live Classes
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  Mock Tests
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  Study Material
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  Stationery Items
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Our Products */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4">OUR PRODUCTS</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  SD Campus Learning App
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-blue-400">
+                  SD Parent App
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Share Referral Code Box */}
-        <div className="w-[494px] h-[141px] border rounded-[12px] p-4 flex flex-col justify-between">
-          <h3 className="text-lg font-semibold">Share Your Referral Code</h3>
-          <div className="flex space-x-4 mt-2">
-            <Button variant="outline">REF12345</Button>
-            <Button className="flex items-right gap-2 justify-right bg-orange-500 text-white hover:bg-amber-600">
-              <FaWhatsapp /> Invite Your Friends
-            </Button>
+        <hr className="border-1 border-gray-500 mb-5" />
+
+        {/* Social Media Links */}
+        <div className="flex flex-row justify-center gap-2">
+          <div className="border-gray-700">
+            Copyright © 2024 SD Campus EdTech Pvt. Ltd. All Rights Reserved.
+          </div>
+          <div className="flex space-x-2 text-center justify-center items-center">
+            <Link href="#" className="text-gray-400 hover:text-white">
+              <BsFacebook size={18} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white">
+              <BsTwitterX size={18} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white">
+              <BsInstagram size={18} />
+            </Link>
+            <Link href="#" className="text-gray-400 hover:text-white">
+              <BsLinkedin size={18} />
+            </Link>
           </div>
         </div>
       </div>
-
-      {/* How it Works Section */}
-      <div className="w-[1020px] h-[273px] border rounded-[12px] p-6 space-y-3">
-        <h1 className="text-xl font-bold">How it Works?</h1>
-        <hr />
-        <div className="flex items-start gap-3">
-          <FaBullhorn className="text-gray-600 mt-1" />
-          <p>Share your referral code or link with your friends.</p>
-        </div>
-        <div className="flex items-start gap-3">
-          <FaUserFriends className="text-gray-600 mt-1" />
-          <p>Friends sign-up with your link or referral code.</p>
-        </div>
-        <div className="flex items-start gap-3">
-          <FaHandHoldingUsd className="text-gray-600 mt-1" />
-          <p>
-            When your friend makes a purchase, you get ₹20 cashback from SD Campus.
-            Your friends also get a discount on any purchase from SD Campus.
-          </p>
-        </div>
-      </div>
-
-      {/* Terms and Conditions Section */}
-      <div className="w-[1013px] h-[159px] border rounded-[12px] p-6">
-        <h1 className="text-xl font-bold">Terms and Conditions</h1>
-        <hr className="my-2" />
-        <p>
-          Cashback will be credited to your registered mobile number +91xxxxxxxxxx. 
-          You may change your number to get cashback in another mobile number.
-        </p>
-      </div>
-    </div>
+    </footer>
   );
-};
+}
 
-export default ReferPage;
+export default Footer;

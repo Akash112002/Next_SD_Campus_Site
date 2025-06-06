@@ -22,6 +22,7 @@ const MyCourses: React.FC = () => {
             qualification: "M.Sc. (CSB, M University, Kanpur)",
             profilePhoto: "/images/home/teachers/sanjay.png",
             experience: 4,
+            
         },
         {
             id: 2,
