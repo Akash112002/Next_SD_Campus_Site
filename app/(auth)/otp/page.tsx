@@ -3,8 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import EnterOTPImg from "@/assets/login-img/Enter-OTP-Img.png";
-import OTP2 from "@/assets/login-img/otp-2.png"
-import {verifyOtp} from "@/actions/home"
+import OTP2 from "@/assets/login-img/otp-2.png";
+import {verifyOtp} from "@/actions/home";
 
 export default function OTP() {
     const [otp, setOtp] = useState("");
@@ -27,6 +27,9 @@ export default function OTP() {
         console.log(verifyOtpRes);
         console.log("verifying OTP to:", otp);
         if (verifyOtpRes?.status) {
+            console.log("before",localStorage.getItem("authToken"))
+            localStorage.setItem("authToken", verifyOtpRes?.data?.token);
+            console.log("after",localStorage.getItem("authToken"))
             router.push("/learning/home");
         }else{
             router.push("/")
