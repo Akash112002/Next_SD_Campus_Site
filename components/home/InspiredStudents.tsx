@@ -20,7 +20,9 @@ import secondBannerImg from "@/assets/images/home/secondBanner.png";
 import Image from 'next/image';
 
 function InspiredStudents() {
+    const serverImage = "https://static.sdcampus.com/Banner/Sainik_Result_Slide_1749297919.jpg";
     const sliderImages = [
+    "https://static.sdcampus.com/Banner/Sainik_Result_Slide_1749297919.jpg",
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
@@ -48,7 +50,7 @@ function InspiredStudents() {
               <CarouselItem key={index}>
                 <Card className={`hover:shadow-xl p-0 gap-0`}>
                   <CardContent className="h-full p-0">
-                    <Image src={secondBannerImg} alt="Books" />
+                    <Image src={serverImage} width={1200} height={0}    alt="Books" />
                   </CardContent>
                 </Card>
               </CarouselItem>
