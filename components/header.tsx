@@ -71,7 +71,7 @@ export default function Navbar() {
                             // onMouseLeave={() => setHoveredCategory(null)}
                           >
                             <ListItem
-                              href="/docs"
+                              href={category.slug}
                               title={category?.name ?? ""}
                               icon={true}
                               className={`cursor-pointer p-2 hover:p-2 hover:shadow ${
@@ -91,7 +91,7 @@ export default function Navbar() {
                             <ListItem
                               key={subIdx}
                               className="shadow p-2 hover:p-2"
-                              href={sub.slug}
+                              href={`${categoryData[hoveredCategory].slug}/${sub.slug}`}
                               title={sub?.title ?? ""}
                             />
                           )

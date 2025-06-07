@@ -44,7 +44,7 @@ const SchoolEntranceExams = ({ batchesData }: { batchesData: any }) => {
       <div className="mt-4 text-gray-700">
         {batchesData &&
           batchesData?.batches.map((batch: any, index: number) => (
-            <div className="w-[335px] h-[497px] rounded-[12px] border border-gray-300 shadow-md p-2">
+            <div key={index} className="w-[335px] h-[497px] rounded-[12px] border border-gray-300 shadow-md p-2">
               <img
                 src="/sample-image.jpg"
                 alt="Batch"

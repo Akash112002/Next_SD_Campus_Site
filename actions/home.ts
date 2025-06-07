@@ -36,9 +36,20 @@ import { getBannerApi, getCatApi, getAllTeachersApi, getAllTestimonalApi, signup
   getCommentsByPostIdApi,
   addCommentsToPostApi,
   updateIsReadNotificationApi,
-  createCtaApi} from "@/api/Home";
+  createCtaApi,
+  getCategoriesPageApi} from "@/api/Home";
 import axios from "axios";
 import { Eclipse } from "lucide-react";
+
+export async function getCategoriesPage(data:any) {
+  try {
+    const response = await getCategoriesPageApi(data);
+    return response?.data;
+  } catch (error) {
+    console.error("Error fetching categories:", error);
+    throw error;
+  }
+}
 
 export async function getBanner() {
   const bannerInfo = await getBannerApi();
