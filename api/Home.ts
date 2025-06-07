@@ -30,14 +30,14 @@ export const getCategoriesPageApi = async (data?: any) => {
       if (name === "getBanner") {
         return axiosInstance.get(uri);
       } else if (name === "getAllStaff") {
-        return axiosInstance.get(uri.replace("[limit]", data?.limit ?? 10));
+        return axiosInstance.get(uri.replace("[limit]", 10));
       } else if (name === "getAllTestimonal") {
         return axiosInstance.get(uri);
       } else if (name === "getAllBatchesDetails") {
         return axiosInstance.get(
           uri
-            .replace("[slug]", data?.categorySlug)
-            .replace("[subCategorySlug]", data?.subCategorySlug)
+            .replace("[slug]", data?.catslug)
+            .replace("[subCategorySlug]", data?.subcatslug)
             .replace("[limit]", data?.limit)
         );
       }
