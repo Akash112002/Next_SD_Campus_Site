@@ -26,6 +26,7 @@ export default function Banner({ bannerData }: BannerProps) {
   const clearNextTimeout = () => {
     if (timeout.current) clearTimeout(timeout.current);
   };
+  
 
   const startAutoSlide = () => {
     clearNextTimeout();
