@@ -23,22 +23,23 @@ const CategoryFullPageEndpoints = [
   },
 ];
 
-export const getCategoriesPageApi = async (data?: any) => {
+export const getCategoriesPageApi = async (paramsData?: any) => {
   try {
+    
     const res = CategoryFullPageEndpoints.map((endpoint: any): Promise<any> => {
       const { name, uri } = endpoint;
       if (name === "getBanner") {
         return axiosInstance.get(uri);
       } else if (name === "getAllStaff") {
-        return axiosInstance.get(uri.replace("[limit]", data?.limit ?? 10));
+        return axiosInstance.get(uri.replace("[limit]", 10));
       } else if (name === "getAllTestimonal") {
         return axiosInstance.get(uri);
       } else if (name === "getAllBatchesDetails") {
         return axiosInstance.get(
           uri
-            .replace("[slug]", data?.categorySlug)
-            .replace("[subCategorySlug]", data?.subCategorySlug)
-            .replace("[limit]", data?.limit)
+            .replace("[slug]", paramsData?.catslug)
+            .replace("[subCategorySlug]", paramsData?.subcatslug ?? null)
+            .replace("[limit]", paramsData?.limit ?? 10)
         );
       }
       // Add a fallback return to satisfy the return type
