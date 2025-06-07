@@ -23,8 +23,9 @@ const CategoryFullPageEndpoints = [
   },
 ];
 
-export const getCategoriesPageApi = async (data?: any) => {
+export const getCategoriesPageApi = async (paramsData?: any) => {
   try {
+    
     const res = CategoryFullPageEndpoints.map((endpoint: any): Promise<any> => {
       const { name, uri } = endpoint;
       if (name === "getBanner") {
@@ -36,9 +37,9 @@ export const getCategoriesPageApi = async (data?: any) => {
       } else if (name === "getAllBatchesDetails") {
         return axiosInstance.get(
           uri
-            .replace("[slug]", data?.catslug)
-            .replace("[subCategorySlug]", data?.subcatslug)
-            .replace("[limit]", data?.limit)
+            .replace("[slug]", paramsData?.catslug)
+            .replace("[subCategorySlug]", paramsData?.subcatslug ?? null)
+            .replace("[limit]", paramsData?.limit ?? 10)
         );
       }
       // Add a fallback return to satisfy the return type
