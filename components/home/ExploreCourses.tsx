@@ -11,13 +11,14 @@ import {
 } from "@/components/ui/card";
 import Image from "next/image";
 import exploreNow from "@/assets/images/home/explore-now.png";
-import Link from "next/link";
+import Link from 'next/link';
 
-function ExploreCourses({ categoryData }: { categoryData: any }) {
+function ExploreCourses({categoryData} : {categoryData : any}) {
   console.log(categoryData);
   return (
     <section className="px-10">
       <div className="flex flex-row py-4">
+        {" "}
         <span>
           <Image src={exploreNow} alt="" />
         </span>
@@ -27,10 +28,12 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </h1>
         </span>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        {/* Sainik */}
-        <Card className="rounded-2xl h-[400px] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl bg-[url('@/assets/images/home/sainikimg.png')] bg-no-repeat bg-right bg-contain">
+      <Link href="/all-courses-page" passHref>
+      
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/sainikimg.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
             <CardTitle className="text-xl">
               Sainik Schools Entrance Exams(AISSEE)
@@ -39,27 +42,23 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Link href="/all-courses-page">
-                <Button className="cursor-pointer">Class 6th</Button>
-              </Link>
-              <Link href="/all-courses-page">
-                <Button variant="secondary" className="cursor-pointer">
-                  Class 9th
-                </Button>
-              </Link>
+              <Button>Class 6th </Button>
+              <Button className="" variant="secondary">
+                Class 9th{" "}
+              </Button>
             </div>
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Link href="/all-courses-page">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
-                Explore Courses
-              </Button>
-            </Link>
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Explore Courses
+            </Button>
           </CardFooter>
         </Card>
-
-        {/* JNV */}
-        <Card className="rounded-2xl h-[400px] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl bg-[url('@/assets/images/home/jnv-img.png')] bg-no-repeat bg-right bg-contain">
+      </Link>
+      <Link href="/all-courses-page" passHref>
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/jnv-img.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
             <CardTitle className="text-xl">
               Jawahar Navodaya Vidyalaya Exams
@@ -68,54 +67,46 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Link href="/all-courses-page">
-                <Button className="cursor-pointer">Class 6th</Button>
-              </Link>
-              <Link href="/all-courses-page">
-                <Button variant="secondary" className="cursor-pointer">
-                  Class 9th
-                </Button>
-              </Link>
+              <Button>Class 6th </Button>
+              <Button className="" variant="secondary">
+                Class 9th{" "}
+              </Button>
             </div>
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Link href="/all-courses-page">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
-                Explore Courses
-              </Button>
-            </Link>
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Explore Courses
+            </Button>
           </CardFooter>
         </Card>
-
-        {/* Tuition */}
-        <Card className="rounded-2xl h-[400px] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl bg-[url('@/assets/images/home/tuition-img.png')] bg-no-repeat bg-right bg-contain">
+      </Link>
+      <Link href="/all-courses-page" passHref>
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/tuition-img.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
             <CardTitle className="text-xl">Tuition Classes</CardTitle>
             <CardDescription>Class 4th to 10th</CardDescription>
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Link href="/all-courses-page">
-                <Button className="cursor-pointer">CBSE Board</Button>
-              </Link>
-              <Link href="/all-courses-page">
-                <Button variant="secondary" className="cursor-pointer">
-                  State Board
-                </Button>
-              </Link>
+              <Button>CBSE Board</Button>
+              <Button className="" variant="secondary">
+                State Board{" "}
+              </Button>
             </div>
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Link href="/all-courses-page">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
-                Explore Courses
-              </Button>
-            </Link>
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Explore Courses
+            </Button>
           </CardFooter>
         </Card>
-
-        {/* Combo */}
-        <Card className="rounded-2xl h-[400px] transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl bg-[url('@/assets/images/home/combo.png')] bg-no-repeat bg-right bg-contain">
+      </Link>
+      <Link href="/all-courses-page" passHref>
+        <Card
+          className={`hover:shadow-xl bg-[url('@/assets/images/home/combo.png')] bg-no-repeat bg-right`}
+        >
           <CardHeader>
             <CardTitle className="text-xl">
               Combo (Sainik, JNV, Tuition)Exams
@@ -124,29 +115,28 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Link href="/all-courses-page">
-                <Button className="cursor-pointer">SAINIK</Button>
-              </Link>
-              <Link href="/all-courses-page">
-                <Button variant="secondary" className="cursor-pointer">
-                  JNV
-                </Button>
-              </Link>
-              <Link href="/all-courses-page">
-                <Button variant="secondary" className="cursor-pointer">
-                  TUITIONS
-                </Button>
-              </Link>
+              <Button>SAINIK</Button>
+              <Button className="" variant="secondary">
+                JNV{" "}
+              </Button>
+              <Button className="" variant="secondary">
+                TUITIONS{" "}
+              </Button>
             </div>
+
+            {/* <div className="mt-25">
+                <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+                  Explore Courses
+                </Button>
+              </div> */}
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Link href="/all-courses-page">
-              <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
-                Explore Courses
-              </Button>
-            </Link>
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+              Explore Courses
+            </Button>
           </CardFooter>
         </Card>
+        </Link>
       </div>
     </section>
   );
