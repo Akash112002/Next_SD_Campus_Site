@@ -1,8 +1,10 @@
 
 'use client'; 
 import { useState } from 'react';
+import Image from 'next/image';
 
-export default function SainikSchoolPage() {
+export default function SainikSchoolPage({batchDetails}:{batchDetails:any}) {
+  console.log(batchDetails,"batch full view");
   const [selectedTab, setSelectedTab] = useState<'6' | '12'>('6');
 
   return (
@@ -11,8 +13,10 @@ export default function SainikSchoolPage() {
         
         {/* Left Image */}
         <div className="md:w-1/2">
-          <img
-            src="/sainik-school.jpg"
+          <Image
+            src={batchDetails.banner}
+            width={256}
+            height={122}
             alt="Sainik School"
             className="rounded-xl w-full object-cover"
           />

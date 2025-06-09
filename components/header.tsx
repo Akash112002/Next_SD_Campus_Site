@@ -289,7 +289,7 @@ function ListItem({
     <div {...props}>
       <NavigationMenuLink asChild>
         <Link
-          href={href}
+          href={`/${href}`}
           className="block p-2 rounded-md hover:bg-muted transition"
         >
           <div className="text-sm font-medium leading-none">

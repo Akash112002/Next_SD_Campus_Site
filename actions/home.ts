@@ -47,8 +47,7 @@ import {
   createCtaApi,
   getCategoriesPageApi,
 } from "@/api/Home";
-import axios from "axios";
-import { Eclipse } from "lucide-react";
+
 
 export async function getCategoriesPage(data: any) {
   try {
@@ -120,7 +119,8 @@ export async function getAllNotifications() {
 
 export async function getBatchDetailsBySlug(paramDetails: any) {
   const batchDetailsInfo = await getBatchDetailsBySlugApi(paramDetails);
-  return batchDetailsInfo?.data;
+  console.log(batchDetailsInfo, "Batch Details Info");
+  return batchDetailsInfo;
 }
 
 export async function getLecturesByBatchSlug(paramDetails: any) {
