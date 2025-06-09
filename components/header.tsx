@@ -29,7 +29,7 @@ import { BsGooglePlay, BsPhone } from "react-icons/bs";
 import { getCat } from "@/actions/home";
 import useFetch from "@/hooks/use-fetch";
 export default function Navbar() {
-  const { loading, data:categoryData, fn: fnGetCat } = useFetch(getCat);
+  const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
 
   const [isOpen, setIsOpen] = useState(false);
   const [submenuOpen, setSubmenuOpen] = useState<string | null>(null);
@@ -83,7 +83,8 @@ export default function Navbar() {
                     </div>
                     {/* Right: Subcategories */}
                     <div className="row-span-3 min-h-[200px]">
-                      {hoveredCategory !== null && categoryData &&
+                      {hoveredCategory !== null &&
+                      categoryData &&
                       categoryData[hoveredCategory]?.subCategories &&
                       categoryData[hoveredCategory].subCategories.length > 0 ? (
                         categoryData[hoveredCategory].subCategories.map(
