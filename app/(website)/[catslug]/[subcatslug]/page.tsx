@@ -1,14 +1,15 @@
+import { getCategoriesPage } from "@/actions/home";
 import React from "react";
-import Subcat from "./__component/subcat";
-async function SubCatPage({ params }: { params: { catslug: string; subcatslug: string } }) {
-   const getParams = await params;
-   console.log(getParams);
-  return (
-    <div>
-      <h1>Sub Category Page</h1>
-      <Subcat />
-    </div>
-  );
+import AllCoursesPage from "@/components/all-courses-page/all-courses-page";
+async function SubCatPage({
+  params,
+}: {
+  params: { catslug: string; subcatslug: string };
+}) {
+  const getParams = await params;
+  const resposeData = await getCategoriesPage(getParams);
+  // console.log(resposeData, "test api");
+  return <AllCoursesPage pageData={resposeData} />;
 }
 
 export default SubCatPage;

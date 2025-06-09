@@ -53,8 +53,8 @@ import { Eclipse } from "lucide-react";
 export async function getCategoriesPage(data: any) {
   try {
     const response = await getCategoriesPageApi(data);
-    console.log(response, "response from getCategoriesPage");
-    return response?.data;
+    // console.log(response, "response from getCategoriesPage");
+    return response;
   } catch (error) {
     console.error("Error fetching categories:", error);
     throw error;
