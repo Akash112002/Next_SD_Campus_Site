@@ -21,11 +21,15 @@ const CategoryFullPageEndpoints = [
     type: "get",
     uri: "webContains/getAllBatchesDetails?categorySlug=[slug]&subCategorySlug=[subCategorySlug]&limit=[limit]",
   },
+  {
+    name: "getAllCategory",
+    type: "get",
+    uri: "webContains/getAllCategory",
+  },
 ];
 
 export const getCategoriesPageApi = async (paramsData?: any) => {
   try {
-    
     const res = CategoryFullPageEndpoints.map((endpoint: any): Promise<any> => {
       const { name, uri } = endpoint;
       if (name === "getBanner") {
@@ -38,9 +42,11 @@ export const getCategoriesPageApi = async (paramsData?: any) => {
         return axiosInstance.get(
           uri
             .replace("[slug]", paramsData?.catslug)
-            .replace("[subCategorySlug]", paramsData?.subcatslug ?? null)
+            .replace("[subCategorySlug]", paramsData?.subcatslug ?? "")
             .replace("[limit]", paramsData?.limit ?? 10)
         );
+      } else if (name === "getAllCategory") {
+        return axiosInstance.get(uri);
       }
       // Add a fallback return to satisfy the return type
       return Promise.resolve(undefined);

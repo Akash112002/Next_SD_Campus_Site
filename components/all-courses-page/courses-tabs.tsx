@@ -1,8 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { NextPage } from "next";
 import { Button } from "../ui/button";
-
+import { useParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 const tabs = [
   { id: "all", label: "ALL" },
   { id: "batches", label: "Batches for School Entrance Exams" },
@@ -10,9 +12,30 @@ const tabs = [
   { id: "combo", label: "COMBO BATCH (JNV | SAINIK)" },
 ];
 
-const SchoolEntranceExams = ({ batchesData }: { batchesData: any }) => {
+const SchoolEntranceExams = ({
+  categories,
+  batchesData,
+}: {
+  categories: any;
+  batchesData: any;
+}) => {
+  const params = useParams();
+
+  const matchedCategory = categories.find(
+    (category: any) => category.slug === params.catslug
+  );
+
+  console.log(batchesData, "matched cated khdfjb");
   const [activeTab, setActiveTab] = useState("all");
-//   console.log(batchesData, "getbacthes");
+
+  useEffect(() => {
+    const subCat = params?.subcatslug;
+    if (subCat) {
+      // console.log(subCat, "Sub cat");
+      setActiveTab(subCat.toString());
+    }
+  }, []);
+  //   console.log(batchesData, "getbacthes");
   return (
     <div className="px-0 p-6 max-w-5xl mx-auto">
       <p className="text-gray-500 mb-2">Home &gt; School Entrance Exams</p>
@@ -25,42 +48,87 @@ const SchoolEntranceExams = ({ batchesData }: { batchesData: any }) => {
 
       {/* Tabs */}
       <div className="flex space-x-4 border-b border-gray-200 mb-4">
-        {tabs.map((tab) => (
+        <Link href={`/${matchedCategory?.slug}`}>
           <Button
-            key={tab.id}
             className={`py-2 px-4 font-medium text-sm ${
-              activeTab === tab.id
-                ? "border-b-2 border-orange-600 text-black"
-                : "text-gray-600 hover:text-orange-500"
+              activeTab === "all"
+                ? "border-b-2 border-orange-600 hover:text-white text-white"
+                : "text-gray-600 bg-white hover:text-white"
             }`}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => setActiveTab("all")}
           >
-            {tab.label}
+            All
           </Button>
-        ))}
+        </Link>
+        {matchedCategory &&
+          matchedCategory?.subCategories?.map((tab: any) => (
+            <Link
+              href={
+                params?.subcatslug
+                  ? `${tab?.slug}`
+                  : `${matchedCategory.slug}/${tab?.slug}`
+              }
+              key={tab.id}
+            >
+              <Button
+                className={`py-2 px-4 font-medium text-sm ${
+                  activeTab === tab.slug
+                    ? "border-b-2 border-orange-600 hover:text-white"
+                    : "text-gray-600 bg-white hover:text-white"
+                }`}
+                onClick={() => setActiveTab(tab.slug)}
+              >
+                {tab.title}
+              </Button>
+            </Link>
+          ))}
       </div>
 
       {/* Tab Content */}
       <div className="mt-4 text-gray-700">
-        {batchesData &&
-          batchesData?.batches.map((batch: any, index: number) => (
-            <div key={index} className="w-[335px] h-[497px] rounded-[12px] border border-gray-300 shadow-md p-2">
-              <img
-                src="/sample-image.jpg"
-                alt="Batch"
-                className="w-[310px] h-[400px] rounded-[8px] mx-auto mb-2"
-              />
-              <hr className="mb-3" />
-              <div className="flex justify-between px-1">
-                <button className="w-[151.89px] h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium">
-                  Explore
-                </button>
-                <button className="w-[151.89px] h-[46px] rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
-                  Buy Now
-                </button>
+        {batchesData && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {batchesData.batches.map((batch: any, index: number) => (
+              <div
+                key={index}
+                className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
+              >
+                <img
+                  src={batch?.banner ?? ""}
+                  alt="Batch"
+                  className="w-full rounded-t-[12px]"
+                />
+                <hr className="mb-3" />
+                <div className="flex justify-between gap-2">
+                  <Link
+                    className="w-full"
+                    href={
+                      params?.subcatslug
+                        ? `${batch.batchSlug}`
+                        : `${matchedCategory.slug}/${batch.batchSlug}`
+                    }
+                  >
+                    <button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium">
+                      Explore
+                    </button>
+                  </Link>
+                  <Link
+                    className="w-full"
+                    href={
+                      params?.subcatslug
+                        ? `${batch.batchSlug}`
+                        : `${matchedCategory.slug}/${batch.batchSlug}`
+                    }
+                  >
+                    <button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
+                      Buy Now
+                    </button>
+                  </Link>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        )}
 
         {activeTab === "batches" && (
           <p>Here are the dedicated batches for school entrance exams.</p>
