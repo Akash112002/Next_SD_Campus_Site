@@ -8,102 +8,58 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-
 import Image from "next/image";
 
-export default function Banner({bannerData}:{bannerData:any}) {
+export default function Banner({ bannerData }: { bannerData: any }) {
+  const [api, setApi] = React.useState<CarouselApi | null>(null);
 
-  console.log(bannerData,"get banner");
-  // const sliderImages = [
-  //   "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
-  //   "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
-  //   "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
-  //   "https://static.sdcampus.com/Banner/SD_Publication/TEACHING_EXAMS_1745495327.jpg",
-  //   "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
-  // ];
+  // Auto-slide every 5 seconds
+  React.useEffect(() => {
+    if (!api) return;
+
+    const interval = setInterval(() => {
+      api.scrollNext();
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [api]);
 
   return (
-    <>
-      <section className="px-10">
-        <Carousel className="rounded-lg shadow-lg">
+    <div>
+    <section className="px-4 sm:px-10 pt-4">
+      <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+        <Carousel setApi={setApi} opts={{ loop: true }}>
           <CarouselContent>
-            {bannerData && bannerData.map((item:any, index:number) => (
-              <CarouselItem key={index}>
-                <div className="relative h-64 w-full">
-                  {" "}
-                  {/* Container must have position:relative */}
-                  <Image
-                    src={item?.url}
-                    alt="Banner"
-                    fill
-                    className="object-cover" // or object-contain
-                    sizes="100vw"
-                  />
-                </div>
-              </CarouselItem>
-            ))}
+            {bannerData &&
+              bannerData.map((item: any, index: number) => (
+                <CarouselItem key={index}>
+                  <div className="relative h-[414px] w-full group">
+                    {/* Image */}
+                    <Image
+                      src={item?.url}
+                      alt={`Banner ${index + 1}`}
+                      fill
+                      className="object-contain transition-transform duration-1000 ease-in-out group-hover:scale-105"
+                      sizes="100vw"
+                      priority
+                    />
+
+                    {/* Optional Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40 z-10" />
+
+                    {/* Optional Text Overlay (You can bind real data here too) */}
+                    {/* <div className="absolute bottom-4 left-4 z-20 text-white text-xl font-semibold drop-shadow-lg">
+                      Your Promo Text Here
+                    </div> */}
+                  </div>
+                </CarouselItem>
+              ))}
           </CarouselContent>
-          <CarouselPrevious className="left-2" />
-          <CarouselNext className="right-2" />
+          <CarouselPrevious className="left-2 z-30" />
+          <CarouselNext className="right-2 z-30" />
         </Carousel>
-      </section>
-
-      {/* Rest banner will put here */}
-
-      {/* {Educator section} */}
-
-      {/* <div className="flex flex-col lg:flex-row gap-8 items-center bg-(--footer-bg-color)">
-        <div className="w-full p-10">
-          <div className="flex flex-row gap-2 text-2xl py-5">
-            India's top
-            <span className="flex flex-col">
-              <span className="text-primary font-bold">Educators</span>
-              <span>
-                <Image
-                  src={headingUnderline}
-                  width={100}
-                  height={100}
-                  alt="Course"
-                />
-              </span>
-              <span>
-                <Image
-                  src={headingUnderline}
-                  width={100}
-                  height={100}
-                  alt="Course"
-                />
-              </span>
-            </span>
-            To learn from
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
-            <Card
-              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
-            >
-              <CardContent>
-                <div className="mt-25">
-                  <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
-                    Explore Courses
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-            <Card
-              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
-            ></Card>
-            <Card
-              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
-            ></Card>
-            <Card
-              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
-            ></Card>
-            <Card
-              className={`hover:shadow-xl bg-[url('@/assets/images/home/card-cone.png')] bg-no-repeat bg-right`}
-            ></Card>
-          </div>
-        </div>
-      </div> */}
-    </>
+      </div>
+    </section>
+    </div>
   );
 }

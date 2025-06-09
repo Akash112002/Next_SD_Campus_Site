@@ -16,7 +16,7 @@ import ptm from "@/assets/images/course-card/ptm.png";
 import dailypp from "@/assets/images/course-card/dailypp.png";
 import card5 from "@/assets/images/course-card/card5.png";
 import card6 from "@/assets/images/course-card/card6.png";
-import MobileWithMsg from "@/assets/images/course-card/Course-Features.png";
+import MobileWithMsg from "@/assets/images/course-card/coursefeatures.png";
 
 function CourseFearure() {
   return (

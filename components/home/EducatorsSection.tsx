@@ -85,7 +85,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
   const [videoUrl, setVideoUrl] = useState("");
 
   return (
-    <section className="py-16 px-4 sm:px-10 bg-[#fffefb]">
+    <section className="py-8 px-4 sm:px-10 bg-[#fffefb]">
       <h2 className="text-3xl sm:text-4xl font-bold mb-4">
         India's top{" "}
         <span className="text-primary relative inline-block">
@@ -146,7 +146,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
                   variant="outline"
                   className="rounded-full border border-gray-400 hover:bg-gray-100"
                 >
-                  View Detail
+                  View Details
                 </Button>
               </CardFooter>
             </Card>

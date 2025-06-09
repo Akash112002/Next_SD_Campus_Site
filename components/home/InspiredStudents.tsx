@@ -20,7 +20,7 @@ import secondBannerImg from "@/assets/images/home/secondBanner.png";
 import Image from 'next/image';
 
 function InspiredStudents() {
-    const serverImage = "https://static.sdcampus.com/Banner/Sainik_Result_Slide_1749297919.jpg";
+    const serverImage = "https://static.sdcampus.com/Banner/Sainik_Result_Slide_size_1749460627.webp";
     const sliderImages = [
     "https://static.sdcampus.com/Banner/Sainik_Result_Slide_1749297919.jpg",
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
@@ -30,7 +30,7 @@ function InspiredStudents() {
     "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
   ];
   return (
-     <section className="px-10">
+     <section className="px-10 py-8">
         <div className="flex flex-row py-1 mt-3">
           <h1 className="text-2xl font-semibold">
             Inspired students.{" "}
@@ -39,8 +39,7 @@ function InspiredStudents() {
         </div>
         <div className="text-gray-500 py-2">
           <p>
-            Giving wings to a millions dreams,
-            <br /> a million more to go
+            Giving wings to a millions dreams,a million more to go
           </p>
         </div>
 
