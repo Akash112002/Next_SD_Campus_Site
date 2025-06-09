@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
-import QueryFormImg from "@/assets/images/home/query--form.png";
+import QueryFormImg from "@/assets/images/home/queryform.png";
 import QueryForm from "./QueryForm";
 function FormSection() {
   return (

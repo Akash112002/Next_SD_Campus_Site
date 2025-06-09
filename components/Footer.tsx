@@ -10,7 +10,7 @@ import { Button } from "./ui/button";
 import Logo from "@/public/logo.png";
 import PlayStoreImg from "@/assets/images/footer/playStore.png";
 import QrImage from "@/assets/images/footer/qr-img.png";
-import FooterSideImage from "@/assets/images/footer/footer-side-image.png";
+import FooterSideImage from "@/assets/images/footer/footersideimage.png";
 import Image from "next/image";
 
 function Footer() {

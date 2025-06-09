@@ -25,18 +25,19 @@ export default function StudentSuccess({
 }) {
   // console.log(testimonalData);
   return (
-    <section className="bg-[#FDFBF6] py-10 px-4">
+    <section className="bg-[#FDFBF6] py-8 px-4">
       <div className="max-w-6xl mx-auto text-center">
-        <div className="flex flex-col py-4">
-          <Image src={SucessStoryImg} alt="success story" />
-          <h1 className="text-2xl py-2 -ml-2 font-semibold flex flex-row items-center gap-2">
+      <h1 className="text-2xl py-2 -ml-2 font-semibold flex flex-row items-center gap-2">
+          {/* <Image src={SucessStoryImg} alt="success story" /> */}
             Student Success
             <span className="text-primary flex flex-row items-center gap-2">
               {" "}
               <BsHeartFill size={20} className="mt-2" /> Stories
             </span>
           </h1>
-        </div>
+        {/* <div className="flex flex-col py-4">
+          
+        </div> */}
 
         <Card className="bg-white p-4 shadow-md rounded-xl mb-6">
           <div className="flex flex-col md:flex-row items-center">
@@ -64,9 +65,9 @@ export default function StudentSuccess({
                 />
                 <div className="text-left">
                   <p className="font-semibold text-xl">Ravi Sharma</p>
-                  <p className="text-xs text-gray-500">
+                  <h1 className="text-xs font-bold text-gray-500">
                     Rank -1 | Sainik Entrance Exam
-                  </p>
+                  </h1>
                 </div>
               </div>
             </div>

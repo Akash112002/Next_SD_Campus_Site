@@ -10,15 +10,20 @@ export default function OurImpactSection() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         {/* Left Column */}
         <div>
-          <Image width={100} height={100} src={GrowthImg} alt="Growth" />
-          <h2 className="text-xl md:text-2xl font-semibold mb-2">
-            Our <span className="text-red-500">Impact</span>
-          </h2>
-          <p className="text-gray-600 mb-6 text-sm">
-            Making Education Affordable And Accessible Across The Globe
-          </p>
-
-          <div className="grid grid-cols-2 gap-4 max-w-sm">
+          <div className="py-4 flex">
+            <div className="flex flex-col-1">
+              <Image width={100} height={100} src={GrowthImg} alt="Growth" className="py-4" />
+            </div>
+            <div className="flex flex-col-1 gap-4">
+              <h2 className="text-xl md:text-2xl font-semibold mb-2">
+                Our <span className="text-red-500">Impact</span>
+              </h2>
+              <p className="text-gray-600 mb-6 text-sm">
+                Making Education Affordable And Accessible Across The Globe
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4 max-w-sm py-4">
             <Card className="p-4 bg-white shadow gap-2">
               <p className="text-primary text-2xl font-bold">100K+</p>
               <p className="text-sm">Happy Students</p>
