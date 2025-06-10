@@ -192,10 +192,10 @@ export const getAllNotificationsApi = async () => {
   }
 };
 
-export const getBatchDetailsBySlugApi = async (paramDetails: any) => {
+export const getBatchDetailsBySlugApi = async (batchSlug: any) => {
   try {
     const response = await axiosInstance.get(
-      `webContains/getBatchDetailsBySlug/${paramDetails?.batchSlug}`
+      `webContains/getBatchDetailsBySlug/${batchSlug}`
     );
     return response.data;
   } catch (error) {
