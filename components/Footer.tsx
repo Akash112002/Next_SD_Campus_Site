@@ -15,10 +15,10 @@ import Image from "next/image";
 
 function Footer() {
   return (
-    <footer className="bg-(--footer-bg-color) text-gray-600 py-12 px-9 w-full">
-      <div className="px-12">
+    <footer className="bg-(--footer-bg-color)  text-gray-600  py-12  px-20 w-full">
+      <div className="px-18">
         {/* QR Code and App Download Section */}
-        <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-6">
+        <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-0">
           <div className="w-full">
             <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
             <h3 className="text-xl text-primary font-semibold">Download Our App </h3>
@@ -36,7 +36,7 @@ function Footer() {
             <Image src={FooterSideImage} alt="Sd Campus" />
           </div>
         </div>
-        <hr className="border-1 border-gray-500 mb-2" />
+        <hr className="border-1 border-gray-500 mb-4" />
 
         {/* Footer Links */}
         <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8">
@@ -45,22 +45,22 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">COMPANY</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Exams
                 </Link>
               </li>
@@ -72,17 +72,17 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">POLICIES</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/terms-and-conditions" className="hover:text-blue-400">
+                <Link href="/terms-and-conditions" className="hover:text-orange-600">
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Return & Refund Policy
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Privacy Policy
                 </Link>
               </li>
@@ -94,22 +94,22 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">COURSES</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Live Classes
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Mock Tests
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Study Material
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   Stationery Items
                 </Link>
               </li>
@@ -121,12 +121,12 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">OUR PRODUCTS</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   SD Campus Learning App
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-blue-400">
+                <Link href="#" className="hover:text-orange-600">
                   SD Parent App
                 </Link>
               </li>
