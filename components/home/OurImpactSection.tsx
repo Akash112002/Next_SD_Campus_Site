@@ -6,7 +6,7 @@ import GrowthImg from "@/assets/images/home/growth.png";
 
 export default function OurImpactSection() {
   return (
-    <section className="bg-[#FFF9E9] py-10 px-4">
+    <section className="bg-[#FFF9E9] py-8 px-4">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         {/* Left Column */}
         <div>
@@ -23,13 +23,13 @@ export default function OurImpactSection() {
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 max-w-sm py-4">
+          <div className="grid grid-cols-2 gap-4 max-w-sm py-0">
             <Card className="p-4 bg-white shadow gap-2">
               <p className="text-primary text-2xl font-bold">100K+</p>
               <p className="text-sm">Happy Students</p>
             </Card>
 
-            <Card className="p-4 border-2 border-blue-500 shadow gap-2">
+            <Card className="p-4 border-2 border-orange-500 shadow-xl gap-2">
               <p className="text-primary text-2xl font-bold">31300+</p>
               <p className="text-sm">Video Lectures</p>
             </Card>
@@ -49,7 +49,7 @@ export default function OurImpactSection() {
         </div>
 
         {/* Right Column */}
-        <div className="relative ">
+        <div className="relative mt-6">
           <Image
             src={mapImg}
             alt="World Map"

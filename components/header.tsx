@@ -25,7 +25,8 @@ import CartCheckout from "@/assets/images/home/cart.png";
 import { ChevronRight } from "lucide-react";
 import PlayStore from "@/assets/images/home/playstore.png";
 import { FaGooglePay, FaPhone } from "react-icons/fa";
-import { BsGooglePlay, BsPhone } from "react-icons/bs";
+import { BsGooglePlay } from "react-icons/bs";
+// import { BsPhone } from "react-icons/bs";
 import { getCat } from "@/actions/home";
 import useFetch from "@/hooks/use-fetch";
 export default function Navbar() {
@@ -68,15 +69,14 @@ export default function Navbar() {
                             key={index}
                             className="p-2 hover:p-2"
                             onMouseEnter={() => setHoveredCategory(index)}
-                            // onMouseLeave={() => setHoveredCategory(null)}
+                          // onMouseLeave={() => setHoveredCategory(null)}
                           >
                             <ListItem
                               href={category.slug}
                               title={category?.name ?? ""}
                               icon={true}
-                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${
-                                hoveredCategory === index ? "bg-muted" : ""
-                              }`}
+                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${hoveredCategory === index ? "bg-muted" : ""
+                                }`}
                             />
                           </div>
                         ))}
@@ -84,9 +84,9 @@ export default function Navbar() {
                     {/* Right: Subcategories */}
                     <div className="row-span-3 min-h-[200px]">
                       {hoveredCategory !== null &&
-                      categoryData &&
-                      categoryData[hoveredCategory]?.subCategories &&
-                      categoryData[hoveredCategory].subCategories.length > 0 ? (
+                        categoryData &&
+                        categoryData[hoveredCategory]?.subCategories &&
+                        categoryData[hoveredCategory].subCategories.length > 0 ? (
                         categoryData[hoveredCategory].subCategories.map(
                           (sub: any, subIdx: number) => (
                             <ListItem
@@ -187,25 +187,36 @@ export default function Navbar() {
           </NavigationMenu>
         </div>
 
-        <div className="hidden md:flex text-center items-center gap-2">
-          <div className="flex flex-row items-center gap-1">
+        <div className="hidden md:flex text-center items-center gap-4">
+          {/* Phone Info */}
+          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl shadow-md bg-muted hover:bg-muted/80 transition">
             <span className="text-primary">
               <Phone size={18} />
             </span>
+            <span className="text-sm font-medium">7428394519</span>
+          </div>
 
-            <span>18002102030</span>
-          </div>
-          <div>
-            <span className="text-primary bg-primary  ">
-              <BsGooglePlay />
-            </span>
-          </div>
-          <div>
-            <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg">
-              Sign In
+          {/* Play Store Button */}
+          <a
+            href="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button className="bg-orange-600 hover:bg-orange-500 text-white rounded-2xl px-4 py-2 flex items-center gap-2 shadow-md">
+              <BsGooglePlay size={18} />
             </Button>
+          </a>
+
+          {/* Sign In Button */}
+          <div>
+            <Link href="/login" passHref>
+              <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg">
+                Sign In
+              </Button>
+            </Link>
           </div>
         </div>
+
 
         <div className="md:hidden">
           <Button
@@ -237,9 +248,8 @@ export default function Navbar() {
                     >
                       <span>{category.name}</span>
                       <ChevronRight
-                        className={`ml-2 w-4 h-4 transition-transform ${
-                          submenuOpen === category.name ? "rotate-90" : ""
-                        }`}
+                        className={`ml-2 w-4 h-4 transition-transform ${submenuOpen === category.name ? "rotate-90" : ""
+                          }`}
                       />
                     </button>
                     {submenuOpen === category.name &&
