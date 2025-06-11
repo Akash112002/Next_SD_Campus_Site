@@ -133,6 +133,19 @@ export const verifyOtpApi = async (otp: any) => {
   }
 };
 
+export const resendOtpApi = async (userDetails: any) => {
+  try {
+    const response = await axiosInstance.post(
+      "webContains/resendOtp",
+      userDetails
+    );
+    return response.data;
+  } catch (error) {
+    console.log("Error while resend :", error);
+    throw error;
+  }
+};
+
 export const getAllBatchesApi = async (batchDetails: any) => {
   const { categorySlug, subCategorySlug, limit } = { ...batchDetails };
   try {
