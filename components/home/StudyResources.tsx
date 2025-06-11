@@ -72,19 +72,19 @@ function StudyResources() {
               >
                 <div className="perspective-[1500px]">
                   <Card
-                    className="h-[423px] w-[276px] rounded-2xl transition-transform duration-500 ease-in-out transform hover:-rotate-x-2 hover:rotate-y-1 hover:-translate-y-2 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35)] border border-gray-200 bg-gradient-to-br from-[#ffffff] to-[#f4f4f4]"
+                    className="inline-block rounded-2xl transition-transform duration-500 ease-in-out transform hover:-rotate-x-2 hover:rotate-y-1 hover:-translate-y-2 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35)] border border-gray-200 bg-gradient-to-br from-[#ffffff] to-[#f4f4f4]"
                     style={{ transformStyle: "preserve-3d" }}
                   >
-                    <CardContent className="p-4 flex justify-center items-center h-[340px]">
+                    <CardContent className="p-4 flex justify-center items-center">
                       <Image
                         src={img}
                         alt="Book"
-                        className="rounded-lg object-contain w-full h-full"
+                        className="rounded-lg object-contain w-[260px] h-[349px]"
                       />
                     </CardContent>
                     <CardFooter className="p-0">
                       <Button
-                        className="w-full rounded-b-2xl bg-primary text-white py-5 text-lg font-semibold hover:brightness-110 hover:shadow-lg transition-all"
+                        className="w-full rounded-b-2xl bg-primary text-white py-6 text-lg font-semibold hover:brightness-110 hover:shadow-lg transition-all"
                       >
                         Buy Now
                       </Button>
