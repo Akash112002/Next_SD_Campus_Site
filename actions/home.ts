@@ -98,6 +98,24 @@ export async function resend(userDetails: any) {
   return resendInfo;
 }
 
+export async function resendOtp() {
+  try {
+    const response = await fetch("/api/resend-otp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({}),
+    });
+
+    const result = await response.json();
+    return result;
+  } catch (error) {
+    console.error("Error in resendOtp:", error);
+    return { status: false, message: "Something went wrong" };
+  }
+}
+
 export async function getAllBatches(batchDetails: any) {
   const batchInfo = await getAllBatchesApi(batchDetails);
   return batchInfo?.data;
