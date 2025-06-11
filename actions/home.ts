@@ -46,6 +46,7 @@ import {
   updateIsReadNotificationApi,
   createCtaApi,
   getCategoriesPageApi,
+  resendOtpApi,
 } from "@/api/Home";
 
 
@@ -90,6 +91,11 @@ export async function signup(userDetails: any) {
 export async function verifyOtp(otp: any) {
   const otpInfo = await verifyOtpApi(otp);
   return otpInfo;
+}
+
+export async function resend(userDetails: any) {
+  const resendInfo = await resendOtpApi(userDetails);
+  return resendInfo;
 }
 
 export async function getAllBatches(batchDetails: any) {
