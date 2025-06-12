@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect } from "react";
 import SainikSchoolPage from "@/components/course-description/SainikSchoolPage";
 import EducatorsSection from "@/components/home/EducatorsSection";
