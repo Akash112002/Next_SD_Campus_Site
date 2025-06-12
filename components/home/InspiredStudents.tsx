@@ -20,7 +20,7 @@ import secondBannerImg from "@/assets/images/home/secondBanner.png";
 import Image from 'next/image';
 
 function InspiredStudents() {
-    const serverImage = "https://static.sdcampus.com/Banner/Sainik_Result_Slide_size_1749460627.webp";
+    const serverImage = "https://static.sdcampus.com/Banner/Sainik_Result_Slide_size_1749714694.webp";
     const sliderImages = [
     "https://static.sdcampus.com/Banner/Sainik_Result_Slide_1749297919.jpg",
     "https://static.sdcampus.com/Banner/school/web_1745926452.jpg",
