@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import QueryForm from "../home/QueryForm";
 import {
@@ -10,14 +10,50 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import MobilePopup from "@/app/(auth)/pop-up/page";
+
 export default function SainikSchoolPage({
   batchDetails,
 }: {
   batchDetails: any;
 }) {
   console.log(batchDetails, "batch full view");
-  const [selectedTab, setSelectedTab] = useState<"6" | "12">("6");
+  const [availableTabs, setAvailableTabs] = useState<number[]>(batchDetails?.validities.map((validity: any) => validity.month) || []);
+  const [selectedTab, setSelectedTab] = useState<number | null>(availableTabs.length > 0 ? availableTabs[0] : null);
+  const [selectedValidity, setSelectedValidity] = useState<any>(null);
 
+  useEffect(() => {
+    if (!batchDetails?.validities) return;
+
+    const months = batchDetails.validities.map((v: { month: number }) => v.month);
+    const uniqueSorted = Array.from(new Set(months) as Set<number>).sort((a, b) => b - a); // highest first
+    setAvailableTabs(uniqueSorted);
+    if (uniqueSorted.length > 0) {
+      setSelectedTab(uniqueSorted[0]); // select highest month
+ 
+    }
+  }, [batchDetails]);
+
+  useEffect(() => {
+    if (!selectedTab || !batchDetails?.validities) return;
+  
+    const match = batchDetails.validities.find((v: any) => v.month === selectedTab);
+    setSelectedValidity(match ?? null);
+  }, [selectedTab, batchDetails]);
+
+  const [showMobilePopup, setShowMobilePopup] = useState(false);
+  useEffect(() => {
+    if (showMobilePopup) {
+      document.body.style.overflow = "hidden"; // Prevent scrolling when popup is open
+    } else {
+      document.body.style.overflow = "auto"; // Re-enable scrolling when popup is closed
+    }
+  }, [showMobilePopup]);
+  const handleClosePopup = () => {
+    setShowMobilePopup(false);
+  };
+  
+  
   return (
     <div className="min-h-screen flex flex-col items-center bg-white py-2">
       <div className="w-full max-w-6xl flex flex-col md:flex-row gap-6 shadow-lg rounded-2xl p-6 border">
@@ -83,10 +119,10 @@ export default function SainikSchoolPage({
           <div className="flex items-center justify-between">
             <span className="font-semibold text-lg">Select Validity</span>
             <div className="text-right space-x-2">
-              <span className="text-xl font-bold text-orange-600">₹7699</span>
-              <span className="line-through text-gray-500">₹9899</span>
+              <span className="text-xl font-bold text-orange-600">₹{Math.round(selectedValidity?.salePrice)}</span>
+              <span className="line-through text-gray-500">₹{Math.round(selectedValidity?.regularPrice)}</span>
               <span className="text-green-600 font-medium text-sm">
-                (22% OFF)
+                ({Math.round(((selectedValidity?.regularPrice - selectedValidity?.salePrice) / selectedValidity?.regularPrice) * 100)}% OFF)
               </span>
             </div>
           </div>
@@ -94,22 +130,25 @@ export default function SainikSchoolPage({
           {/* Tabs and Enroll Button */}
           <div className="flex justify-between items-center mt-3">
             <div className="flex gap-2">
-              {["6", "12"].map((month) => (
+              {batchDetails?.validities.filter((v: any) => availableTabs.includes(v.month)).map((validity: any) => (
                 <button
-                  key={month}
-                  onClick={() => setSelectedTab(month as "6" | "12")}
+                  key={validity.month}
+                  onClick={() => setSelectedTab(validity.month)}
                   className={`px-4 py-2 rounded-full border font-medium ${
-                    selectedTab === month
+                    selectedTab === validity.month  
                       ? "bg-orange-500 text-white"
                       : "bg-white text-orange-500 border-orange-500 hover:bg-orange-100"
                   }`}
                 >
-                  {month} Months
+                  {validity.month}  {validity.month === 5 ? "Day" : "Month"}{validity.month > 1 ? "s" : ""}
+                  <span className="text-xs ml-1">
+                    /₹{Math.round(validity.salePrice)}
+                  </span>
                 </button>
               ))}
             </div>
 
-            <button className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition">
+            <button onClick={() => setShowMobilePopup(true)} className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition">
               Enroll Now
             </button>
           </div>
