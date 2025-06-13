@@ -2,11 +2,29 @@
 
 import React, { useState } from 'react';
 
-const MyCourses: React.FC = () => {
-    const [activeTab, setActiveTab] = useState<'ACHIEVER' | 'CHAMPION'>('ACHIEVER');
+type props = {
+    isOpen?: boolean;
+    onClose?: () => void;
+    children?: React.ReactNode;
+    batchDetails?: any;
+    setBatchDetails?: (details: any) => void;
+    selectedValidity?: any;
+    activeTab?: 'ACHIEVER' | 'CHAMPION';
+    setActiveTab?: (tab: 'ACHIEVER' | 'CHAMPION') => void;
+}
+
+const ValidityMonths: React.FC<props> = ({ isOpen, onClose, children, batchDetails, selectedValidity, activeTab, setActiveTab }) => {
+    const [activeTabState, setActiveTabState] = useState<'ACHIEVER' | 'CHAMPION'>(activeTab || 'ACHIEVER');
 
     const tabs: ('ACHIEVER' | 'CHAMPION')[] = ['ACHIEVER', 'CHAMPION'];
-
+    const handleActiveTabState = (tab: 'ACHIEVER' | 'CHAMPION') => {
+        setActiveTabState(tab);
+        if (setActiveTab) {
+            setActiveTab(tab);
+        }
+    };
+    if (!isOpen) return null;
+   
     return (
         <div className="p-4 space-y-6">
             <div className="content-wrapper">
@@ -20,7 +38,7 @@ const MyCourses: React.FC = () => {
                 {tabs.map((tab) => (
                     <button
                         key={tab}
-                        onClick={() => setActiveTab(tab)}
+                        onClick={handleActiveTabState.bind(null, tab)}
                         className={`capitalize px-4 py-2 rounded-t-md text-sm font-medium transition-all ${activeTab === tab
                                 ? 'bg-orange-600 text-white'
                                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -177,4 +195,4 @@ const MyCourses: React.FC = () => {
     );
 };
 
-export default MyCourses;
+export default ValidityMonths;

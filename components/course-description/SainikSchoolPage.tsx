@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import QueryForm from "../home/QueryForm";
 import {
@@ -11,6 +11,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import MobilePopup from "@/app/(auth)/pop-up/page";
+import Enroll from "./enroll";  
+import ValidityMonths from "./validitymonths";
+
 
 export default function SainikSchoolPage({
   batchDetails,
@@ -21,7 +24,14 @@ export default function SainikSchoolPage({
   const [availableTabs, setAvailableTabs] = useState<number[]>(batchDetails?.validities.map((validity: any) => validity.month) || []);
   const [selectedTab, setSelectedTab] = useState<number | null>(availableTabs.length > 0 ? availableTabs[0] : null);
   const [selectedValidity, setSelectedValidity] = useState<any>(null);
+  const [showModal, setShowModal] = useState(false);
+  const [showEnroll, setShowEnroll] = useState(false);
 
+  const [showValidityModal, setShowValidityModal] = useState(false);
+  const handleOpenOverPopup = () => {
+    setShowValidityModal(prev => !prev);
+  }
+  
   useEffect(() => {
     if (!batchDetails?.validities) return;
 
@@ -40,19 +50,32 @@ export default function SainikSchoolPage({
     const match = batchDetails.validities.find((v: any) => v.month === selectedTab);
     setSelectedValidity(match ?? null);
   }, [selectedTab, batchDetails]);
-
-  const [showMobilePopup, setShowMobilePopup] = useState(false);
-  useEffect(() => {
-    if (showMobilePopup) {
-      document.body.style.overflow = "hidden"; // Prevent scrolling when popup is open
-    } else {
-      document.body.style.overflow = "auto"; // Re-enable scrolling when popup is closed
-    }
-  }, [showMobilePopup]);
-  const handleClosePopup = () => {
-    setShowMobilePopup(false);
-  };
   
+  useEffect(() => {
+    if (batchDetails?.validities && batchDetails.validities.length > 0) {
+      const highestValidity = batchDetails.validities.reduce((prev: any, current: any) => {
+        return (prev.month > current.month) ? prev : current;
+      });
+      setSelectedValidity(highestValidity);
+      setSelectedTab(highestValidity.month);
+    }
+  }, [batchDetails?.validities]);
+
+  const handleOpenPopup = () => {
+    if (!selectedValidity) {
+      alert("Please select a validity option first.");
+      return;
+    }
+    if (selectedValidity.month === 0) {
+      alert("This batch is not available for enrollment.");
+      return;
+    }
+    if(localStorage.getItem("authToken")){
+      setShowEnroll(prev => !prev);
+    }else {
+      setShowModal(prev => !prev);
+    }
+  }
   
   return (
     <div className="min-h-screen flex flex-col items-center bg-white py-2">
@@ -148,7 +171,7 @@ export default function SainikSchoolPage({
               ))}
             </div>
 
-            <button onClick={() => setShowMobilePopup(true)} className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition">
+            <button onClick={handleOpenPopup} className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition">
               Enroll Now
             </button>
           </div>
@@ -187,6 +210,15 @@ export default function SainikSchoolPage({
           
         </div>
       </div>
+      <MobilePopup isOpen={showModal} onClose={() => setShowModal(false)} />
+      <ValidityMonths isOpen={showModal} onClose={() => setShowModal(false)} />
+      <Enroll
+        isOpen={showEnroll}
+        onClose={() => setShowEnroll(false)}
+        batchDetails={batchDetails}
+        selectedValidity={selectedValidity}
+        selectedTab={selectedTab}
+      />
     </div>
   );
 }
