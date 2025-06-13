@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import SainikSchoolPage from "@/components/course-description/SainikSchoolPage";
 import EducatorsSection from "@/components/home/EducatorsSection";
 import StudentSuccess from "@/components/home/StudentSuccess";
@@ -15,13 +15,14 @@ function BatchDetails({ pageData }: { pageData: any }) {
   if (!pageData) {
     return <div>No data available</div>;
   }
+  const [showModal, setShowModal] = useState(true);
   
   return (
     <div>
       <SainikSchoolPage batchDetails={pageData?.batchDetails?.data} />
       <EducatorsSection teachersData={pageData?.getAllStaff?.data} />
       <StudentSuccess testimonalData={pageData?.getAllTestimonal?.data} />
-      <MobilePopup />
+      <MobilePopup isOpen={showModal} onClose={() => setShowModal(false)} />
     </div>
   );
 }

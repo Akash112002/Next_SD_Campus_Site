@@ -1,15 +1,18 @@
 "use client";
-import React, { useState } from "react";
+
+import React, { useEffect,useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import login from "@/assets/login-img/login.png";
-import {signup} from "@/actions/home"
-
-// Correct image import
 import loginPopupImg from "@/assets/login-img/login-popup-img.png";
+import { signup } from "@/actions/home";
 
-const MobilePopup: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(true);
+type Props = {
+  isOpen: boolean;
+  onClose: () => void;
+  children?: React.ReactNode;
+};
+
+const MobilePopup: React.FC<Props> = ({ isOpen, onClose, children }) => {
   const [mobile, setMobile] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
@@ -17,85 +20,94 @@ const MobilePopup: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!mobile) {
+    if (!mobile.trim()) {
       setError("Mobile number is required.");
       return;
     }
-    setError("");
-    console.log("Sending OTP to:", mobile);
-    const data = {
-      user_phone: mobile,
-      utm_campaign: "direct",
-      utm_medium: "signup",
-      utm_source: "sdcampusweb",
-      platform: "website",
-    };
-    const signupRes = await signup(data);
-    localStorage.setItem("authToken", signupRes?.data);
-    console.log(signupRes);
-    router.push("/otp");
+
+    try {
+      setError("");
+      const data = {
+        user_phone: mobile,
+        utm_campaign: "direct",
+        utm_medium: "signup",
+        utm_source: "sdcampusweb",
+        platform: "website",
+      };
+
+      const signupRes = await signup(data);
+      localStorage.setItem("authToken", signupRes?.data);
+      router.push("/otp");
+    } catch (err) {
+      setError("Failed to send OTP. Try again.");
+    }
   };
+
   if (!isOpen) return null;
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 bg-opacity-50 flex items-center justify-center">
-      <div className="bg-white rounded-2xl shadow-lg w-full max-w-sm p-6 text-center relative">
+    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center px-4">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 relative">
         {/* Close Button */}
         <button
-          className="absolute top-2 right-2 text-gray-500 hover:text-red-500"
-          onClick={() => setIsOpen(false)}
+          className="absolute top-2 right-2 text-gray-500 hover:text-red-600 text-2xl"
+          onClick={onClose}
         >
           &times;
         </button>
 
-        {/* Image */}
+        {/* Popup Image */}
         <Image
           src={loginPopupImg}
-          alt="Popup"
-          width={100}
-          height={100}
+          alt="Login"
+          width={80}
+          height={80}
           className="mx-auto mb-4 rounded-full"
         />
-        <form
-          onSubmit={handleSubmit}
-        >
+
+        <form onSubmit={handleSubmit}>
           {/* Heading */}
-          <h1 className="text-2xl font-bold mb-2">
-            Welcome To <span className="text-primary">SD Campus!</span>
+          <h1 className="text-2xl font-bold mb-1">
+            Welcome to <span className="text-orange-500">SD Campus!</span>
           </h1>
-          <p className="mb-4 text-gray-600">
-            Please enter your mobile number to Login
+          <p className="mb-4 text-gray-600 text-sm">
+            Enter your mobile number to continue
           </p>
 
-          {/* Input */}
+          {/* Mobile Input */}
           <input
             type="tel"
             pattern="[0-9]{10}"
             maxLength={10}
-            // className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+            placeholder="Mobile"
             value={mobile}
-            placeholder="Enter Mobile No"
             onChange={(e) => setMobile(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md mb-4 focus:outline-none focus:ring-2 focus:ring-orange-400"
+            className="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
           />
 
-          {/* Button */}
-          <button type="submit" className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition mb-4">
+          {/* Error Message */}
+          {error && <p className="text-red-600 text-sm mb-2">{error}</p>}
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="w-1/2 bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition"
+          >
             Send OTP
           </button>
         </form>
-        {/* Privacy Text */}
-          <div>
-            <p className="text-l py-2 text-center">
-              By continuing, you agree to our {" "}
-              <a href="https://www.sdcampus.com/privacy-policy">
-                <span className="text-primary">Privacy Policy</span>
-              </a> {" "}
-              and {" "}
-              <a href="https://www.sdcampus.com/terms-and-conditions">
-                <span className="text-primary">Terms & Conditions</span>
-              </a>
-            </p>
-          </div>
+
+        {/* Privacy & Terms */}
+        <p className="text-xs text-gray-500 mt-4 text-center">
+          By continuing, you agree to our{" "}
+          <a href="https://www.sdcampus.com/privacy-policy" className="text-orange-500 underline">
+            Privacy Policy
+          </a>{" "}
+          and{" "}
+          <a href="https://www.sdcampus.com/terms-and-conditions" className="text-orange-500 underline">
+            Terms & Conditions
+          </a>
+        </p>
       </div>
     </div>
   );

@@ -294,6 +294,7 @@ export const initiateCoursePaymentApi = async (paramDetails: any) => {
       "purchase/initiateCoursePayment",
       paramDetails
     );
+    console.log("Payment initiation response:", response);
     return response.data;
   } catch (error) {
     console.log("Error while initiating payment :", error);
