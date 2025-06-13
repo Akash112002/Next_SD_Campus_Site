@@ -26,14 +26,14 @@ export default function Banner({ bannerData }: { bannerData: any }) {
 
   return (
     <div>
-    <section className="px-4 sm:px-10 pt-4">
+    <section className="px-4 sm:px-10">
       <div className="relative rounded-2xl overflow-hidden shadow-2xl">
         <Carousel setApi={setApi} opts={{ loop: true }}>
           <CarouselContent>
             {bannerData &&
               bannerData.map((item: any, index: number) => (
                 <CarouselItem key={index}>
-                  <div className="relative h-[414px] w-full group">
+                  <div className="relative h-[414px] w-full group bg-white">
                     {/* Image */}
                     <Image
                       src={item?.url}

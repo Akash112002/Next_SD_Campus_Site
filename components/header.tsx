@@ -202,8 +202,14 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button className="bg-orange-600 hover:bg-orange-500 text-white rounded-2xl px-4 py-2 flex items-center gap-2 shadow-md">
-              <BsGooglePlay size={18} />
+            <Button className="bg-white hover:bg-white text-white rounded-2xl px-4 py-2 flex items-center gap-2 shadow-md">
+              <Image
+                src="/public/gplay-arrow.svg"
+                alt="Google Play Icon"
+                width={20}
+                height={20}
+              />
+
             </Button>
           </a>
 

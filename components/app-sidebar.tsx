@@ -1,27 +1,22 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import {
-  IconCamera,
   IconChartBar,
   IconDashboard,
-  IconDatabase,
-  IconFileAi,
-  IconFileDescription,
-  IconFileWord,
   IconFolder,
+  IconGift,
+  IconCoins,
+  IconSpeakerphone,
+  IconMessage2,
   IconHelp,
-  IconInnerShadowTop,
+  IconInfoCircle,
   IconListDetails,
-  IconReport,
-  IconSearch,
-  IconSettings,
-  IconUsers,
+  IconBook2,
+  IconInnerShadowTop,
 } from "@tabler/icons-react";
 
-import { NavDocuments } from "@/components/nav-documents";
-import { NavMain } from "@/components/nav-main";
-import { NavSecondary } from "@/components/nav-secondary";
 import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
@@ -40,176 +35,90 @@ const data = {
     avatar: "/avatars/shadcn.jpg",
   },
   navMain: [
-    {
-      title: "Home",
-      url: "/learning/home",
-      icon: IconDashboard,
-    },
-    {
-      title: "My Courses",
-      url: "/learning/my-courses",
-      icon: IconListDetails,
-    },
-    {
-      title: "Quick-Learning",
-      url: "#",
-      icon: IconChartBar,
-    },
-    {
-      title: "Test Series",
-      url: "#",
-      icon: IconFolder,
-    },
-    {
-      title: "Exams",
-      url: "#",
-      icon: IconUsers,
-    },
-    {
-      title: "Publication",
-      url: "#",
-      icon: IconUsers,
-    },
-    {
-      title: "Refer Earn",
-      url: "#",
-      icon: IconUsers,
-    },
-    {
-      title: "Wallet",
-      url: "#",
-      icon: IconUsers,
-    },
-    {
-      title: "Feeds",
-      url: "#",
-      icon: IconUsers,
-    },
-    {
-      title: "Contact US",
-      url: "#",
-      icon: IconUsers,
-    },
-    {
-      title: "About US",
-      url: "#",
-      icon: IconUsers,
-    },
-  ],
-  navClouds: [
-    {
-      title: "Capture",
-      icon: IconCamera,
-      isActive: true,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Proposal",
-      icon: IconFileDescription,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Prompts",
-      icon: IconFileAi,
-      url: "#",
-      items: [
-        {
-          title: "Active Proposals",
-          url: "#",
-        },
-        {
-          title: "Archived",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  navSecondary: [
-    {
-      title: "Settings",
-      url: "#",
-      icon: IconSettings,
-    },
-    {
-      title: "Get Help",
-      url: "#",
-      icon: IconHelp,
-    },
-    {
-      title: "Search",
-      url: "#",
-      icon: IconSearch,
-    },
-  ],
-  documents: [
-    {
-      name: "Data Library",
-      url: "#",
-      icon: IconDatabase,
-    },
-    {
-      name: "Reports",
-      url: "#",
-      icon: IconReport,
-    },
-    {
-      name: "Word Assistant",
-      url: "#",
-      icon: IconFileWord,
-    },
+    { title: "Home", url: "/learning/home", icon: IconDashboard },
+    { title: "My Courses", url: "/learning/my-courses", icon: IconListDetails },
+    { title: "Quick-Learning", url: "#", icon: IconChartBar },
+    { title: "Test Series", url: "#", icon: IconFolder },
+    { title: "Exams", url: "#", icon: IconBook2 },
+    { title: "Publication", url: "#", icon: IconSpeakerphone },
+    { title: "Refer & Earn", url: "#", icon: IconGift },
+    { title: "Wallet", url: "#", icon: IconCoins },
+    { title: "Feeds", url: "#", icon: IconMessage2 },
+    { title: "Contact Us", url: "#", icon: IconHelp },
+    { title: "About Us", url: "#", icon: IconInfoCircle },
   ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pathname = usePathname();
+
   return (
-    <Sidebar className="p-3" collapsible="offcanvas" {...props}>
-      <SidebarHeader>
+    <Sidebar
+      className="bg-white shadow-xl rounded-xl p-4 w-[280px] text-gray-800 flex flex-col"
+      collapsible="offcanvas"
+      {...props}
+    >
+      {/* Header */}
+      <SidebarHeader className="mb-4">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
               asChild
-              className="data-[slot=sidebar-menu-button]:!p-1.5"
+              className="data-[slot=sidebar-menu-button]:!p-2"
             >
-              <a href="#">
-                <IconInnerShadowTop className="!size-5" />
-                <span className="text-base font-semibold">Acme Inc.</span>
+              <a href="#" className="flex items-center gap-3">
+                <IconInnerShadowTop className="text-orange-500 size-6" />
+                <span className="text-xl font-bold tracking-tight">
+                  Acme Inc.
+                </span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
-        <NavMain items={data.navMain} />
-        <hr />
-        <div className="flex flex-col text-center ">
-          <h2 className="font-semibold text-xl">!! वंदे मातरम् !!</h2>
-          <p className="text-[10px]">Made With❤️in India</p>
+
+      {/* Static (non-scrollable) Content */}
+      <SidebarContent className="flex-grow space-y-6">
+        <div>
+          <h4 className="text-sm font-semibold uppercase text-gray-400 px-2 mb-2">
+            Navigation
+          </h4>
+          <ul className="space-y-2">
+            {data.navMain.map((item, i) => {
+              const isActive = pathname === item.url;
+
+              return (
+                <li key={i}>
+                  <a
+                    href={item.url}
+                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-base font-medium border ${
+                      isActive
+                        ? "bg-orange-100 text-orange-700 border-orange-400"
+                        : "hover:bg-orange-50 hover:text-orange-600 border-transparent"
+                    }`}
+                  >
+                    <item.icon
+                      className={`size-5 ${
+                        isActive ? "text-orange-600" : "text-gray-500"
+                      }`}
+                    />
+                    {item.title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        {/* <NavDocuments items={data.documents} /> */}
-        {/* 
-        <NavSecondary items={data.navSecondary} className="mt-auto" /> */}
       </SidebarContent>
-      <SidebarFooter>
+
+      {/* Fixed Footer */}
+      <SidebarFooter className="mt-4 pt-4 border-t border-gray-200">
+        <div className="text-center mb-3">
+          <h2 className="text-orange-600 font-semibold text-lg leading-none">
+            !! वंदे मातरम् !!
+          </h2>
+          <p className="text-[11px] text-gray-500">Made with ❤️ in India</p>
+        </div>
         <NavUser user={data.user} />
       </SidebarFooter>
     </Sidebar>

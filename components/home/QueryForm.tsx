@@ -67,7 +67,7 @@ function QueryForm() {
                 <FormItem>
                   {/* <FormLabel>Full Name</FormLabel> */}
                   <FormControl>
-                    <Input placeholder="Enter Full Name" {...field} />
+                    <Input placeholder="Name" {...field} />
                   </FormControl>
                   {/* <FormDescription>
                     This is your public display name.
@@ -115,7 +115,7 @@ function QueryForm() {
                 <FormItem>
                   {/* <FormLabel>Full Name</FormLabel> */}
                   <FormControl>
-                    <Input placeholder="Enter Mobile No." {...field} />
+                    <Input placeholder="Mobile No." {...field} />
                   </FormControl>
 
                   <FormMessage className="text-red-500" />
