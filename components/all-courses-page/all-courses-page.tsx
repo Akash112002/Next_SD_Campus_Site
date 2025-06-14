@@ -5,6 +5,7 @@ import EducatorsSection from "../home/EducatorsSection";
 import StudentSuccess from "../home/StudentSuccess";
 import CourseTabs from "./courses-tabs";
 const AllCoursesPage = ({ pageData }: { pageData: any }) => {
+  const { bannerData, teachersData, testimonalData, batchesData } = pageData;
   const subcategory = pageData?.getAllCategory?.data ?? "";
   return (
     <div className="w-full max-w-7xl mx-auto">

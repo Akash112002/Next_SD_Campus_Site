@@ -10,7 +10,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import MobilePopup from "@/app/(auth)/pop-up/page";
+import MobilePopup from '@/components/popups/MobilePopup';
 import Enroll from "./enroll";  
 import ValidityMonths from "./validitymonths";
 

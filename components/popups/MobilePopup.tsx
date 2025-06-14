@@ -12,7 +12,7 @@ type Props = {
   children?: React.ReactNode;
 };
 
-const MobilePopup: React.FC<Props> = ({ isOpen, onClose, children }) => {
+const MobilePopup = ({ isOpen, onClose, children }: Props) => {
   const [mobile, setMobile] = useState("");
   const [error, setError] = useState("");
   const router = useRouter();
@@ -60,18 +60,18 @@ const MobilePopup: React.FC<Props> = ({ isOpen, onClose, children }) => {
         <Image
           src={loginPopupImg}
           alt="Login"
-          width={200}
-          height={200}
+          width={80}
+          height={80}
           className="mx-auto mb-4 rounded-full"
         />
 
         <form onSubmit={handleSubmit}>
           {/* Heading */}
-          <h1 className="text-2xl  flex justify-center font-bold mb-1">
+          <h1 className="text-2xl font-bold mb-1">
             Welcome to <span className="text-orange-500">SD Campus!</span>
           </h1>
-          <p className="mb-4 text-gray-600  text-x flex justify-center text-sm">
-            Please enter your mobile number to Login
+          <p className="mb-4 text-gray-600 text-sm">
+            Enter your mobile number to continue
           </p>
 
           {/* Mobile Input */}
@@ -91,7 +91,7 @@ const MobilePopup: React.FC<Props> = ({ isOpen, onClose, children }) => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition"
+            className="w-1/2 bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition"
           >
             Send OTP
           </button>

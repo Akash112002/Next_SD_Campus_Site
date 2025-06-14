@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import SainikSchoolPage from "@/components/course-description/SainikSchoolPage";
 import EducatorsSection from "@/components/home/EducatorsSection";
 import StudentSuccess from "@/components/home/StudentSuccess";
-import MobilePopup from "@/app/(auth)/pop-up/page";
+import MobilePopup from '@/components/popups/MobilePopup';
 
 
 function BatchDetails({ pageData }: { pageData: any }) {

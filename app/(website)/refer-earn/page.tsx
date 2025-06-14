@@ -6,7 +6,7 @@ import {
   BsLinkedin,
   BsTwitterX,
 } from "react-icons/bs";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import Logo from "@/public/logo.png";
 import PlayStoreImg from "@/assets/images/footer/playStore.png";
 import QrImage from "@/assets/images/footer/qr-img.png";

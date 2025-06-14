@@ -4,7 +4,7 @@ import React from 'react'
 function description() {
   return (
     <div>
-        <Details />
+        {/* <Details /> */}
     </div>
   )
 }
