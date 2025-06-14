@@ -1,5 +1,5 @@
 import React from 'react'
-import Details from "@/components/teacher-details/details";
+// import Details from "@/components/teacher-details/details";
 
 function description() {
   return (
