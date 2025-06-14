@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
       'www.sdcampus.com',
       'static.sdcampus.com',
       'd1mbj426mo5twu.cloudfront.net',
-      'https://www.youtube.com'
+      'https://www.youtube.com',
+      'storage-upschindi.s3.ap-south-1.amazonaws.com'
     ],
   },
 };

@@ -19,10 +19,12 @@ const AllCourses = async () => {
   });
   return (
     <AllCoursesPage
-      bannerData={bannerData}
-      teachersData={teachersData}
-      testimonalData={testimonalData}
-      batchesData={batchesData}
+      pageData={{
+        bannerData,
+        teachersData,
+        testimonalData,
+        batchesData,
+      }}
     />
   );
 };
