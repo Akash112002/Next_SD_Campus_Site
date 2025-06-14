@@ -2,9 +2,10 @@
 import * as React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
+
 import headingUnderline from "@/assets/images/home/heading-underline.png";
-import card1 from "@/assets/images/course-card/card1.png";
 import card from "@/assets/images/course-card/card.png";
+import card1 from "@/assets/images/course-card/card1.png";
 import ptm from "@/assets/images/course-card/ptm.png";
 import dailypp from "@/assets/images/course-card/dailypp.png";
 import card5 from "@/assets/images/course-card/card5.png";
@@ -44,9 +45,9 @@ const cardData = [
   },
 ];
 
-function CourseFearure() {
+function CourseFeature() {
   return (
-    <section className="px-10">
+    <section className="px-4 md:px-10">
       <div className="flex flex-row gap-2 text-2xl font-semibold py-5">
         Course
         <span className="flex flex-col">
@@ -65,23 +66,23 @@ function CourseFearure() {
       <div className="flex flex-col lg:flex-row w-full gap-6">
         {/* Cards */}
         <div className="w-full py-5">
-          <div className="grid grid-cols-2 gap-x-0 gap-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {cardData.map((card, index) => (
               <Card
                 key={index}
-                className={`h-[223px] w-[328px] rounded-2xl border-none ${card.bg} hover:shadow-xl transition-shadow duration-300`}
+                className={`rounded-xl border-none ${card.bg} shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 max-w-full`}
               >
-                <CardContent className="p-8 flex flex-col items-center text-center h-full justify-between">
+                <CardContent className="p-5 flex flex-col items-center text-center h-full justify-between min-h-[180px]">
                   <div>
                     <Image
                       src={card.image}
-                      width={200}
-                      height={130}
+                      width={160}
+                      height={100}
                       alt={card.title}
-                      className="w-full max-w-[253px] h-auto mb-2"
+                      className="w-full max-w-[220px] h-auto mb-2"
                     />
                   </div>
-                  <p className="text-[17px] font-semibold text-orange-700">
+                  <p className="text-[16px] font-semibold text-orange-700">
                     {card.title}
                   </p>
                 </CardContent>
@@ -107,4 +108,4 @@ function CourseFearure() {
   );
 }
 
-export default CourseFearure;
+export default CourseFeature;

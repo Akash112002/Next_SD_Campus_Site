@@ -10,23 +10,21 @@ import {
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
-import { Label } from "../ui/label";
 import { Input } from "../ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+
 const formSchema = z.object({
   username: z.string().min(2, {
     message: "Username must be at least 2 characters.",
   }),
   course: z.string({
-    required_error: "Please select an email to display.",
+    required_error: "Please select a course.",
   }),
   mobileNumber: z
     .string({ required_error: "Mobile Number is Required." })
@@ -46,86 +44,87 @@ function QueryForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: "",
+      course: "",
+      mobileNumber: "",
     },
   });
 
-  // 2. Define a submit handler.
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
-    // ✅ This will be type-safe and validated.
     console.log(values);
   }
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        <div className="flex flex-col gap-6">
-          <div className="grid gap-2">
-            <FormField
-              control={form.control}
-              name="username"
-              render={({ field }) => (
-                <FormItem>
-                  {/* <FormLabel>Full Name</FormLabel> */}
-                  <FormControl>
-                    <Input placeholder="Name" {...field} />
-                  </FormControl>
-                  {/* <FormDescription>
-                    This is your public display name.
-                  </FormDescription> */}
-                  <FormMessage className="text-red-500" />
-                </FormItem>
-              )}
-            />
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="space-y-6 w-full max-w-md mx-auto bg-white p-6 rounded-lg shadow-md"
+      >
+        <FormField
+          control={form.control}
+          name="username"
+          render={({ field }) => (
+            <FormItem>
+              <FormControl>
+                <Input
+                  {...field}
+                  placeholder="Name"
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+                />
+              </FormControl>
+              <FormMessage className="text-red-600 mt-1" />
+            </FormItem>
+          )}
+        />
 
-            <FormField
-              control={form.control}
-              name="course"
-              render={({ field }) => (
-                <FormItem className="w-full">
-                  {/* <FormLabel>Email</FormLabel> */}
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a Course" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="JNV">
-                        Jawahar Navodaya Vidyalaya Exams
-                      </SelectItem>
-                      <SelectItem value="sainik">
-                        Combo (Sainik, JNV, Tuition)Exams
-                      </SelectItem>
-                      <SelectItem value="tu">Tuition Classes</SelectItem>
-                    </SelectContent>
-                  </Select>
+        <FormField
+          control={form.control}
+          name="course"
+          render={({ field }) => (
+            <FormItem>
+              <Select onValueChange={field.onChange} value={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full rounded-md border border-gray-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500">
+                    <SelectValue placeholder="Select a Course" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent className="max-w-full w-auto min-w-full z-50">
+                  <SelectItem value="JNV">
+                    Jawahar Navodaya Vidyalaya Exams
+                  </SelectItem>
+                  <SelectItem value="sainik">
+                    Combo (Sainik, JNV, Tuition) Exams
+                  </SelectItem>
+                  <SelectItem value="tu">Tuition Classes</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage className="text-red-600 mt-1" />
+            </FormItem>
+          )}
+        />
 
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+        <FormField
+          control={form.control}
+          name="mobileNumber"
+          render={({ field }) => (
+            <FormItem>
+              <FormControl>
+                <Input
+                  {...field}
+                  placeholder="Mobile No."
+                  className="w-full px-4 py-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+                  maxLength={10}
+                  inputMode="tel"
+                />
+              </FormControl>
+              <FormMessage className="text-red-600 mt-1" />
+            </FormItem>
+          )}
+        />
 
-            <FormField
-              control={form.control}
-              name="mobileNumber"
-              render={({ field }) => (
-                <FormItem>
-                  {/* <FormLabel>Full Name</FormLabel> */}
-                  <FormControl>
-                    <Input placeholder="Mobile No." {...field} />
-                  </FormControl>
-
-                  <FormMessage className="text-red-500" />
-                </FormItem>
-              )}
-            />
-          </div>
-        </div>
-
-        <Button type="submit" className="w-full">
+        <Button
+          type="submit"
+          className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-md transition"
+        >
           BOOK A DEMO
         </Button>
       </form>

@@ -1,55 +1,60 @@
-import { Button } from "@/components/ui/button";
-import { Play } from "lucide-react";
-import YouTubePlayBtn from "@/assets/images/home/youtube-play-btn.png";
-import Image from "next/image";
 import Link from "next/link";
+import { FaYoutube } from "react-icons/fa";
+import { Playfair_Display } from "next/font/google";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["600"],
+});
 
 export default function YouTubeSection() {
   const channels = [
     {
       name: "SD Campus",
-      link: "https://www.youtube.com/@sdcampusofficial",
+      link: "https://www.youtube.com/@sdcampusofficial?sub_confirmation=1",
     },
     {
       name: "SD CAMPUS : MyTuitionClass",
-      link: "https://www.youtube.com/@sdcampusmytuitionclass",
+      link: "https://www.youtube.com/@sdcampusmytuitionclass?sub_confirmation=1",
     },
     {
       name: "SD Campus Sainik & JNV School English",
-      link: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish",
+      link: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish?sub_confirmation=1",
     },
   ];
 
   return (
-    <section className="py-10 px-10">
-      <h2 className="lg:text-2xl text-lg font-semibold mb-8">
-        Stay Tuned With <span className="text-primary">SD Campus YouTube</span>{" "}
-        Channels    
+    <section className="py-14 px-6 md:px-10 bg-gradient-to-b from-white to-[#f3f4f6]">
+      <h2
+        className={`lg:text-2xl text-lg font-semibold mb-10 text-center text-gray-900 ${playfair.className}`}
+      >
+        Stay Tuned With{" "}
+        <span className="text-[#FF0000] underline underline-offset-4 decoration-2">
+          SD Campus YouTube
+        </span>{" "}
+        Channels
       </h2>
 
-      <div className="w-full grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-2 items-center">
+      <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-8">
         {channels.map((channel, i) => (
           <Link
             key={i}
             href={channel.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl p-6 flex flex-col items-center shadow-md hover:scale-90 transition"
-            style={{
-              background:
-                "linear-gradient(181.4deg, #FFC44E 1.26%, #FFFFFF 49.77%, #F4BF54 95.97%)",
-            }}
+            className="group relative p-[2px] rounded-xl bg-gradient-to-br from-[#e4cfa3] to-[#f5e9c4] shadow-[inset_0_0_6px_rgba(255,255,255,0.3),0_12px_20px_rgba(0,0,0,0.1)] hover:shadow-[0_14px_28px_rgba(0,0,0,0.15)] transition-all duration-300"
           >
-            <Image
-              src={YouTubePlayBtn}
-              className="mb-4 cursor-pointer"
-              alt="YouTube Play Button"
-              width={80}
-              height={80}
-            />
-            <span className="text-lg font-semibold text-black text-center">
-              {channel.name}
-            </span>
+            <div className="bg-white rounded-[12px] p-6 flex flex-col items-center h-full shadow-[inset_0_4px_6px_rgba(255,255,255,0.6)] group-hover:scale-[1.015] transition-transform duration-300">
+              <div className="w-full flex justify-center mb-4">
+                <div className="bg-[#FF0000] w-20 h-12 flex items-center justify-center text-white text-3xl font-bold rounded-md shadow-[0_6px_14px_rgba(0,0,0,0.25)] group-hover:translate-y-[-2px] transition-all">
+                  <FaYoutube />
+                </div>
+              </div>
+
+              <p className="text-center text-base font-medium text-gray-800 leading-snug">
+                {channel.name}
+              </p>
+            </div>
           </Link>
         ))}
       </div>
