@@ -99,6 +99,10 @@ const SchoolEntranceExams = ({
                   className="w-full rounded-t-[12px]"
                 />
                 <hr className="mb-3" />
+                <h4 className="text-gray-500 flex justify-center font-bold ">
+                  Complete Foundation Batch
+                </h4>
+                
                 <div className="flex justify-between gap-2">
                   <Link
                     className="w-full"

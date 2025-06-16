@@ -42,14 +42,14 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Button>Class 6th </Button>
-              <Button className="" variant="secondary">
+              <Button className="cursor-pointer">Class 6th </Button>
+              <Button className="cursor-pointer" variant="secondary">
                 Class 9th{" "}
               </Button>
             </div>
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
               Explore Courses
             </Button>
           </CardFooter>
@@ -67,14 +67,14 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Button>Class 6th </Button>
-              <Button className="" variant="secondary">
+              <Button className="cursor-pointer">Class 6th </Button>
+              <Button className="cursor-pointer" variant="secondary">
                 Class 9th{" "}
               </Button>
             </div>
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
               Explore Courses
             </Button>
           </CardFooter>
@@ -92,8 +92,8 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Button>SAINIK</Button>
-              <Button className="" variant="secondary">
+              <Button className="cursor-pointer">SAINIK</Button>
+              <Button className="cursor-pointer" variant="secondary">
                 JNV{" "}
               </Button>
               {/* <Button className="" variant="secondary">
@@ -108,7 +108,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
               </div> */}
           </CardContent>
           <CardFooter className="flex justify-between mt-5">
-            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
               Explore Courses
             </Button>
           </CardFooter>
@@ -124,12 +124,17 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Button>CBSE Board</Button>
-              <Button className="" variant="secondary">
+              <Button className="cursor-pointer">CBSE Board</Button>
+              <Button className="cursor-pointer" variant="secondary">
                 State Board{" "}
               </Button>
             </div>
           </CardContent>
+           <CardFooter className="flex justify-between mt-5">
+            <Button className="w-full bg-button py-5 hover:shadow-xl shadow text-lg cursor-pointer">
+              Explore Courses
+            </Button>
+          </CardFooter>
         </Card>
         </Link>
       </div>

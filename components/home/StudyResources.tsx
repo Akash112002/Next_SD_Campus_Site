@@ -1,19 +1,8 @@
 "use client";
+
 import * as React from "react";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import Image from "next/image";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -38,68 +27,107 @@ const sliderImages = [
 ];
 
 function StudyResources() {
-  const [api, setApi] = React.useState<CarouselApi | null>(null);
+  const [startIndex, setStartIndex] = React.useState(0);
 
   React.useEffect(() => {
-    if (!api) return;
-
     const interval = setInterval(() => {
-      api.scrollNext();
-    }, 3000); // autoplay every 3 seconds
+      setStartIndex((prev) => (prev + 1) % sliderImages.length);
+    }, 2500);
 
-    return () => clearInterval(interval); // clean up on unmount
-  }, [api]);
+    return () => clearInterval(interval);
+  }, []);
+
+  // To show 4 cards starting from startIndex in a circular way
+  const getVisibleSlides = () => {
+    let slides = [];
+    for (let i = 0; i < 4; i++) {
+      slides.push(sliderImages[(startIndex + i) % sliderImages.length]);
+    }
+    return slides;
+  };
+
+  const visibleSlides = getVisibleSlides();
 
   return (
-    <section className="px-10 py-10">
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold">
-          Study Resources for <span className="text-primary">Exam Preparation</span>
+    <section className="px-6 py-10 md:px-10 overflow-hidden w-full">
+      <div className="mb-6 text-center">
+        <h1 className="text-2xl md:text-3xl font-semibold">
+          Study Resources for{" "}
+          <span className="text-primary">Exam Preparation</span>
         </h1>
       </div>
 
-      <Carousel setApi={setApi} className="rounded-xl">
-        <CarouselContent>
-          {sliderImages.map((img, index) => (
-            <CarouselItem
-              key={index}
-              className="md:basis-1/2 lg:basis-1/4 flex justify-center"
-            >
-              <Link
-                href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
-                target="_blank"
-                className="block"
-              >
-                <div className="perspective-[1500px]">
-                  <Card
-                    className="inline-block rounded-2xl transition-transform duration-500 ease-in-out transform hover:-rotate-x-2 hover:rotate-y-1 hover:-translate-y-2 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35)] border border-gray-200 bg-gradient-to-br from-[#ffffff] to-[#f4f4f4]"
-                    style={{ transformStyle: "preserve-3d" }}
-                  >
-                    <CardContent className="p-4 flex justify-center items-center">
-                      <Image
-                        src={img}
-                        alt="Book"
-                        className="rounded-lg object-contain w-[260px] h-[349px]"
-                      />
-                    </CardContent>
-                    <CardFooter className="p-0">
-                      <Button
-                        className="w-full rounded-b-2xl bg-primary text-white py-6 text-lg font-semibold hover:brightness-110 hover:shadow-lg transition-all"
-                      >
-                        Buy Now
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                </div>
-              </Link>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className="left-2" />
-        <CarouselNext className="right-2" />
-      </Carousel>
+      <div className="flex justify-center gap-6">
+        {visibleSlides.map((img, idx) => (
+          <TiltCard key={idx} image={img} />
+        ))}
+      </div>
     </section>
   );
 }
 
 export default StudyResources;
+
+// 🎯 TiltCard component
+function TiltCard({ image }: { image: any }) {
+  const [style, setStyle] = React.useState({});
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -10;
+    const rotateY = ((x - centerX) / centerX) * 10;
+
+    setStyle({
+      transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`,
+      transition: "transform 0.1s",
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setStyle({
+      transform: `rotateX(0deg) rotateY(0deg) scale(1)`,
+      transition: "transform 0.5s ease",
+    });
+  };
+
+  return (
+    <Link
+      href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+      target="_blank"
+      className="block"
+    >
+      <div
+        className="w-[260px] h-[400px] perspective-[1000px]"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={style}
+      >
+        <Card
+          className="relative w-full h-full rounded-xl shadow-xl bg-gradient-to-br from-white to-slate-100"
+          style={{
+            border: "1.5px solid #ff8c00",
+            boxShadow: "0 0 6px 1.5px rgba(255, 140, 0, 0.4)",
+          }}
+        >
+          <CardContent className="p-4 pt-6 flex justify-center items-center h-[340px]">
+            <Image
+              src={image}
+              alt="Book"
+              className="rounded-lg object-contain w-full h-full shadow-md"
+            />
+          </CardContent>
+          <CardFooter className="absolute bottom-0 left-0 w-full p-0">
+            <Button className="w-full rounded-b-xl bg-primary text-white py-4 text-base font-semibold hover:brightness-110 hover:shadow-xl">
+              Buy Now
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    </Link>
+  );
+}
