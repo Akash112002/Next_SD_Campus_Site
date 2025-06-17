@@ -60,18 +60,21 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
         <Image
           src={loginPopupImg}
           alt="Login"
-          width={80}
-          height={80}
+          width={180}
+          height={180}
           className="mx-auto mb-4 rounded-full"
         />
 
         <form onSubmit={handleSubmit}>
           {/* Heading */}
-          <h1 className="text-2xl font-bold mb-1">
-            Welcome to <span className="text-orange-500">SD Campus!</span>
+          <h1 className="text-2xl font-bold flex justify-center mb-1">
+            Welcome to&nbsp;
+            <span className="text-orange-500"> 
+             SD Campus! 
+            </span>
           </h1>
-          <p className="mb-4 text-gray-600 text-sm">
-            Enter your mobile number to continue
+          <p className="mb-4 text-gray-600 text-sm flex justify-center">
+            Please enter your mobile number to Login
           </p>
 
           {/* Mobile Input */}
@@ -91,7 +94,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-1/2 bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition"
+            className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition"
           >
             Send OTP
           </button>

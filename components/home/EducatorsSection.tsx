@@ -144,7 +144,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
                 <Button
                   onClick={() => setSelectedEducator(educator)}
                   variant="outline"
-                  className="rounded-full border border-gray-400 hover:bg-gray-100"
+                  className="rounded-full border border-gray-400 hover:bg-gray-100 cursor-pointer"
                 >
                   View Details
                 </Button>

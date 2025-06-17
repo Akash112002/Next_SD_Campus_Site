@@ -52,11 +52,11 @@ export default function Navbar() {
           <Image src={logoImage} alt="SD Campus Logo" width={50} height={50} />
         </Link>
 
-        <div className="hidden md:flex flex-1 justify-center">
+        <div className="hidden md:flex flex-1 justify-center cursor-pointer">
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>
+                <NavigationMenuTrigger className="cursor-pointer">
                   School Entrance Exam
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -108,7 +108,7 @@ export default function Navbar() {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger>
+                <NavigationMenuTrigger className="cursor-pointer">
                   Free Study Material
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -130,7 +130,7 @@ export default function Navbar() {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Test Series</NavigationMenuTrigger>
+                <NavigationMenuTrigger className="cursor-pointer">Test Series</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
                     <div className="text-muted-foreground text-sm p-4 text-center">
@@ -202,7 +202,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button className="bg-white hover:bg-white text-white rounded-2xl px-4 py-2 flex items-center gap-2 shadow-md">
+            <Button className="bg-white hover:bg-white text-white rounded-2xl px-4 py-2 flex items-center gap-2 shadow-md cursor-pointer">
               <Image
                 src="/public/gplay-arrow.svg"
                 alt="Google Play Icon"
@@ -216,7 +216,7 @@ export default function Navbar() {
           {/* Sign In Button */}
           <div>
             <Link href="/login" passHref>
-              <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg">
+              <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg cursor-pointer">
                 Sign In
               </Button>
             </Link>

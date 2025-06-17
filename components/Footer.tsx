@@ -139,20 +139,20 @@ function Footer() {
         {/* Social Media Links */}
         <div className="flex flex-row justify-center gap-2">
           <div className="border-gray-700">
-            Copyright © 2024 SD Campus EdTech Pvt. Ltd. All Rights Reserved.
+            Copyright © 2024 SD Empire EdTech Pvt. Ltd. All Rights Reserved.
           </div>
           <div className="flex space-x-2 text-center justify-center items-center">
-            <Link href="#" className="text-gray-400 hover:text-white">
-              <BsFacebook size={18} />
+            <Link href="https://www.facebook.com/sdcampus1?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
+              <BsFacebook size={22} />
             </Link>
-            <Link href="#" className="text-gray-400 hover:text-white">
-              <BsTwitterX size={18} />
+            <Link href="https://x.com/SdCampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
+              <BsTwitterX size={22} />
             </Link>
-            <Link href="#" className="text-gray-400 hover:text-white">
-              <BsInstagram size={18} />
+            <Link href="https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
+              <BsInstagram size={22} />
             </Link>
-            <Link href="#" className="text-gray-400 hover:text-white">
-              <BsLinkedin size={18} />
+            <Link href="#" className="text-gray-500 hover:text-orange-500">
+              <BsLinkedin size={22} />
             </Link>
           </div>
         </div>
