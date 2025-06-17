@@ -187,7 +187,7 @@ const ValidityMonths: React.FC<props> = ({ isOpen, onClose, children, batchDetai
             <br />
             <div>
                 <p className="text-2xl font-bold">₹13199</p>
-                <button className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-amber-600">
+                <button className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-amber-600 cursor-pointer">
                     BUY NOW
                 </button>
             </div>
