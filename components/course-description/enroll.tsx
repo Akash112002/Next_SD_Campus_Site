@@ -134,7 +134,7 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
         <div className="text-center mt-4">
           <button 
             onClick={makePayment}
-          className="bg-orange-600 text-white px-6 py-2 rounded-md text-lg font-medium hover:bg-orange-700">
+          className="bg-orange-600 text-white px-6 py-2 rounded-md text-lg font-medium hover:bg-orange-700 cursor-pointer">
             MAKE PAYMENT
           </button>
         </div>

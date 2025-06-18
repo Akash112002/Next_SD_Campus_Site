@@ -164,14 +164,14 @@ export default function SainikSchoolPage({
                   }`}
                 >
                   {validity.month}  {validity.month === 5 ? "Day" : "Month"}{validity.month > 1 ? "s" : ""}
-                  <span className="text-xs ml-1">
+                  <span className="text-xs ml-1 cursor-pointer">
                     /₹{Math.round(validity.salePrice)}
                   </span>
                 </button>
               ))}
             </div>
 
-            <button onClick={handleOpenPopup} className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition">
+            <button onClick={handleOpenPopup} className="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600 transition cursor-pointer">
               Enroll Now
             </button>
           </div>

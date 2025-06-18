@@ -94,7 +94,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition"
+            className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition cursor-pointer"
           >
             Send OTP
           </button>
