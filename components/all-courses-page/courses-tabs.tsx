@@ -88,7 +88,7 @@ const SchoolEntranceExams = ({
       <div className="mt-4 text-gray-700">
         {batchesData && (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {batchesData.batches.map((batch: any, index: number) => (
+            {batchesData?.batches.map((batch: any, index: number) => (
               <div
                 key={index}
                 className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"

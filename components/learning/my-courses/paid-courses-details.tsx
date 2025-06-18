@@ -1,15 +1,16 @@
 "use client";
-import { Card } from '@/components/ui/card';
+import { Card, CardHeader } from '@/components/ui/card';
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
-const PiadCoursesDetails = ({lectureDetails}: {lectureDetails:any}) => {
+const PiadCoursesDetails = ({lectureDetails, subjectDetails, batchDoubts, quizDetails, batchCommunities}: {lectureDetails: any, subjectDetails: any, batchDoubts: any, quizDetails: any, batchCommunities: any}) => {
   const [activeTab, setActiveTab] = useState<
     'info' | 'lecture' | 'doubt' | 'quiz' | 'community' | 'announcement'
   >('info');
 
   const tabs: typeof activeTab[] = ['info', 'lecture', 'doubt', 'quiz', 'community', 'announcement'];
-  const token = localStorage.getItem('authToken');
-console.log(token);
+  
   return (
     <div className="p-4 space-y-6">
       {/* Heading */}
@@ -42,25 +43,71 @@ console.log(token);
           <div className="info_upper">
             <h2 className="text-xl font-semibold text-gray-800">Course Description</h2>
             <div className="LAPTOP-btn mt-4">
-              <button className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-amber-600">
+              {/* <button className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-amber-600">
                 hhh
-              </button>
+              </button> */}
             </div>
           </div>
         </div>
-        <div className="info_wrapper space-y-4">
-        <div className="info_upper">
-          <h2 className="text-xl font-semibold text-gray-800">Todays Classes</h2>
-          <div className="LAPTOP-btn mt-4">
-            {lectureDetails?.todayLectures.map((lectures:any,index:number) => (
-              <Card className="w-1/4">
-                {lectures?.teacher.name}
-              </Card>
-            ))}
-            
-          </div>
+        <div className="info_lower space-y-4">
+          <p className="text-gray-600 text-base">
+            This is a complete foundation batch for Class 4th students, designed to provide a comprehensive understanding of the core subjects. The course includes live interactive sessions, recorded lectures, and additional resources to enhance learning.
+          </p>
+          <p className="text-gray-600 text-base">
+            The course covers subjects like Mathematics, Science, English, and Social Studies, ensuring a well-rounded education for young learners.
+          </p>
+          <p className="text-gray-600 text-base">
+            Students will have access to a dedicated mentor who will guide them through the course, answer their queries, and provide personalized feedback.
+          </p>
+          <p className="text-gray-600 text-base">
+            The course is structured to be engaging and interactive, with quizzes, assignments, and discussions to keep students motivated and involved.
+          </p>
+          <p className="text-gray-600 text-base">
+            By the end of this course, students will have a solid foundation in the core subjects, preparing them for future academic challenges.
+          </p>
         </div>
-      </div>
+        <Card>
+          <CardHeader className="bg-gray-100 text-gray-800 font-semibold">
+            
+              <h1>Today's Lectures</h1>
+              
+            {/* </div> */}
+          </CardHeader>
+          {lectureDetails?.todayLectures && (
+          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+            { lectureDetails?.todayLectures.map((leacture: any, index: number) => (
+              <div
+                key={index}
+                className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
+                >
+                <img
+                  src={leacture?.banner ?? ""}
+                  alt="leacture"
+                  className="w-full rounded-t-[12px]"
+                />
+                <hr className="mb-3" />
+                <h4 className="text-gray-500 flex justify-center font-bold ">
+                  Complete Foundation leacture
+                </h4>
+                
+                <div className="flex justify-between gap-2">
+                  
+                  <Link
+                    className="w-full"
+                    href={
+                      `my-courses/c/${leacture?.slug}`
+                    }
+                  >
+                    <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
+                      Lets Study
+                    </button>
+                  </Link>
+                </div>
+              </div>
+          ))}
+        </div>
+        )}
+        </Card>
       </div>
       )}
 
@@ -78,61 +125,29 @@ console.log(token);
           </div>
 
           {/* Subject Container Grid */}
-          <div className="subject-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            <a href="/subject-details">
-              <div className="subject-box flex items-center p-4 bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
-                <img
-                  src="@/assets/images/my-courses/hindi.png"
-                  alt="Hindi"
-                  className="w-16 h-16 object-cover rounded"
-                />
-                <div className="sub_description ml-4">
-                  <p className="sub_name text-base font-medium text-gray-800">Hindi (Tuition)</p>
-                  <p className="chapter text-sm text-gray-600">3 Lectures</p>
-                </div>
-              </div>
-            </a>
+          
+          <div className="subject-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 hover:gap-6 transition-all duration-300">
+          {/* {subjectDetails?.subjects && subjectDetails?.subjects.length === 0 && (
+            <p>No subjects available at the moment.</p>
+          )} */}
+          {subjectDetails.map((subject: any, index: number) => (
 
-            {/* You can duplicate the subject-box above for more subjects */}
-            <a href="/subject-details">
-              <div className="subject-box flex items-center p-4 bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
+            // <Card key={index} className="subject-card">
+              <div className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
+              <div className="flex justify-center items-center p-4">
                 <img
-                  src="/assets/images/my-courses/english.png"
-                  alt="English"
+                  src={subject?.icon}
+                  alt={subject?.title} 
                   className="w-16 h-16 object-cover rounded"
                 />
-                <div className="sub_description ml-4">
-                  <p className="sub_name text-base font-medium text-gray-800">English (Tuition)</p>
-                  <p className="chapter text-sm text-gray-600">8 Lectures</p>
+                </div>
+                <div className="items-center text-center p-4">
+                  <p className="sub_name text-base font-medium text-gray-800">{subject?.title}</p>
+                  <p className="chapter text-sm text-gray-600">{subject?.chapter} Lectures</p>
                 </div>
               </div>
-            </a>
-            <a href="/subject-details">
-              <div className="subject-box flex items-center p-4 bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
-                <img
-                  src="/assets/images/my-courses/maths.png"
-                  alt="Hindi"
-                  className="w-16 h-16 object-cover rounded"
-                />
-                <div className="sub_description ml-4">
-                  <p className="sub_name text-base font-medium text-gray-800">Maths (Tuition)</p>
-                  <p className="chapter text-sm text-gray-600">2 Lectures</p>
-                </div>
-              </div>
-            </a>
-            <a href="/subject-details">
-              <div className="subject-box flex items-center p-4 bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
-                <img
-                  src="/assets/images/my-courses/evs.png"
-                  alt="Evs"
-                  className="w-16 h-16 object-cover rounded"
-                />
-                <div className="sub_description ml-4">
-                  <p className="sub_name text-base font-medium text-gray-800">Evs (Tuition)</p>
-                  <p className="chapter text-sm text-gray-600">2 Lectures</p>
-                </div>
-              </div>
-            </a>
+            // </Card>
+          ))}
           </div>
         </div>
       )}
@@ -151,19 +166,59 @@ console.log(token);
           </div>
 
           {/* Centered Doubt Box */}
-          <div className="w-1/4 create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
-            <div className="create-doubt mb-4">
-              <img
-                src="/assets/images/my-courses/doubt.png"
-                alt="doubt"
-                className="w-24 h-24 object-contain mx-auto"
-              />
+          { batchDoubts && batchDoubts.totalCounts > 0 ? (
+            <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+              <div className="create-doubt mb-4">
+                <h1 className='text-2xl font-bold'>All Doubts</h1>
+                <p className='text-gray-500'>Total Doubts: {batchDoubts?.totalCounts}</p>
+              </div>
+            {batchDoubts.doubts.map((doubt: any, index: number) => (
+              <div key={index} className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+                <div className="create-doubt mb-4">
+                  <img
+                    src={doubt?.user?.profilePhoto || "/assets/images/my-courses/doubt.png"}
+                    alt="doubt"
+                    className="w-24 h-24 object-contain mx-auto"
+                  />
+                  <h1 className=''>{doubt?.user?.name}</h1>
+                  <p className='text-gray-500'>{doubt?.createdAt}</p>
+                </div>
+                <h1 className="text-gray-800 text-lg font-semibold mb-2">{doubt?.lectureName} | {doubt?.subject}</h1>
+                <p className="text-gray-600 text-base mb-4">{doubt.desc}</p>
+                {/* <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
+                  View Doubt
+                </button> */}
+              </div>
+            ))}
+            {/* <div className="w-1/4 create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+              <div className="create-doubt mb-4">
+                <img
+                  src="/assets/images/my-courses/doubt.png"
+                  alt="doubt"
+                  className="w-24 h-24 object-contain mx-auto"
+                />
+              </div>
+              <p className="text-gray-600 text-base mb-4">No Any Doubt</p>
+              <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
+                Ask Doubt
+              </button>
+            </div> */}
             </div>
-            <p className="text-gray-600 text-base mb-4">No Any Doubt</p>
-            <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
-              Ask Doubt
-            </button>
-          </div>
+          ) : (
+            <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+              <div className="create-doubt mb-4">
+                <img
+                  src="/assets/images/my-courses/doubt.png"
+                  alt="doubt"
+                  className="w-24 h-24 object-contain mx-auto"
+                />
+              </div>
+              <p className="text-gray-600 text-base mb-4">No Doubts Found</p>
+              <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
+                Ask Doubt
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -178,9 +233,33 @@ console.log(token);
           </div>
 
           {/* Quiz Container */}
-          <div className="  quiz_container text-left text-xl text-black py-2 border border-dashed border-gray-300 rounded-md">
-            No Quizzes found
-          </div>
+          {quizDetails?.data?.not_attempted.map((quiz: any, index: number) => (
+
+          // <Card key={index} className="quiz-card">
+            <div className="quiz-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
+              <div>
+                <h2 className="text-lg font-semibold text-gray-800 p-4">
+                  {quiz?.no_ques}
+                </h2>
+              <p className="text-gray-600 text-base p-4">
+                {quiz?.no_ques * quiz?.eachQueMarks} Marks
+              </p>
+            </div>
+            <div className="flex justify-between items-center p-4 border-t border-gray-200">
+              <p className="text-gray-600 text-sm">
+                {quiz?.is_attempted ? 'Attempted' : 'Not Attempted'}
+              </p>
+              <p className="text-gray-600 text-sm">
+                Start On : {quiz?.quiz_created_at}
+              </p>
+            </div>
+              <div className="items-center text-center p-4">
+                <h1 className="sub_name text-base font-medium text-gray-800">{quiz?.quiz_title}</h1>
+                <Button className="chapter text-sm text-gray-600">Start Quizz
+                </Button>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
@@ -197,20 +276,59 @@ console.log(token);
             </button>
           </div>
 
-          {/* Centered Doubt Box */}
-          <div className=" w-1/4 create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
-            <div className="create-doubt mb-4">
-              <img
-                src="/assets/images/my-courses/doubt.png"
-                alt="doubt"
-                className="w-24 h-24 object-contain mx-auto"
-              />
+          { batchCommunities && batchCommunities.totalCounts > 0 ? (
+            <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+              <div className="create-doubt mb-4">
+                <h1 className='text-2xl font-bold'>All Doubts</h1>
+                <p className='text-gray-500'>Total Doubts: {batchCommunities?.totalCounts}</p>
+              </div>
+            {batchCommunities.communities.map((community: any, index: number) => (
+              <div key={index} className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+                <div className="create-doubt mb-4">
+                  <img
+                    src={community?.user?.profilePhoto || "/assets/images/my-courses/doubt.png"}
+                    alt="community"
+                    className="w-24 h-24 object-contain mx-auto"
+                  />
+                  <h1 className=''>{community?.user?.name}</h1>
+                  <p className='text-gray-500'>{community?.createdAt}</p>
+                </div>
+                
+                <p className="text-gray-600 text-base mb-4">{community.desc}</p>
+                {/* <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
+                  View Doubt
+                </button> */}
+              </div>
+            ))}
+            {/* <div className="w-1/4 create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+              <div className="create-doubt mb-4">
+                <img
+                  src="/assets/images/my-courses/doubt.png"
+                  alt="doubt"
+                  className="w-24 h-24 object-contain mx-auto"
+                />
+              </div>
+              <p className="text-gray-600 text-base mb-4">No Any Doubt</p>
+              <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
+                Ask Doubt
+              </button>
+            </div> */}
             </div>
-            <p className="text-gray-600 text-base mb-4">No posts Found</p>
-            <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
-              Ask Doubt
-            </button>
-          </div>
+          ) : (
+            <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
+              <div className="create-doubt mb-4">
+                <img
+                  src="/assets/images/my-courses/doubt.png"
+                  alt="doubt"
+                  className="w-24 h-24 object-contain mx-auto"
+                />
+              </div>
+              <p className="text-gray-600 text-base mb-4">No Doubts Found</p>
+              <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
+                Ask Doubt
+              </button>
+            </div>
+          )}
         </div>
       )}
 

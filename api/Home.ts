@@ -459,11 +459,11 @@ export const getLecturesOfSubjectApi = async (paramDetails: any) => {
 export const getBatchCommunityApi = async (paramDetails: any) => {
   try {
     const response = await axiosInstance.get(
-      `getBatchCommunities?batchId=${paramDetails?.batchId}&page=${paramDetails?.page}&pageSize=${paramDetails?.pageAp}`
+      `user/getBatchCommunities?batchId=${paramDetails?.batchId}&page=${paramDetails?.page}&pageSize=${paramDetails?.pageSize}`
     );
     return response.data;
   } catch (error) {
-    console.log("Eerror getting battch community :", error);
+    console.log("Error getting batch community :", error);
     throw error;
   }
 };
