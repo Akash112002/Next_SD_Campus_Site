@@ -151,7 +151,7 @@ function Footer() {
             <Link href="https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
               <BsInstagram size={22} />
             </Link>
-            <Link href="#" className="text-gray-500 hover:text-orange-500">
+            <Link href="https://www.linkedin.com/company/sd-campus/" className="text-gray-500 hover:text-orange-500">
               <BsLinkedin size={22} />
             </Link>
           </div>

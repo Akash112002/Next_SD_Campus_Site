@@ -1,15 +1,12 @@
-import data from "./data.json";
-// import Home from "@/components/Home";
-function HomePage() {
-  return (
-    <div className="flex flex-1 flex-col">
-      <div className="@container/main flex flex-1 flex-col gap-2">
-        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-          {/* <Home /> */}
-        </div>
-      </div>
-    </div>
-  );
-}
+// app/page.tsx
+import React from "react";
+import HomeClient from "@/components/learning/home/HomeClient"; // rename the client component
+import { getBanner } from "@/actions/home";
+
+const HomePage = async () => {
+  const bannerData = await getBanner(); // server function
+
+  return <HomeClient bannerData={bannerData} />;
+};
 
 export default HomePage;

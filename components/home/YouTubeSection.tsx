@@ -36,12 +36,14 @@ export default function YouTubeSection() {
       </h2>
 
       <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-8">
-        {channels.map((channel, i) => (
+        {channels.map((channel) => (
           <Link
-            key={i}
+            key={channel.link}
             href={channel.link}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Visit ${channel.name} on YouTube`}
+            title={`Visit ${channel.name} on YouTube`}
             className="group relative p-[2px] rounded-xl bg-gradient-to-br from-[#e4cfa3] to-[#f5e9c4] shadow-[inset_0_0_6px_rgba(255,255,255,0.3),0_12px_20px_rgba(0,0,0,0.1)] hover:shadow-[0_14px_28px_rgba(0,0,0,0.15)] transition-all duration-300"
           >
             <div className="bg-white rounded-[12px] p-6 flex flex-col items-center h-full shadow-[inset_0_4px_6px_rgba(255,255,255,0.6)] group-hover:scale-[1.015] transition-transform duration-300">

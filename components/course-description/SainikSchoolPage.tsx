@@ -157,7 +157,7 @@ export default function SainikSchoolPage({
                 <button
                   key={validity.month}
                   onClick={() => setSelectedTab(validity.month)}
-                  className={`px-4 py-2 rounded-full border font-medium ${
+                  className={`px-4 py-2 cursor-pointer rounded-full border font-medium ${
                     selectedTab === validity.month  
                       ? "bg-orange-500 text-white"
                       : "bg-white text-orange-500 border-orange-500 hover:bg-orange-100"
