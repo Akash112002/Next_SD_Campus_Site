@@ -166,10 +166,13 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
           </div>
 
           {batchDoubts && batchDoubts.totalCounts > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="subject-box grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {batchDoubts.doubts.map((doubt: any, idx: number) => {
-                const createdAtDate = parseISO(doubt.createdAt);
-                const timeAgo = formatDistanceToNow(createdAtDate, { addSuffix: true });
+                const parsedDate = parseISO(doubt?.createdAt);
+                let timeAgo = 'Invalid date';
+                if (isValid(parsedDate)) {
+                  timeAgo = formatDistanceToNowStrict(parsedDate, { addSuffix: true });
+                }
 
                 return (
                   <Card key={idx} className="hover:shadow-lg transition-shadow">
