@@ -1,4 +1,6 @@
 "use client";
+import "swiper/css";
+import "swiper/css/navigation";
 import React, { useState } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
@@ -9,8 +11,7 @@ import headingUnderline from "@/assets/images/home/heading-underline.png";
 // Swiper Imports
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
+
 
 const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
   if (!educator) return null;

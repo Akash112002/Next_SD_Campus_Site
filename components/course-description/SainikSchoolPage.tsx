@@ -83,7 +83,7 @@ export default function SainikSchoolPage({
         {/* Left Image */}
         <div className="md:w-1/2">
           <Image
-            src={batchDetails.banner}
+            src={batchDetails?.banner??''}
             width={515}
             height={290}
             alt="Sainik School"
