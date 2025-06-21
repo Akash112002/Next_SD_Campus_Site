@@ -122,7 +122,7 @@ function TiltCard({ image }: { image: any }) {
             />
           </CardContent>
           <CardFooter className="absolute bottom-0 left-0 w-full p-0">
-            <Button className="w-full rounded-b-xl bg-primary text-white py-4 text-base font-semibold hover:brightness-110 hover:shadow-xl">
+            <Button className="w-full rounded-b-xl bg-primary text-white py-4 text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
               Buy Now
             </Button>
           </CardFooter>
