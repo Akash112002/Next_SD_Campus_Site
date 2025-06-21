@@ -29,13 +29,15 @@ import { BsGooglePlay } from "react-icons/bs";
 // import { BsPhone } from "react-icons/bs";
 import { getCat } from "@/actions/home";
 import useFetch from "@/hooks/use-fetch";
+import logoImage from "@/public/logo.webp";
+import GooglePlayIconImg from "@/public/gplay-arrow.svg"
 export default function Navbar() {
   const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
 
   const [isOpen, setIsOpen] = useState(false);
   const [submenuOpen, setSubmenuOpen] = useState<string | null>(null);
-  const logoImage =
-    "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
+  // const logoImage =
+  //   "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
 
   useEffect(() => {
@@ -197,21 +199,21 @@ export default function Navbar() {
           </div>
 
           {/* Play Store Button */}
-          <a
+          <Link
             href="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
             target="_blank"
             rel="noopener noreferrer"
           >
             <Button className="bg-white hover:bg-white text-white rounded-2xl px-4 py-2 flex items-center gap-2 shadow-md cursor-pointer">
               <Image
-                src="/public/gplay-arrow.svg"
+                src={GooglePlayIconImg}
                 alt="Google Play Icon"
                 width={20}
                 height={20}
               />
 
             </Button>
-          </a>
+          </Link>
 
           {/* Sign In Button */}
           <div>
