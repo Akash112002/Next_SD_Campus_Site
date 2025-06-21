@@ -53,11 +53,11 @@ const HomeClient = ({ bannerData }: Props) => (
       <div className="flex-1 border rounded-lg p-6 shadow-md bg-white flex flex-col md:flex-row items-center">
         <div className="flex-1">
           <h4 className="text-xl font-semibold mb-4">Need Our Help?</h4>
-          <button className="flex items-center gap-3 bg-white text-orange-600 border border-orange-500 px-4 py-2 rounded-lg w-1/3 mb-3 cursor-pointer transition">
+          <button className="flex items-center gap-3 bg-white text-orange-600 border border-orange-500 px-4 py-2 rounded-lg w-1/2 mb-3 cursor-pointer transition">
             <FaPhoneAlt className="text-xl" />
-            +91 7428394524
+            +917428394524
           </button>
-          <button className="flex items-center gap-3 bg-orange-500 text-white px-4 py-2 rounded-lg w-1/3 cursor-pointer">
+          <button className="flex items-center gap-3 bg-orange-500 text-white px-4 py-2 rounded-lg w-1/1 cursor-pointer">
             <FaWhatsapp className="text-xl" />
             Chat on WhatsApp
           </button>
@@ -77,12 +77,12 @@ const HomeClient = ({ bannerData }: Props) => (
       <div className="flex-1 border rounded-lg p-6 shadow-md bg-white">
         <h1 className="text-xl font-semibold mb-2">Join us on</h1>
         <hr className="mb-4" />
-        <div className="flex gap-4 text-2xl">
+        <div className="flex gap-4 text-4xl">
           <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"><FaFacebookF className="text-blue-600" /></a>
-          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><FaInstagram className="hover:text-pink-500" /></a>
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"><FaLinkedinIn className="hover:text-blue-700" /></a>
-          <a href="https://t.me/" target="_blank" rel="noopener noreferrer"><FaTelegramPlane className="hover:text-blue-400" /></a>
-          <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer"><FaTwitter className="hover:text-sky-500" /></a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><FaInstagram className="text-pink-500" /></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"><FaLinkedinIn className="text-blue-700" /></a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer"><FaTelegramPlane className="text-blue-400" /></a>
+          <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer"><FaTwitter className="text-sky-500" /></a>
         </div>
       </div>
     </div>
