@@ -2,14 +2,8 @@
 import React from 'react'
 import PaidCoursesDetails from '@/components/learning/my-courses/paid-courses-details';
 import { getBatchDoubt, getMyCoursesByBatch, getQuizzDetailsByBatchId, getSubjectOfBatch, getBatchCommunities } from "@/actions/home";
-import page from '../../page';
-type PageProps = {
-  params: {
-    param: string; // this is your dynamic slug!
-  };
-};
-const LecturePage = async ({ params }: PageProps) =>  {
-  const pathname = params.param; // Use the param directly
+const LecturePage = async ({ params }: {params:any}) =>  {
+  const pathname = await params.param; // Use the param directly
   console.log("Lecture Page Slug:", pathname);
   const paramDetails = {
       batchSlug: pathname
