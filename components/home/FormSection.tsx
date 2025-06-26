@@ -19,9 +19,9 @@ function FormSection() {
           <div className={`flex flex-col gap-6`}>
             <Card>
               <CardHeader>
-                <CardTitle className="text-2xl">
+                <CardTitle className="text-2xl font-bold flex justify-center">
                   Book A
-                  <span className="text-primary"> Free Demo Session Now</span>
+                  <span className="text-primary flex justify-center"> Free Demo Session Now</span>
                 </CardTitle>
                 {/* <CardDescription>
                     Enter your email below to login to your account

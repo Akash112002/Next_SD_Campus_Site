@@ -29,7 +29,7 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`capitalize px-4 py-2 rounded-t-md text-sm font-medium transition-all ${activeTab === tab
+            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${activeTab === tab
               ? 'bg-orange-600 text-white'
               : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
               }`}
@@ -136,7 +136,11 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
             {subjectDetails.map((subject: any, index: number) => (
 
               // <Card key={index} className="subject-card">
-              <div className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
+              <Link
+                href={`/my-courses/subject/${subject.slug}`} 
+                key={index}
+              
+              className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
                 <div className="flex justify-center items-center p-4">
                   <img
                     src={subject?.icon}
@@ -148,7 +152,7 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
                   <p className="sub_name text-base font-medium text-gray-800">{subject?.title}</p>
                   <p className="chapter text-sm text-gray-600">{subject?.chapter} Lectures</p>
                 </div>
-              </div>
+              </Link> 
               // </Card>
             ))}
           </div>

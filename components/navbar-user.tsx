@@ -97,11 +97,11 @@ export function NavUser({
 
           <DropdownMenuGroup>
             <DropdownMenuItem>
-              <IconUserCircle className="mr-2 h-4 w-4" />
+              <IconUserCircle className="mr-2 h-4 w-4 cursor-pointer" />
               My Profile
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <IconBook className="mr-2 h-4 w-4" />
+              <IconBook className="mr-2 h-4 w-4 cursor-pointer" />
               My Courses
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -114,7 +114,7 @@ export function NavUser({
               window.location.href = "/login"; // Redirect to login
             }}
           >
-            <IconLogout className="mr-2 h-4 w-4" />
+            <IconLogout className="mr-2 h-4 w-4 cursor-pointer" />
             Log out
           </DropdownMenuItem>
         </DropdownMenuContent>
