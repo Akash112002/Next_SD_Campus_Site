@@ -75,7 +75,7 @@ export default function Navbar() {
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="cursor-pointer">
-                  School Entrance Exam
+                  ALL Courses 
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr] p-4">
@@ -198,7 +198,7 @@ export default function Navbar() {
                   className={navigationMenuTriggerStyle()}
                   asChild
                 >
-                  <Link href="/about">About</Link>
+                  <Link href="/about">About-Us</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
