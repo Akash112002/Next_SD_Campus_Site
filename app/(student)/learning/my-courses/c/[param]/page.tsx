@@ -18,8 +18,10 @@ const LecturePage = async ({ params }: {params:any}) =>  {
   };
   const batchDoubts = await getBatchDoubt(batchParamDetails);
   const quizDetails = await getQuizzDetailsByBatchId(batchParamDetails);
+  const batchCommunities = await getBatchCommunities(paramDetails);
   const batchCommunities = await getBatchCommunities(batchParamDetails);
   const announcements = await getAnnouncementsByBatch(paramDetails);
+
 
   return (
     <PaidCoursesDetails lectureDetails={lectureDetails} subjectDetails={subjectDetails} batchDoubts={batchDoubts} quizDetails={quizDetails} batchCommunities={batchCommunities} announcements={announcements} />
