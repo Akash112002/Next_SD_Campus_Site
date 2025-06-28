@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
-const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizDetails, batchCommunities }: { lectureDetails: any, subjectDetails: any, batchDoubts: any, quizDetails: any, batchCommunities: any }) => {
+const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizDetails, batchCommunities, announcements }: { lectureDetails: any, subjectDetails: any, batchDoubts: any, quizDetails: any, batchCommunities: any, announcements: any }) => {
   const [activeTab, setActiveTab] = useState<
     'info' | 'lecture' | 'doubt' | 'quiz' | 'community' | 'announcement'
   >('info');
@@ -16,7 +16,7 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
 
 
   const tabs: typeof activeTab[] = ['info', 'lecture', 'doubt', 'quiz', 'community', 'announcement'];
-
+console.log("announcements:", announcements);
   return (
     <div className="p-4 space-y-6">
       {/* Heading */}
@@ -422,8 +422,8 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
           {batchCommunities && batchCommunities.totalCounts > 0 ? (
             <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
               <div className="create-doubt mb-4">
-                <h1 className='text-2xl font-bold'>All Doubts</h1>
-                <p className='text-gray-500'>Total Doubts: {batchCommunities?.totalCounts}</p>
+                <h1 className='text-2xl font-bold'>All Communities Posts</h1>
+                <p className='text-gray-500'>Total Communities: {batchCommunities?.totalCounts}</p>
               </div>
               {batchCommunities.communities.map((community: any, index: number) => (
                 <div key={index} className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
@@ -480,38 +480,34 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
       {activeTab === 'announcement' && (
         <div className="announce_wrapper space-y-6">
           <div className="contentwrapper">
-            <div className="announce_container flex justify-between gap-4">
+          <div className="flex flex-wrap -mx-2">
+  {announcements && announcements.length > 0 &&
+    announcements.map((announcement: any, index: number) => (
+      <div
+        key={index}
+        className="w-full md:w-1/2 px-2 mb-4"
+      >
+        <div className="border border-gray-200 rounded-xl bg-gray-100 p-5 shadow-md h-full transition hover:shadow-lg">
+          <h2 className="text-xl font-bold text-gray-800 mb-3">
+            {announcement?.title}
+          </h2>
 
-              {/* Announcement Box 1 */}
-              <div className="announce_box border w-1/2 border-gray-200 rounded-lg bg-white p-4 shadow-sm">
-                <div className="announce_description">
-                  <h2 className='text-2xl font-bold'>Dear Students</h2>
-                  <p className="text-base font-medium">
-                    Please note that <span className='text-xl font-bold'> today's class has been cancelled </span>
-                    due to our team being occupied with the <span className='text-xl font-bold'> Sainik School Exam Result 2025.</span>
-                  </p>
-                  <br />
-                  <p className="text-base font-medium">
-                    We sincerely apologize for any inconvenience this may cause and appreciate your understanding.
-                  </p>
-                  <br />
-                  <p className='font-bold'>Thank you,</p>
-                  <p className='font-bold'>SD Campus</p>
-                </div>
-              </div>
+          {/* Render description with blue <a> tags */}
+          <div
+            className="text-base text-gray-700 leading-relaxed [&_a]:text-blue-600 [&_a:hover]:underline"
+            dangerouslySetInnerHTML={{ __html: announcement?.description || '' }}
+          ></div>
 
-              {/* Announcement Box 2 */}
-              <div className="announce_box border w-1/2 border-gray-200 rounded-lg bg-white p-4 shadow-sm">
-                <div className="announce_description">
-                  <h2 className='text-2xl font-bold'>Dear Students</h2>
-                  <p className="text-base text-gray-800 font-medium">
-                    Due to some technical issues, <span className="font-bold">Juhi Ma'am class is cancelled today.</span>
-                    We regret the inconvenience and will inform you soon about the rescheduled class.
-                  </p>
-                </div>
-              </div>
+          <p className="mt-4 text-sm text-gray-500">
+            {announcement?.createdAt}
+          </p>
+        </div>
+      </div>
+    ))}
+</div>
 
-            </div>
+
+
           </div>
         </div>
       )}

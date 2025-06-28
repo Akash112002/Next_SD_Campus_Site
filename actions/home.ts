@@ -249,7 +249,7 @@ export async function getLecturesOfSubject(paramDetails: any) {
 
 export async function getBatchCommunities(paramDetails: any) {
   const batchCommunitiesInfo = await getBatchCommunityApi(paramDetails);
-  return batchCommunitiesInfo;
+  return batchCommunitiesInfo?.data;
 }
 
 export async function getBatchMyCommunities(paramDetails: any) {
