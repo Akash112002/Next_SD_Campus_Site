@@ -19,10 +19,10 @@ const LecturePage = async ({ params }: {params:any}) =>  {
   const batchDoubts = await getBatchDoubt(batchParamDetails);
   const quizDetails = await getQuizzDetailsByBatchId(batchParamDetails);
   const batchCommunities = await getBatchCommunities(paramDetails);
-  console.log("Lecture Details:", lectureDetails);
-  console.log("doubt Details:", batchDoubts);
-  console.log("Quiz Details:", quizDetails);
-  console.log("Community Details:", batchCommunities);
+  // console.log("Lecture Details:", lectureDetails);
+  // console.log("doubt Details:", batchDoubts);
+  // console.log("Quiz Details:", quizDetails);
+  // console.log("Community Details:", batchCommunities);
 
   return (
     <PaidCoursesDetails lectureDetails={lectureDetails} subjectDetails={subjectDetails} batchDoubts={batchDoubts} quizDetails={quizDetails} batchCommunities={batchCommunities} />
