@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { MessageCircle, Info, FolderOpen, Star, Flag } from "lucide-react";
 
-export default function VideoDetailsPage({ params }: { params: { slug: string } }) {
+export default function VideoDetailsPage({ params }: {params:any}) {
   const [showComments, setShowComments] = useState(false);
   const [activeTab, setActiveTab] = useState<'info' | 'resources' | 'rating' | 'report'>('info');
 

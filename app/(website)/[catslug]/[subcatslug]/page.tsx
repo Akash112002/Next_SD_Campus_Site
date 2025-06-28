@@ -3,7 +3,7 @@ import AllCoursesPage from "@/components/all-courses-page/all-courses-page";
 import BatchDetails from "./__component/BatchDetails";
 
 export default async function SubCatPage({ params }: { params: any }) {
-  const { catslug, subcatslug } = params;
+  const { catslug, subcatslug } = await params;
 
   const responseData = await getCategoriesPage({ catslug, subcatslug });
 
