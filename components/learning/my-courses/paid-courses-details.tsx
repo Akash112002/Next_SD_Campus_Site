@@ -16,7 +16,6 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
 
 
   const tabs: typeof activeTab[] = ['info', 'lecture', 'doubt', 'quiz', 'community', 'announcement'];
-console.log("announcements:", announcements);
   return (
     <div className="p-4 space-y-6">
       {/* Heading */}
@@ -481,30 +480,30 @@ console.log("announcements:", announcements);
         <div className="announce_wrapper space-y-6">
           <div className="contentwrapper">
           <div className="flex flex-wrap -mx-2">
-  {announcements && announcements.length > 0 &&
-    announcements.map((announcement: any, index: number) => (
-      <div
-        key={index}
-        className="w-full md:w-1/2 px-2 mb-4"
-      >
-        <div className="border border-gray-200 rounded-xl bg-gray-100 p-5 shadow-md h-full transition hover:shadow-lg">
-          <h2 className="text-xl font-bold text-gray-800 mb-3">
-            {announcement?.title}
-          </h2>
+            {announcements && announcements.length > 0 &&
+              announcements.map((announcement: any, index: number) => (
+                <div
+                  key={index}
+                  className="w-full md:w-1/2 px-2 mb-4"
+                >
+                  <div className="border border-gray-200 rounded-xl bg-gray-100 p-5 shadow-md h-full transition hover:shadow-lg">
+                    <h2 className="text-xl font-bold text-gray-800 mb-3">
+                      {announcement?.title}
+                    </h2>
 
-          {/* Render description with blue <a> tags */}
-          <div
-            className="text-base text-gray-700 leading-relaxed [&_a]:text-blue-600 [&_a:hover]:underline"
-            dangerouslySetInnerHTML={{ __html: announcement?.description || '' }}
-          ></div>
+                    {/* Render description with blue <a> tags */}
+                    <div
+                      className="text-base text-gray-700 leading-relaxed [&_a]:text-blue-600 [&_a:hover]:underline"
+                      dangerouslySetInnerHTML={{ __html: announcement?.description || '' }}
+                    ></div>
 
-          <p className="mt-4 text-sm text-gray-500">
-            {announcement?.createdAt}
-          </p>
-        </div>
-      </div>
-    ))}
-</div>
+                    <p className="mt-4 text-sm text-gray-500">
+                      {announcement?.createdAt}
+                    </p>
+                  </div>
+                </div>
+              ))}
+          </div>
 
 
 
