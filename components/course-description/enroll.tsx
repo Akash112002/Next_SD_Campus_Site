@@ -168,7 +168,7 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                 <Checkbox
                   id="toggle-2"
                   checked={withBook}
-                  onCheckedChange={setWithBook}
+                  onCheckedChange={(checked) => setWithBook(!!checked)}
                   className="data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:data-[state=checked]:border-blue-700 dark:data-[state=checked]:bg-blue-700"
                 />
                 <div className="grid gap-1.5 font-normal">
