@@ -1,83 +1,59 @@
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
-import mapImg from "@/assets/images/home/map.png";
-import Logo from "@/public/logo.png";
-import GrowthImg from "@/assets/images/home/growth.png";
+import { FaUserGraduate, FaVideo, FaClipboardCheck, FaYoutube } from "react-icons/fa";
 
 export default function OurImpactSection() {
   return (
-    <section className="bg-[#FFF9E9] py-8 px-4">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-        {/* Left Column */}
-        <div>
-          <div className="py-4 flex">
-            <div className="flex flex-col-1">
-              <Image width={100} height={100} src={GrowthImg} alt="Growth" className="py-4" />
-            </div>
-            <div className="flex flex-col-1 gap-4">
-              <h2 className="text-xl md:text-2xl font-semibold mb-2">
-                Our <span className="text-red-500">Impact</span>
-              </h2>
-              <p className="text-gray-600 mb-6 text-sm">
-                Making Education Affordable And Accessible Across The Globe
-              </p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4 max-w-sm py-0">
-            <Card className="p-4 bg-white shadow gap-2">
-              <p className="text-primary text-2xl font-bold">100K+</p>
-              <p className="text-sm">Happy Students</p>
-            </Card>
-
-            <Card className="p-4 border-2 border-orange-500 shadow-xl gap-2">
-              <p className="text-primary text-2xl font-bold">31300+</p>
-              <p className="text-sm">Video Lectures</p>
-            </Card>
-
-            <Card className="p-4 bg-white shadow gap-2">
-              <p className="text-primary text-2xl font-bold">3000+</p>
-              <p className="text-sm">Free Test</p>
-            </Card>
-
-            <Card className="p-4 bg-white shadow gap-2">
-              <p className="text-primary text-2xl font-bold">
-                3 <span className="text-primary">3000+</span>
-              </p>
-              <p className="text-sm">Hour Weekly Content On YT</p>
-            </Card>
-          </div>
-        </div>
-
-        {/* Right Column */}
-        <div className="relative mt-6">
-          <Image
-            src={mapImg}
-            alt="World Map"
-            width={600}
-            height={400}
-            className="w-full mt-8"
-          />
-
-         
-          {/* <div className="absolute top-[20%] left-[15%] text-xs bg-white rounded-full px-2 py-1 shadow">
-            Short animated videos
-          </div>
-          <div className="absolute top-[15%] right-[15%] text-xs bg-white rounded-full px-2 py-1 shadow">
-            Daily LIVE classes
-          </div>
-          <div className="absolute bottom-[25%] left-[20%] text-xs bg-white rounded-full px-2 py-1 shadow">
-            Unlimited doubt solving
-          </div>
-          <div className="absolute bottom-[30%] right-[30%]">
-            <Image
-              src={Logo}
-              alt="SD Campus Logo"
-              width={40}
-              height={40}
-              className="rounded"
-            />
-          </div> */}
-        </div> 
+    <section className="bg-gradient-to-br from-yellow-50 via-orange-50 to-pink-50 py-14 px-4">
+      <div className="max-w-5xl mx-auto text-center mb-10">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 text-gray-900 drop-shadow">
+          A Platform <span className="text-primary">Trusted by Students</span>
+        </h2>
+        <p className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto">
+          Making Education Affordable And Accessible Across The Globe
+        </p>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
+        {/* Happy Students */}
+        <Card className="relative flex flex-col items-center justify-center p-10 bg-gradient-to-br from-[#FF3D00] to-[#FFAA00] shadow-lg rounded-3xl border-0 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-1 cursor-pointer group min-h-[220px]">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-6xl text-white/70 pointer-events-none">
+            <FaUserGraduate />
+          </span>
+          <p className="text-white text-4xl sm:text-5xl font-black mb-2 tracking-tight group-hover:text-yellow-200 transition-colors z-10">
+            100K+
+          </p>
+          <p className="text-white text-base font-semibold z-10">Happy Students</p>
+        </Card>
+        {/* Video Lectures */}
+        <Card className="relative flex flex-col items-center justify-center p-10 bg-[#FF3D00] shadow-lg rounded-3xl border-0 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-1 cursor-pointer group min-h-[220px]">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-6xl text-yellow-200/70 pointer-events-none">
+            <FaVideo />
+          </span>
+          <p className="text-yellow-100 text-4xl sm:text-5xl font-black mb-2 tracking-tight group-hover:text-white transition-colors z-10">
+            31,300+
+          </p>
+          <p className="text-yellow-100 text-base font-semibold z-10">Video Lectures</p>
+        </Card>
+        {/* Free Tests */}
+        <Card className="relative flex flex-col items-center justify-center p-10 bg-gradient-to-br from-[#FF3D00] to-[#FFAA00] shadow-lg rounded-3xl border-0 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-1 cursor-pointer group min-h-[220px]">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-6xl text-white/70 pointer-events-none">
+            <FaClipboardCheck />
+          </span>
+          <p className="text-white text-4xl sm:text-5xl font-black mb-2 tracking-tight group-hover:text-yellow-200 transition-colors z-10">
+            3,000+
+          </p>
+          <p className="text-white text-base font-semibold z-10">Free Tests</p>
+        </Card>
+        {/* YT Content */}
+        <Card className="relative flex flex-col items-center justify-center p-10 bg-[#FF3D00] shadow-lg rounded-3xl border-0 transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:-translate-y-1 cursor-pointer group min-h-[220px]">
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-6xl text-yellow-200/70 pointer-events-none">
+            <FaYoutube />
+          </span>
+          <p className="text-yellow-100 text-4xl sm:text-5xl font-black mb-2 tracking-tight group-hover:text-white transition-colors z-10">
+            3,000+
+          </p>
+          <p className="text-yellow-100 text-base font-semibold z-10">Hours Weekly Content on YT</p>
+        </Card>
       </div>
     </section>
   );

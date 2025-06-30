@@ -17,12 +17,22 @@ import { Navigation, Autoplay } from "swiper/modules";
 const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
   if (!educator) return null;
 
+  // Close modal if user clicks outside the modal content
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-4">
-      <div className="bg-white rounded-3xl shadow-2xl w-1/3 max-w-3xl p-6 md:p-10 relative animate-fadeInUp">
+    <div
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-2 sm:px-4"
+      onClick={handleBackdropClick}
+    >
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-xs sm:max-w-2xl md:max-w-3xl p-4 sm:p-6 md:p-10 relative animate-fadeInUp">
         {/* Close Button */}
         <Button
-          className="absolute top-4 right-4 text-gray-600 hover:text-black text-xl font-bold cursor-pointer"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-600 hover:text-black text-xl font-bold cursor-pointer bg-transparent shadow-none"
           onClick={onClose}
           aria-label="Close"
         >
@@ -30,9 +40,9 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
         </Button>
 
         {/* Educator Details Layout */}
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-6">
           {/* Left: Profile Image */}
-          <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-lg border-4 border-white shrink-0">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-lg border-4 border-white shrink-0">
             <Image
               src={educator.profilePhoto}
               alt={educator.FullName}
@@ -43,13 +53,13 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
           </div>
 
           {/* Right: Details */}
-          <div className="flex-1 text-center md:text-left">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-800">{educator.FullName}</h2>
-            <p className="text-md text-orange-600 font-semibold mt-1">{educator.subject || "Subject"}</p>
+          <div className="flex-1 text-center md:text-left mt-2 md:mt-0">
+            <h2 className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-800">{educator.FullName}</h2>
+            <p className="text-sm sm:text-md text-orange-600 font-semibold mt-1">{educator.subject || "Subject"}</p>
 
             <Button
               onClick={() => onPlayDemo(educator.demoVideo)}
-              className="mt-4 md:mt-6 bg-orange-600 hover:bg-orange-700 text-white rounded-full px-6 py-2 text-sm"
+              className="mt-3 sm:mt-4 md:mt-6 bg-orange-600 hover:bg-orange-700 text-white rounded-full px-4 sm:px-6 py-2 text-xs sm:text-sm"
             >
               <Play className="w-4 h-4 mr-2" /> Play Demo
             </Button>
@@ -57,14 +67,14 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
         </div>
 
         {/* Divider */}
-        <div className="border-t my-6" />
+        <div className="border-t my-4 sm:my-6" />
 
         {/* Experience & Expertise */}
         <div>
-          <h3 className="text-xl font-semibold text-gray-800 mb-3 text-center md:text-left">
+          <h3 className="text-base sm:text-xl font-semibold text-gray-800 mb-2 sm:mb-3 text-center md:text-left">
             Experience & Expertise
           </h3>
-          <ul className="space-y-2 text-sm text-gray-700">
+          <ul className="space-y-1 sm:space-y-2 text-xs sm:text-sm text-gray-700">
             {educator.qualification?.split(",").map((item: string, index: number) => (
               <li key={index} className="flex items-start gap-2">
                 <BadgeCheck className="w-4 h-4 text-green-600 mt-0.5" />
@@ -78,16 +88,25 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
   );
 };
 
-
-
 const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => void }) => {
   if (!videoUrl) return null;
+
+  // Close modal if user clicks outside the modal content
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-60">
-      <div className="relative w-1/3 max-w-5xl aspect-video rounded-2xl shadow-lg">
+    <div
+      className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-60 px-2 sm:px-0"
+      onClick={handleBackdropClick}
+    >
+      <div className="relative w-full max-w-xs sm:max-w-2xl md:w-1/3 aspect-video rounded-2xl shadow-lg">
         <Button
           onClick={onClose}
-          className="absolute top-3 right-3 z-10 bg-white text-black rounded-full px-3 py-1 text-2xl font-bold hover:bg-gray-200 transition"
+          className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 bg-white text-black rounded-full px-2 sm:px-3 py-1 text-xl sm:text-2xl font-bold hover:bg-gray-200 transition"
           aria-label="Close"
         >
           ✕
