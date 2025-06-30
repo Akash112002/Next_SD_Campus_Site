@@ -66,7 +66,7 @@ const SchoolEntranceExams = ({
               href={
                 params?.subcatslug
                   ? `${tab?.slug}`
-                  : `${matchedCategory.slug}/${tab?.slug}`
+                  : `${matchedCategory?.slug}/${tab?.slug}`
               }
               key={tab.id}
             >
