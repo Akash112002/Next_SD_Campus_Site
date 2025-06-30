@@ -3,7 +3,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import React, { useState } from "react";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { Play, BadgeCheck } from "lucide-react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import headingUnderline from "@/assets/images/home/heading-underline.png";
@@ -13,44 +13,64 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
 
 
+
 const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
   if (!educator) return null;
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-2xl p-6 w-[90%] max-w-md relative shadow-lg">
-        <button
-          className="absolute top-2 right-2 text-gray-700 hover:text-black text-xl font-bold"
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-4">
+      <div className="bg-white rounded-3xl shadow-2xl w-1/3 max-w-3xl p-6 md:p-10 relative animate-fadeInUp">
+        {/* Close Button */}
+        <Button
+          className="absolute top-4 right-4 text-gray-600 hover:text-black text-xl font-bold cursor-pointer"
           onClick={onClose}
           aria-label="Close"
         >
           ✕
-        </button>
-        <div className="text-center">
-          <Image
-            src={educator.profilePhoto}
-            width={120}
-            height={110}
-            alt={educator.FullName}
-            className="rounded-full mx-auto"
-          />
-          <h1 className="text-2xl font-semibold mt-2">{educator.FullName}</h1>
-          <h3 className="text-red-500 text-md mb-4">{educator.subject || "Subject"}</h3>
-          <div className="flex justify-center">
+        </Button>
+
+        {/* Educator Details Layout */}
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6">
+          {/* Left: Profile Image */}
+          <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-lg border-4 border-white shrink-0">
+            <Image
+              src={educator.profilePhoto}
+              alt={educator.FullName}
+              width={160}
+              height={160}
+              className="object-cover w-full h-full"
+            />
+          </div>
+
+          {/* Right: Details */}
+          <div className="flex-1 text-center md:text-left">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-800">{educator.FullName}</h2>
+            <p className="text-md text-orange-600 font-semibold mt-1">{educator.subject || "Subject"}</p>
+
             <Button
               onClick={() => onPlayDemo(educator.demoVideo)}
-              className="rounded-full text-white bg-orange-600 hover:bg-orange-700 text-base"
+              className="mt-4 md:mt-6 bg-orange-600 hover:bg-orange-700 text-white rounded-full px-6 py-2 text-sm"
             >
-              <Play className="mr-2 h-4 w-4" /> Play Demo
+              <Play className="w-4 h-4 mr-2" /> Play Demo
             </Button>
           </div>
-          <hr className="my-6" />
-          <h2 className="text-lg font-semibold">Experience & Expertise</h2>
-          <ul className="text-gray-600 mt-2 text-sm space-y-1 text-left">
-            {educator.qualification
-              ?.split(",")
-              .map((item: string, index: number) => (
-                <li key={index}>• {item}</li>
-              ))}
+        </div>
+
+        {/* Divider */}
+        <div className="border-t my-6" />
+
+        {/* Experience & Expertise */}
+        <div>
+          <h3 className="text-xl font-semibold text-gray-800 mb-3 text-center md:text-left">
+            Experience & Expertise
+          </h3>
+          <ul className="space-y-2 text-sm text-gray-700">
+            {educator.qualification?.split(",").map((item: string, index: number) => (
+              <li key={index} className="flex items-start gap-2">
+                <BadgeCheck className="w-4 h-4 text-green-600 mt-0.5" />
+                <span>{item.trim()}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -58,18 +78,20 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
   );
 };
 
+
+
 const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => void }) => {
   if (!videoUrl) return null;
   return (
     <div className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-60">
-      <div className="relative w-full max-w-5xl aspect-video rounded-2xl shadow-lg">
-        <button
+      <div className="relative w-1/3 max-w-5xl aspect-video rounded-2xl shadow-lg">
+        <Button
           onClick={onClose}
           className="absolute top-3 right-3 z-10 bg-white text-black rounded-full px-3 py-1 text-2xl font-bold hover:bg-gray-200 transition"
           aria-label="Close"
         >
           ✕
-        </button>
+        </Button>
         <video
           src={videoUrl}
           controls
@@ -123,9 +145,9 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
       >
         {teachersData.map((educator: any, index: number) => (
           <SwiperSlide key={index}>
-            <Card className="rounded-2xl bg-[#F2F9FF] hover:shadow-xl transition-all duration-300">
+            <Card className="rounded-2xl bg-[#F2F9FF] hover:shadow-xl transition-all duration-300 w-full max-w-xs mx-auto">
               <CardContent
-                className="p-6 flex flex-col items-center text-center h-[200px]"
+                className="p-4 sm:p-6 flex flex-col items-center text-center h-[140px] xs:h-[180px] sm:h-[200px]"
                 style={{
                   background:
                     "linear-gradient(180deg, #fef9e6 0%, #fef9e6 50%, white 50%, #F2F9FF 100%)",
@@ -133,19 +155,20 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
               >
                 <Image
                   src={educator.profilePhoto}
-                  width={160}
-                  height={160}
+                  width={100}
+                  height={100}
+                  quality={100}
                   alt={educator.FullName}
-                  className="rounded-full object-cover"
+                  className="rounded-full object-cover w-[80px] h-[80px] xs:w-[100px] xs:h-[100px] sm:w-[120px] sm:h-[120px] md:w-[160px] md:h-[160px]"
                 />
               </CardContent>
-              <CardFooter className="flex flex-col items-center justify-center p-4 space-y-2 bg-white rounded-b-2xl">
-                <h3 className="text-lg font-semibold">{educator.FullName}</h3>
-                <p className="text-sm text-red-500 font-medium">{educator.subject[0]}</p>
+              <CardFooter className="flex flex-col items-center justify-center p-3 sm:p-4 space-y-1 sm:space-y-2 bg-white rounded-b-2xl">
+                <h3 className="text-base sm:text-lg font-semibold">{educator.FullName}</h3>
+                <p className="text-xs sm:text-sm text-red-500 font-medium">{educator.subject[0]}</p>
                 <Button
                   onClick={() => setSelectedEducator(educator)}
                   variant="outline"
-                  className="rounded-full border border-gray-400 hover:bg-gray-100 cursor-pointer"
+                  className="rounded-full border border-gray-400 hover:bg-gray-100 cursor-pointer px-4 py-1 sm:px-6 sm:py-2 text-xs sm:text-base"
                 >
                   View Details
                 </Button>
