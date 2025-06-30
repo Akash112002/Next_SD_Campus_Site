@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { NavUser } from "@/components/navbar-user";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -39,21 +38,6 @@ export default function Navbar() {
   const [submenuOpen, setSubmenuOpen] = useState<string | null>(null);
   // const logoImage =
   //   "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
-
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState({
-    name: "John Doe",
-    email: "john@example.com",
-    avatar: "https://i.pravatar.cc/150?img=3", // Placeholder avatar
-  });
-
-  useEffect(() => {
-    const token = localStorage.getItem("authToken");
-    setIsLoggedIn(!!token);
-
-    // If using real API, fetch user info here based on token
-  }, []);
-
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
 
   useEffect(() => {
@@ -232,88 +216,79 @@ export default function Navbar() {
           </Link>
 
           {/* Sign In Button */}
-          {isLoggedIn ? (
-            <NavUser user={user} />
-          ) : (
+          <div>
             <Link href="/login" passHref>
               <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg cursor-pointer">
                 Sign In
               </Button>
             </Link>
-          )}
-
-
-
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle Menu"
-            >
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
           </div>
         </div>
 
-        {isOpen && (
-          <div className="md:hidden px-4 pb-4 pt-2 space-y-4 animate-slide-down">
-            <div>
-              {/* <div className="font-semibold text-base mb-2">Categories</div> */}
-              <div className="space-y-1">
-                {categoryData &&
-                  categoryData.map((category: any, idx: number) => (
-                    <div key={idx}>
-                      <button
-                        onClick={() =>
-                          setSubmenuOpen((prev) =>
-                            prev === category.name ? null : category.name
-                          )
-                        }
-                        className="w-full flex items-center justify-between text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
-                      >
-                        <span>{category.name}</span>
-                        <ChevronRight
-                          className={`ml-2 w-4 h-4 transition-transform ${submenuOpen === category.name ? "rotate-90" : ""
-                            }`}
-                        />
-                      </button>
-                      {submenuOpen === category.name &&
-                        category.subCategories &&
-                        category.subCategories.length > 0 && (
-                          <div className="ml-6 mt-1 space-y-1">
-                            {category.subCategories.map(
-                              (sub: any, subIdx: number) => (
-                                <Link
-                                  key={subIdx}
-                                  href={sub.slug}
-                                  className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
-                                  onClick={() => setIsOpen(false)}
-                                >
-                                  {sub.title}
-                                </Link>
-                              )
-                            )}
-                          </div>
-                        )}
-                    </div>
-                  ))}
-              </div>
+
+        <div className="md:hidden">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Menu"
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className="md:hidden px-4 pb-4 pt-2 space-y-4 animate-slide-down">
+          <div>
+            {/* <div className="font-semibold text-base mb-2">Categories</div> */}
+            <div className="space-y-1">
+              {categoryData &&
+                categoryData.map((category: any, idx: number) => (
+                  <div key={idx}>
+                    <button
+                      onClick={() =>
+                        setSubmenuOpen((prev) =>
+                          prev === category.name ? null : category.name
+                        )
+                      }
+                      className="w-full flex items-center justify-between text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
+                    >
+                      <span>{category.name}</span>
+                      <ChevronRight
+                        className={`ml-2 w-4 h-4 transition-transform ${submenuOpen === category.name ? "rotate-90" : ""
+                          }`}
+                      />
+                    </button>
+                    {submenuOpen === category.name &&
+                      category.subCategories &&
+                      category.subCategories.length > 0 && (
+                        <div className="ml-6 mt-1 space-y-1">
+                          {category.subCategories.map(
+                            (sub: any, subIdx: number) => (
+                              <Link
+                                key={subIdx}
+                                href={sub.slug}
+                                className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
+                                onClick={() => setIsOpen(false)}
+                              >
+                                {sub.title}
+                              </Link>
+                            )
+                          )}
+                        </div>
+                      )}
+                  </div>
+                ))}
             </div>
-            {isLoggedIn ? (
-              <div className="flex items-center justify-center w-full mt-2">
-                <NavUser user={user} />
-              </div>
-            ) : (
-              <Link href="/login" passHref>
-                <Button variant="default" className="w-full mt-2">
-                  Sign In
-                </Button>
-              </Link>
-            )}
           </div>
-        )}
+          <Link href="/login" passHref>
+            <Button variant="default" className="w-full mt-2">
+              Sign In
+            </Button>
+          </Link>
         </div>
+      )}
     </header>
   );
 }
