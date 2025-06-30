@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 function MyCourses({ pageData }: { pageData: any }) {
   const params = { subcatslug: null }; // Simulating useParams, replace with actual useParams if needed
-
+console.log("MyCourses pageData:", pageData);
   return (
     <div className="px-5 p-6 max-w-5xl mx-auto">
       <p className="text-gray-500 mb-2">Home &gt; Learning &gt; My Courses</p>
@@ -28,7 +28,7 @@ function MyCourses({ pageData }: { pageData: any }) {
                 className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
                 >
                 <img
-                  src={course?.banner ?? ""}
+                  src={course?.banner ?? null}
                   alt="course"
                   className="w-full rounded-t-[12px]"
                 />

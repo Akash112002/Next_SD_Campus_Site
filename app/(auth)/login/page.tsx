@@ -29,7 +29,7 @@ export default function Login() {
     };
     const signupRes = await signup(data);
     localStorage.setItem("authToken", signupRes?.data);
-    console.log(signupRes);
+    // console.log(signupRes);
     router.push("/otp");
   };
 
@@ -54,7 +54,12 @@ export default function Login() {
         >
           {/* Logo Centered */}
           <div className="flex justify-center mb-4">
-            <Image src="/logo.png" alt="SD Campus Logo" width={100} height={100} />
+            <Image
+              src="/logo.png"
+              alt="SD Campus Logo"
+              width={100}
+              height={100}
+            />
           </div>
 
           {/* Heading */}

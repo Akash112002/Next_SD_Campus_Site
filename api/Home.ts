@@ -43,7 +43,7 @@ export const getCategoriesPageApi = async (paramsData?: any) => {
           uri
             .replace("[slug]", paramsData?.catslug)
             .replace("[subCategorySlug]", paramsData?.subcatslug ?? "")
-            .replace("[limit]", paramsData?.limit ?? 100)
+            .replace("[limit]", paramsData?.limit ?? 10)
         );
       } else if (name === "getAllCategory") {
         return axiosInstance.get(uri);
@@ -244,6 +244,8 @@ export const getRecommendedCoursesApi = async () => {
 export const getMyCoursesApi = async () => {
   try {
     const response = await axiosInstance.get("webContains/getMyCourses");
+    console.log("My courses response:", response);
+    
     return response.data;
   } catch (error) {
     console.log("Error getting my courses : ", error);
