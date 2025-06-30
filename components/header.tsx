@@ -30,17 +30,33 @@ import { BsGooglePlay } from "react-icons/bs";
 import { getCat } from "@/actions/home";
 import useFetch from "@/hooks/use-fetch";
 import logoImage from "@/public/logo.webp";
-import GooglePlayIconImg from "@/public/gplay-arrow.svg"
+import GooglePlayIconImg from "@/public/gplay-arrow.svg";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { getStorageItem } from "@/lib/storage";
+
 export default function Navbar() {
   const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
 
   const [isOpen, setIsOpen] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+
   const [submenuOpen, setSubmenuOpen] = useState<string | null>(null);
   // const logoImage =
   //   "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
 
   useEffect(() => {
+    const getToken = localStorage.getItem("authToken") as string ;
+    if (!getToken) {
+      setIsLoggedIn(false);
+    }
     const fetchBanner = async () => {
       await fnGetCat();
     };
@@ -71,14 +87,15 @@ export default function Navbar() {
                             key={index}
                             className="p-2 hover:p-2"
                             onMouseEnter={() => setHoveredCategory(index)}
-                          // onMouseLeave={() => setHoveredCategory(null)}
+                            // onMouseLeave={() => setHoveredCategory(null)}
                           >
                             <ListItem
                               href={category.slug}
                               title={category?.name ?? ""}
                               icon={true}
-                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${hoveredCategory === index ? "bg-muted" : ""
-                                }`}
+                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${
+                                hoveredCategory === index ? "bg-muted" : ""
+                              }`}
                             />
                           </div>
                         ))}
@@ -86,9 +103,9 @@ export default function Navbar() {
                     {/* Right: Subcategories */}
                     <div className="row-span-3 min-h-[200px]">
                       {hoveredCategory !== null &&
-                        categoryData &&
-                        categoryData[hoveredCategory]?.subCategories &&
-                        categoryData[hoveredCategory].subCategories.length > 0 ? (
+                      categoryData &&
+                      categoryData[hoveredCategory]?.subCategories &&
+                      categoryData[hoveredCategory].subCategories.length > 0 ? (
                         categoryData[hoveredCategory].subCategories.map(
                           (sub: any, subIdx: number) => (
                             <ListItem
@@ -132,7 +149,9 @@ export default function Navbar() {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="cursor-pointer">Test Series</NavigationMenuTrigger>
+                <NavigationMenuTrigger className="cursor-pointer">
+                  Test Series
+                </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
                     <div className="text-muted-foreground text-sm p-4 text-center">
@@ -211,20 +230,44 @@ export default function Navbar() {
                 width={20}
                 height={20}
               />
-
             </Button>
           </Link>
 
           {/* Sign In Button */}
           <div>
-            <Link href="/login" passHref>
-              <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg cursor-pointer">
-                Sign In
-              </Button>
-            </Link>
+            {isLoggedIn ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Avatar className="cursor-pointer">
+                    <AvatarImage src={`Payal`} alt={"Payal"} />
+                    <AvatarFallback>{`PL`}</AvatarFallback>
+                  </Avatar>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile">My Profile</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => {
+                      // Clear auth and redirect to login
+                      localStorage.removeItem("authToken");
+                      window.location.href = "/login";
+                    }}
+                  >
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link href="/login" passHref>
+                <Button className="bg-orange-600 text-white hover:bg-orange-700 rounded-lg cursor-pointer">
+                  Sign In
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
-
 
         <div className="md:hidden">
           <Button
@@ -256,8 +299,9 @@ export default function Navbar() {
                     >
                       <span>{category.name}</span>
                       <ChevronRight
-                        className={`ml-2 w-4 h-4 transition-transform ${submenuOpen === category.name ? "rotate-90" : ""
-                          }`}
+                        className={`ml-2 w-4 h-4 transition-transform ${
+                          submenuOpen === category.name ? "rotate-90" : ""
+                        }`}
                       />
                     </button>
                     {submenuOpen === category.name &&

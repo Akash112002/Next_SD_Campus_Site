@@ -15,31 +15,38 @@ import Image from "next/image";
 
 function Footer() {
   return (
-    <footer className="bg-(--footer-bg-color)  text-gray-600  py-12  px-20 w-full">
-      <div className="px-18">
+    <footer className="bg-(--footer-bg-color)  text-gray-600  py-12 xl:px-20 lg:px-20 md:10 w-full">
+      <div className="lg:px-18 xl:px-18 md:px-5 sm:px-10">
         {/* QR Code and App Download Section */}
         <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-0">
           <div className="w-full">
             <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
-            <h3 className="text-xl text-primary font-semibold">Download Our App </h3>
+            <h3 className="text-xl text-primary font-semibold">
+              Download Our App{" "}
+            </h3>
 
             <div className="flex flex-col gap-3 mt-3 w-full">
-              <div>
-                <Image width={200} height={200} src={QrImage} alt="SD Campus App" />
+              <div >
+                <Image
+                  width={200}
+                  height={200}
+                  src={QrImage}
+                  alt="SD Campus App"
+                />
               </div>
               <div className="w-[180px]">
                 <Image src={PlayStoreImg} alt="SD Campus App" />
               </div>
             </div>
           </div>
-          <div className="">
+          <div className="sm:hidden">
             <Image src={FooterSideImage} alt="Sd Campus" />
           </div>
         </div>
         <hr className="border-1 border-gray-500 mb-4" />
 
         {/* Footer Links */}
-        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8 md:px-10">
           {/* Company */}
           <div>
             <h3 className="text-lg font-semibold mb-4">COMPANY</h3>
@@ -72,7 +79,10 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">POLICIES</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/terms-and-conditions" className="hover:text-orange-600">
+                <Link
+                  href="/terms-and-conditions"
+                  className="hover:text-orange-600"
+                >
                   Terms & Conditions
                 </Link>
               </li>
@@ -142,16 +152,28 @@ function Footer() {
             Copyright © 2024 SD Empire EdTech Pvt. Ltd. All Rights Reserved.
           </div>
           <div className="flex space-x-2 text-center justify-center items-center">
-            <Link href="https://www.facebook.com/sdcampus1?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
+            <Link
+              href="https://www.facebook.com/sdcampus1?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+              className="text-gray-500 hover:text-orange-500"
+            >
               <BsFacebook size={22} />
             </Link>
-            <Link href="https://x.com/SdCampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
+            <Link
+              href="https://x.com/SdCampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+              className="text-gray-500 hover:text-orange-500"
+            >
               <BsTwitterX size={22} />
             </Link>
-            <Link href="https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="text-gray-500 hover:text-orange-500">
+            <Link
+              href="https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+              className="text-gray-500 hover:text-orange-500"
+            >
               <BsInstagram size={22} />
             </Link>
-            <Link href="https://www.linkedin.com/company/sd-campus/" className="text-gray-500 hover:text-orange-500">
+            <Link
+              href="https://www.linkedin.com/company/sd-campus/"
+              className="text-gray-500 hover:text-orange-500"
+            >
               <BsLinkedin size={22} />
             </Link>
           </div>
