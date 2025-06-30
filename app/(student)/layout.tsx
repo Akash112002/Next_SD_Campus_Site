@@ -9,13 +9,15 @@ import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
+import ProtectedRoute from "@/components/ProtectedRoute";
+
 function StudentLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <div>
+    <ProtectedRoute>
       <SidebarProvider
         style={
           {
@@ -32,7 +34,7 @@ function StudentLayout({
       </SidebarProvider>
 
       {/* <Footer /> */}
-    </div>
+    </ProtectedRoute>
   );
 }
 
