@@ -49,15 +49,14 @@ function StudyResources() {
   const visibleSlides = getVisibleSlides();
 
   return (
-    <section className="px-6 py-10 md:px-10 overflow-hidden w-full">
+    <section className="px-2 sm:px-6 py-8 md:px-10 overflow-hidden w-full">
       <div className="mb-6 text-center">
-        <h1 className="text-2xl md:text-3xl font-semibold">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold">
           Study Resources for{" "}
           <span className="text-primary">Exam Preparation</span>
         </h1>
       </div>
-
-      <div className="flex justify-center gap-6">
+      <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
         {visibleSlides.map((img, idx) => (
           <TiltCard key={idx} image={img} />
         ))}
@@ -102,7 +101,7 @@ function TiltCard({ image }: { image: any }) {
       className="block"
     >
       <div
-        className="w-[260px] h-[400px] perspective-[1000px]"
+        className="w-[160px] h-[240px] xs:w-[200px] xs:h-[300px] sm:w-[220px] sm:h-[340px] md:w-[260px] md:h-[400px] perspective-[1000px] mx-auto"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={style}
@@ -114,7 +113,7 @@ function TiltCard({ image }: { image: any }) {
             boxShadow: "0 0 6px 1.5px rgba(255, 140, 0, 0.4)",
           }}
         >
-          <CardContent className="p-4 pt-6 flex justify-center items-center h-[340px]">
+          <CardContent className="p-2 pt-4 sm:p-4 sm:pt-6 flex justify-center items-center h-[80%]">
             <Image
               src={image}
               alt="Book"
@@ -122,7 +121,7 @@ function TiltCard({ image }: { image: any }) {
             />
           </CardContent>
           <CardFooter className="absolute bottom-0 left-0 w-full p-0">
-            <Button className="w-full rounded-b-xl bg-primary text-white py-4 text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
+            <Button className="w-full rounded-b-xl bg-primary text-white py-3 sm:py-4 text-sm sm:text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
               Buy Now
             </Button>
           </CardFooter>

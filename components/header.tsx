@@ -244,7 +244,7 @@ export default function Navbar() {
 
 
 
-          <div className="lg:hidden">
+          <div className="md:hidden">
             <Button
               variant="ghost"
               size="icon"
