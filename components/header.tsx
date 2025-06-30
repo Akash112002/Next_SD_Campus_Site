@@ -248,11 +248,15 @@ export default function Navbar() {
                     <Link href="/profile">My Profile</Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/learning/my-courses">My Courses</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => {
                       // Clear auth and redirect to login
                       localStorage.removeItem("authToken");
-                      window.location.href = "/login";
+                      window.location.href = "/";
                     }}
                   >
                     Logout

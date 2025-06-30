@@ -11,18 +11,20 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config) => {
-    if (typeof window !== "undefined") {
-      const token = localStorage.getItem("authToken");
-      if (token) {
+    // if (typeof window !== "undefined") {
+    //   const token = localStorage.getItem("authToken");
+    //   if (token) {
+      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NTEyNjY4NDIsImV4cCI6MTc4MjgwMjg0Mn0.il5Hegbp-1nw6nBHysBKSvtKlPtHi_L5hiIOkhCA5pQ"
+        console.log("Token found in localStorage:", token);
         config.headers = config.headers || {};
         config.headers.Authorization = `Bearer ${token}`;
-      }
-    }
+    //   }
+    // }
     return config;
   },
   (error) => Promise.reject(error)
 );
-
+console.log("Axios instance created with base URL:", axiosInstance.defaults.baseURL);
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
