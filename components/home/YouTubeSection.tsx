@@ -25,9 +25,7 @@ export default function YouTubeSection() {
 
   return (
     <section className="py-14 px-6 md:px-10 bg-gradient-to-b from-white to-[#f3f4f6]">
-      <h2
-        className={`lg:text-2xl text-lg font-semibold mb-10 text-center text-gray-900 ${playfair.className}`}
-      >
+      <h2 className="lg:text-2xl text-lg font-semibold mb-10 text-center text-gray-900 font-geist">
         Stay Tuned With{" "}
         <span className="text-[#FF0000] underline underline-offset-4 decoration-2">
           SD Campus YouTube

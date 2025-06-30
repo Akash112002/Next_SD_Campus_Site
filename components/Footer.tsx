@@ -39,7 +39,7 @@ function Footer() {
               </div>
             </div>
           </div>
-          <div className="sm:hidden">
+          <div className="">
             <Image src={FooterSideImage} alt="Sd Campus" />
           </div>
         </div>

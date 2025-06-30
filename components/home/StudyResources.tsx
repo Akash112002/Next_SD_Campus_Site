@@ -15,38 +15,18 @@ import BookImg6 from "@/assets/images/home/books/SD0441.png";
 import BookImg7 from "@/assets/images/home/books/SD0442.png";
 import BookImg8 from "@/assets/images/home/books/SD0443.png";
 
-const sliderImages = [
-  BookImg1,
-  BookImg2,
-  BookImg3,
-  BookImg4,
-  BookImg5,
-  BookImg6,
-  BookImg7,
-  BookImg8,
-];
-
 function StudyResources() {
-  const [startIndex, setStartIndex] = React.useState(0);
-
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      setStartIndex((prev) => (prev + 1) % sliderImages.length);
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // To show 4 cards starting from startIndex in a circular way
-  const getVisibleSlides = () => {
-    let slides = [];
-    for (let i = 0; i < 4; i++) {
-      slides.push(sliderImages[(startIndex + i) % sliderImages.length]);
-    }
-    return slides;
-  };
-
-  const visibleSlides = getVisibleSlides();
+  // Book data with titles (add more info as needed)
+  const books = [
+    { img: BookImg1, title: "Book Title 1" },
+    { img: BookImg2, title: "Book Title 2" },
+    { img: BookImg3, title: "Book Title 3" },
+    { img: BookImg4, title: "Book Title 4" },
+    { img: BookImg5, title: "Book Title 5" },
+    { img: BookImg6, title: "Book Title 6" },
+    { img: BookImg7, title: "Book Title 7" },
+    { img: BookImg8, title: "Book Title 8" },
+  ];
 
   return (
     <section className="px-2 sm:px-6 py-8 md:px-10 overflow-hidden w-full">
@@ -56,9 +36,9 @@ function StudyResources() {
           <span className="text-primary">Exam Preparation</span>
         </h1>
       </div>
-      <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-        {visibleSlides.map((img, idx) => (
-          <TiltCard key={idx} image={img} />
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 justify-center">
+        {books.map((book, idx) => (
+          <BookCard key={idx} image={book.img} title={book.title} />
         ))}
       </div>
     </section>
@@ -67,65 +47,39 @@ function StudyResources() {
 
 export default StudyResources;
 
-// 🎯 TiltCard component
-function TiltCard({ image }: { image: any }) {
-  const [style, setStyle] = React.useState({});
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -10;
-    const rotateY = ((x - centerX) / centerX) * 10;
-
-    setStyle({
-      transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`,
-      transition: "transform 0.1s",
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setStyle({
-      transform: `rotateX(0deg) rotateY(0deg) scale(1)`,
-      transition: "transform 0.5s ease",
-    });
-  };
-
+// BookCard component styled like arihantbooks.com
+function BookCard({ image, title }: { image: any; title: string }) {
   return (
     <Link
       href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
       target="_blank"
       className="block"
     >
-      <div
-        className="w-[160px] h-[240px] xs:w-[200px] xs:h-[300px] sm:w-[220px] sm:h-[340px] md:w-[260px] md:h-[400px] perspective-[1000px] mx-auto"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={style}
-      >
-        <Card
-          className="relative w-full h-full rounded-xl shadow-xl bg-gradient-to-br from-white to-slate-100"
-          style={{
-            border: "1.5px solid #ff8c00",
-            boxShadow: "0 0 6px 1.5px rgba(255, 140, 0, 0.4)",
-          }}
-        >
-          <CardContent className="p-2 pt-4 sm:p-4 sm:pt-6 flex justify-center items-center h-[80%]">
-            <Image
-              src={image}
-              alt="Book"
-              className="rounded-lg object-contain w-full h-full shadow-md"
-            />
-          </CardContent>
-          <CardFooter className="absolute bottom-0 left-0 w-full p-0">
-            <Button className="w-full rounded-b-xl bg-primary text-white py-3 sm:py-4 text-sm sm:text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
-              Buy Now
-            </Button>
-          </CardFooter>
-        </Card>
+      <div className="relative bg-white rounded-lg shadow-[0_2px_16px_0_rgba(0,0,0,0.08)] border border-gray-100 flex flex-col items-center p-2 sm:p-4 h-full group transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_8px_24px_0_rgba(0,0,0,0.12)]">
+        <div className="absolute z-20 left-3 top-3">
+          <span className="bg-gradient-to-r from-orange-500 to-yellow-400 text-white text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+            Trending
+          </span>
+        </div>
+        <div className="w-full aspect-[3/4] flex items-center justify-center mb-2 sm:mb-3 relative overflow-hidden bg-[#f7f7f7] rounded-md">
+          <Image
+            src={image}
+            alt={title}
+            className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105"
+            width={180}
+            height={240}
+            sizes="(max-width: 768px) 100vw, 200px"
+            priority
+          />
+        </div>
+        <div className="w-full text-center mt-1 mb-2 sm:mt-2 sm:mb-3">
+          <span className="font-medium text-xs sm:text-sm md:text-base text-gray-800 line-clamp-2">
+            {title}
+          </span>
+        </div>
+        <Button className="w-full rounded bg-primary text-white py-2 text-xs sm:text-sm md:text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
+          Buy Now
+        </Button>
       </div>
     </Link>
   );
