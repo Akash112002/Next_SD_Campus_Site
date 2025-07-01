@@ -18,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "../ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import useFetch from "@/hooks/use-fetch";
+import { createCta } from "@/actions/home";
 
 const formSchema = z.object({
   username: z.string().min(2, {
@@ -49,8 +51,12 @@ function QueryForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  const { loading, data, fn: fnSubmitQueryForm } = useFetch(createCta);
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
+    const Payload = { "fullName": values.username, "phoneNumber": values.mobileNumber, "msg": "rtyty",  "utm_campaign": "direct_search", "standard": "", "utm_source": "https://www.sdcampus.com/school-entrance-exams/jnv-exam-complete-live-foundation-batch-2025-27-two-year-program-for-class-6th", "utm_medium": "direct_search" }
+    await fnSubmitQueryForm(Payload);
   }
 
   return (

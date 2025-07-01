@@ -10,9 +10,10 @@ import InspiredStudents from "./home/InspiredStudents";
 import StudentSuccess from "./home/StudentSuccess";
 import OurImpactSection from "./home/OurImpactSection";
 import YouTubeSection from "./home/YouTubeSection";
+import AOS from "aos";
 // import useFetch from "@/hooks/use-fetch";
 // import { getBanner } from "@/actions/home";
-function Home({ bannerData,categoryData,teachersData, testimonalData }: { bannerData: any,categoryData: any, teachersData: any, testimonalData: any }) {
+function Home({ bannerData, categoryData, teachersData, testimonalData }: { bannerData: any, categoryData: any, teachersData: any, testimonalData: any }) {
 
 
   // const { loading, error, fn: fnGetBanner } = useFetch(getBanner);
@@ -23,6 +24,14 @@ function Home({ bannerData,categoryData,teachersData, testimonalData }: { banner
   //   };
   //   fetchBanner();
   // }, []);
+
+
+  useEffect(() => {
+    AOS.init({
+      duration: 400, // values from 0 to 3000, with step 50ms
+      easing: 'ease',
+    });
+  }, []);
 
   return (
     <div className="w-full max-w-7xl mx-auto">
