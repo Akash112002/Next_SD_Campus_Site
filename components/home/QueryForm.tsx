@@ -57,6 +57,7 @@ function QueryForm() {
     console.log(values);
     const Payload = { "fullName": values.username, "phoneNumber": values.mobileNumber, "msg": "rtyty",  "utm_campaign": "direct_search", "standard": "", "utm_source": "https://www.sdcampus.com/school-entrance-exams/jnv-exam-complete-live-foundation-batch-2025-27-two-year-program-for-class-6th", "utm_medium": "direct_search" }
     await fnSubmitQueryForm(Payload);
+    
   }
 
   return (

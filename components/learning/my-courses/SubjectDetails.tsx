@@ -4,10 +4,18 @@ import React, { useState, useEffect } from "react";
 import { Card, CardHeader } from "@/components/ui/card";
 import { FileText, Eye } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from 'next/navigation';
 
 const SubjectDetails = () => {
     const [activeTab, setActiveTab] = useState<"lecture" | "note">("lecture")
     const [lectureData, setLectureData] = useState<any[]>([])
+    const searchParams = useSearchParams();
+    const subjectId = searchParams.get('subjectId');
+    const batchSlug = searchParams.get('batchSlug');
+    console.log("Subject ID:", subjectId);
+    console.log("Batch Slug:", batchSlug);
+
+    // const lectures = await congetLecturesOfSubject(subjectId, batchSlug);
 
     useEffect(() => {
         async function fetchLectures() {
@@ -28,6 +36,7 @@ const SubjectDetails = () => {
 
         fetchLectures()
     }, [])
+
 
     return (
         <div className="p-6 space-y-6">

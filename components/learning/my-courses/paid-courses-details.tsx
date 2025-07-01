@@ -13,7 +13,11 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
   >('info');
   const [showCommentPopup, setShowCommentPopup] = useState(false);
   const [showAskPopup, setShowAskPopup] = useState(false);
-
+console.log(lectureDetails, "lectureDetails");
+  console.log(subjectDetails, "subjectDetails");
+  console.log(batchDoubts, "batchDoubts");
+  console.log(quizDetails, "quizDetails");
+  console.log(batchCommunities, "batchCommunities");  
 
   const tabs: typeof activeTab[] = ['info', 'lecture', 'doubt', 'quiz', 'community', 'announcement'];
   return (
@@ -21,7 +25,8 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
       {/* Heading */}
       <div className="content-wrapper">
         <h1 className="text-2xl font-bold text-gray-800">
-          Genius Class 4th 2025-26 Complete Live Foundation Batch
+          {lectureDetails?.batchName || 'Batch Details'}
+          <span className="text-orange-500"> - {lectureDetails?.batchType || 'Paid'}</span>
         </h1>
       </div>
 
@@ -54,53 +59,73 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
               </div>
             </div>
           </div>
-          <div className="info_lower space-y-4">
-            <p className="text-gray-600 text-base">
-              This is a complete foundation batch for Class 4th students, designed to provide a comprehensive understanding of the core subjects. The course includes live interactive sessions, recorded lectures, and additional resources to enhance learning.
-            </p>
-            <p className="text-gray-600 text-base">
-              The course covers subjects like Mathematics, Science, English, and Social Studies, ensuring a well-rounded education for young learners.
-            </p>
-            <p className="text-gray-600 text-base">
-              Students will have access to a dedicated mentor who will guide them through the course, answer their queries, and provide personalized feedback.
-            </p>
-            <p className="text-gray-600 text-base">
-              The course is structured to be engaging and interactive, with quizzes, assignments, and discussions to keep students motivated and involved.
-            </p>
-            <p className="text-gray-600 text-base">
-              By the end of this course, students will have a solid foundation in the core subjects, preparing them for future academic challenges.
-            </p>
-          </div>
+          
           <Card>
-            <CardHeader className="bg-gray-100 text-gray-800 font-semibold">
+            <div className="flex items-center justify-between p-4">
+              
 
               <h1>Today's Lectures</h1>
-
-              {/* </div> */}
-            </CardHeader>
+            </div>
+              
             {lectureDetails?.todayLectures && (
               <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
-                {lectureDetails?.todayLectures.map((leacture: any, index: number) => (
+                {lectureDetails?.todayLectures.map((lecture: any, index: number) => (
                   <div
                     key={index}
                     className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
                   >
                     <img
-                      src={leacture?.banner ?? ""}
-                      alt="leacture"
+                      src={lecture?.banner ?? ""}
+                      alt="lecture"
                       className="w-full rounded-t-[12px]"
                     />
                     <hr className="mb-3" />
-                    <h4 className="text-gray-500 flex justify-center font-bold ">
-                      Complete Foundation leacture
+                    <div className="flex items-center justify-between mb-2">
+                      <h4 className="text-gray-800 font-bold">
+                        <span className="inline-block mr-1 text-gray-800">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-4 w-4"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v3a1 1 0 00.553.894l2 1a1 1 0 10.894-1.788L11 10.382V7z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                        </span>
+                        <span className="text-gray-600">{lecture?.duration} Minutes</span>
+                      </h4>
+                      <h4 className="text-gray-800 font-bold">
+                        <span className="inline-block w-5 h-5 text-gray-800 mr-2">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            className="w-5 h-5"
+                          >
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h7.1a6.5 6.5 0 016.9-10V6a2 2 0 00-2-2zm0 14a4.5 4.5 0 104.5 4.5A4.5 4.5 0 0019 18zm.75-2.5v2.25l1.75 1.05-.75 1.25-2.5-1.5V15.5h1.5zM19 20a2 2 0 112-2 2 2 0 01-2 2zM5 8h14v2H5zm0 4h6v2H5zm0 4h4v2H5z"/>
+                          </svg>
+                        </span>
+                        <span className="text-gray-600">
+                        {lecture?.starting_time}
+                        </span>
+                      </h4>
+                    </div>
+                    { lecture?.teacher && (
+                    <h4 className="text-gray-800 flex justify-center font-bold ">
+                      By : { lecture?.teacher?.name }
                     </h4>
+                    )}
 
                     <div className="flex justify-between gap-2">
 
                       <Link
                         className="w-full"
                         href={
-                          `my-courses/c/${leacture?.slug}`
+                          `my-courses/c/${lecture?.slug}`
                         }
                       >
                         <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
@@ -113,6 +138,14 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
               </div>
             )}
           </Card>
+          <div className="info_lower space-y-4 px-4 py-6">
+            { lectureDetails?.description && (
+              <div
+              className="text-base text-gray-700 leading-relaxed [&_a]:text-blue-600 [&_a:hover]:underline"
+              dangerouslySetInnerHTML={{ __html: lectureDetails?.description || '' }}
+            ></div>
+            )}
+          </div>
         </div>
       )}
 
@@ -140,7 +173,7 @@ const PiadCoursesDetails = ({ lectureDetails, subjectDetails, batchDoubts, quizD
               // <Card key={index} className="subject-card">
               <Link
                 // href={`/my-courses/subject/${subject.slug}`}
-                href={`/learning/subject-details`}
+                href={`/learning/subject-details?subjectId=${subject?.id}&batchSlug=${lectureDetails?.slug}`}
                 key={index}
 
                 className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">

@@ -46,6 +46,7 @@ const SchoolEntranceExams = ({
 				</span>
 			</h1>
 
+
 			{/* Tabs */}
 			<div className="flex overflow-x-auto scrollbar-hide border-b border-gray-200 mb-4 gap-2 whitespace-nowrap">
 				<Link href={`/${matchedCategory?.slug}`}>
