@@ -29,7 +29,7 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-2 sm:px-4"
       onClick={handleBackdropClick}
     >
-      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-xs sm:max-w-2xl md:max-w-3xl p-4 sm:p-6 md:p-10 relative animate-fadeInUp">
+      <div className="bg-white border-(--gray-color) rounded-2xl sm:rounded-3xl shadow-2xl w-xl max-w-xs sm:max-w-2xl md:max-w-3xl p-4 sm:p-6 md:p-10 relative animate-fadeInUp">
         {/* Close Button */}
         <Button
           className="absolute top-3 right-3 sm:top-4 sm:right-4 text-gray-600 hover:text-black text-xl font-bold cursor-pointer bg-transparent shadow-none"
@@ -42,7 +42,7 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
         {/* Educator Details Layout */}
         <div className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-6">
           {/* Left: Profile Image */}
-          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-lg border-4 border-white shrink-0">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden shadow-lg border-4 border-(--gray-color) shrink-0">
             <Image
               src={educator.profilePhoto}
               alt={educator.FullName}
@@ -54,7 +54,7 @@ const DetailModal = ({ educator, onClose, onPlayDemo }: any) => {
 
           {/* Right: Details */}
           <div className="flex-1 text-center md:text-left mt-2 md:mt-0">
-            <h2 className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-800">{educator.FullName}</h2>
+            <h2 className="text-lg sm:text-2xl md:text-3xl font-bold text-gray-800 flex items-center ">{educator.FullName}<BadgeCheck className="w-4 h-4 text-blue-600 mt-0.5" /></h2>
             <p className="text-sm sm:text-md text-orange-600 font-semibold mt-1">{educator.subject || "Subject"}</p>
 
             <Button

@@ -83,6 +83,7 @@ body {
   --buttery-white:#FFFDE9;
   --footer-bg-color: #FFFDE9;
   --footer-text-color: #303030;
+  --gray-color: #eee;
   --button-bg-color:linear-gradient(272deg, #FF3D00 0.42%, #FA0 100%);
 }
 

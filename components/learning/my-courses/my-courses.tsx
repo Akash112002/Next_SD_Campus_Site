@@ -1,9 +1,25 @@
-import React from 'react';
+"use client"
+import React, { useEffect } from 'react';
 import Link from 'next/link';
+import useFetch from '@/hooks/use-fetch';
+import { getMyCourses } from '@/actions/home';
 
-function MyCourses({ pageData }: { pageData: any }) {
+function MyCourses() {
+  const { loading: loadingcourses, data: courses, fn: fnGetCourses } = useFetch(getMyCourses)
   const params = { subcatslug: null }; // Simulating useParams, replace with actual useParams if needed
-console.log("MyCourses pageData:", pageData);
+  useEffect(() => {
+    const getCourses = async () => {
+      await fnGetCourses();
+    }
+    getCourses();
+
+  }, [])
+
+  //  console.log(courses,"courses list");
+  const pageData = {};
+  if (loadingcourses) {
+    return "Loading..."
+  }
   return (
     <div className="px-5 p-6 max-w-5xl mx-auto">
       <p className="text-gray-500 mb-2">Home &gt; Learning &gt; My Courses</p>
@@ -20,37 +36,37 @@ console.log("MyCourses pageData:", pageData);
       </p>
       <hr className="mb-6" />
       <h2 className="text-xl font-semibold mb-4">My Enrolled Courses</h2>
-      {pageData?.myCourses && (
+      {courses && (
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
-          { pageData?.myCourses.map((course: any, index: number) => (
-              <div
-                key={index}
-                className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
+          {courses.map((course: any, index: number) => (
+            <div
+              key={index}
+              className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
+            >
+              <img
+                src={course?.banner ?? null}
+                alt="course"
+                className="w-full rounded-t-[12px]"
+              />
+              <hr className="mb-3" />
+              <h4 className="text-gray-500 flex justify-center font-bold ">
+                Complete Foundation course
+              </h4>
+
+              <div className="flex justify-between gap-2">
+
+                <Link
+                  className="w-full"
+                  href={
+                    `my-courses/c/${course?.slug}`
+                  }
                 >
-                <img
-                  src={course?.banner ?? null}
-                  alt="course"
-                  className="w-full rounded-t-[12px]"
-                />
-                <hr className="mb-3" />
-                <h4 className="text-gray-500 flex justify-center font-bold ">
-                  Complete Foundation course
-                </h4>
-                
-                <div className="flex justify-between gap-2">
-                  
-                  <Link
-                    className="w-full"
-                    href={
-                      `my-courses/c/${course?.slug}`
-                    }
-                  >
-                    <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
-                      Lets Study
-                    </button>
-                  </Link>
-                </div>
+                  <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
+                    Lets Study
+                  </button>
+                </Link>
               </div>
+            </div>
           ))}
         </div>
       )}

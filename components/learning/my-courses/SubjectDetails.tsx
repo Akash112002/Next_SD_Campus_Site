@@ -5,37 +5,29 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { FileText, Eye } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
+import useFetch from "@/hooks/use-fetch";
+import { subjectDetailsAPI } from "@/api/subjectDetails";
 
 const SubjectDetails = () => {
     const [activeTab, setActiveTab] = useState<"lecture" | "note">("lecture")
     const [lectureData, setLectureData] = useState<any[]>([])
     const searchParams = useSearchParams();
-    const subjectId = searchParams.get('subjectId');
-    const batchSlug = searchParams.get('batchSlug');
-    console.log("Subject ID:", subjectId);
-    console.log("Batch Slug:", batchSlug);
+    const subjectId = searchParams.get('subjectId') as string;
+    const batchSlug = searchParams.get('batchSlug') as string;
+    const { loading, data: lecturesData, fn: fnGetLeactures } = useFetch(subjectDetailsAPI);
 
     // const lectures = await congetLecturesOfSubject(subjectId, batchSlug);
 
     useEffect(() => {
         async function fetchLectures() {
-            const mockData = [
-                {
-                    banner: "/assets/images/sample-thumb.jpg",
-                    slug: "lecture-1",
-                    title: "Introduction to Reasoning",
-                },
-                {
-                    banner: "/assets/images/sample-thumb.jpg",
-                    slug: "lecture-2",
-                    title: "Logical Thinking Techniques",
-                },
-            ]
-            setLectureData(mockData)
+
+            await fnGetLeactures(subjectId, batchSlug);
         }
 
         fetchLectures()
     }, [])
+
+    console.log(lecturesData,"lecture data");
 
 
     return (
@@ -54,8 +46,8 @@ const SubjectDetails = () => {
                         key={tab}
                         onClick={() => setActiveTab(tab as "lecture" | "note")}
                         className={`capitalize px-4 py-2 text-sm font-medium rounded-t-md transition-all ${activeTab === tab
-                                ? "bg-orange-600 text-white"
-                                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                            ? "bg-orange-600 text-white"
+                            : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                             }`}
                     >
                         {tab}
