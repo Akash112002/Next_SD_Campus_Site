@@ -6,6 +6,7 @@ import EnterOTPImg from "@/assets/login-img/Enter-OTP-Img.png";
 import OTP2 from "@/assets/login-img/otp-2.png";
 import { verifyOtp, resendOtp } from "@/actions/home";
 import { Button } from "@/components/ui/button";
+import Cookies from 'js-cookie';
 
 export default function OTP() {
   const [otp, setOtp] = useState("");
@@ -33,8 +34,12 @@ export default function OTP() {
     const verifyOtpRes = await verifyOtp({ otp });
     if (verifyOtpRes?.status) {
       localStorage.setItem("authToken", verifyOtpRes?.data?.token);
+      Cookies.set('authToken', verifyOtpRes?.data?.token, { expires: 7, path: '/' });
       router.push("/learning/home");
     } else {
+      localStorage.removeItem("authToken");
+      Cookies.remove('authToken', { path: '/' });
+      setError("Invalid OTP. Please try again.");
       router.push("/");
     }
   };
@@ -59,7 +64,7 @@ export default function OTP() {
           </div>
           <h2 className="text-2xl text-black mb-6 text-center">Enter OTP</h2>
           <h6 className="text-center">
-            OTP sent to +91 94xxxxxxxxx{" "}
+            OTP sent on your mobile number{" "}
             <span className="text-primary cursor-pointer">Change</span>
           </h6>
 

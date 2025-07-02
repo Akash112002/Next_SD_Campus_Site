@@ -124,9 +124,7 @@ console.log(lectureDetails, "lectureDetails");
 
                       <Link
                         className="w-full"
-                        href={
-                          `my-courses/c/${lecture?.slug}`
-                        }
+                        href={`/learning/live-lecture?lectureId=${lecture._id}&batchSlug=${lectureDetails?.slug}&subjectName=${lecture?.subject?.title}`}
                       >
                         <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
                           Lets Study
@@ -168,12 +166,12 @@ console.log(lectureDetails, "lectureDetails");
             {/* {subjectDetails?.subjects && subjectDetails?.subjects.length === 0 && (
             <p>No subjects available at the moment.</p>
           )} */}
-            {subjectDetails.map((subject: any, index: number) => (
+            {subjectDetails && subjectDetails.map((subject: any, index: number) => (
 
               // <Card key={index} className="subject-card">
               <Link
                 // href={`/my-courses/subject/${subject.slug}`}
-                href={`/learning/subject-details?subjectId=${subject?.id}&batchSlug=${lectureDetails?.slug}`}
+                href={`/learning/subject-details?subjectId=${subject?.id}&batchSlug=${lectureDetails?.slug}&subjectName=${subject?.title}`}
                 key={index}
 
                 className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useSearchParams } from 'next/navigation';
 import useFetch from "@/hooks/use-fetch";
 import { subjectDetailsAPI } from "@/api/subjectDetails";
+import { sub } from "date-fns";
 
 const SubjectDetails = () => {
     const [activeTab, setActiveTab] = useState<"lecture" | "note">("lecture")
@@ -14,6 +15,7 @@ const SubjectDetails = () => {
     const searchParams = useSearchParams();
     const subjectId = searchParams.get('subjectId') as string;
     const batchSlug = searchParams.get('batchSlug') as string;
+    const subjectName = searchParams.get('subjectName') as string;
     const { loading, data: lecturesData, fn: fnGetLeactures } = useFetch(subjectDetailsAPI);
 
     // const lectures = await congetLecturesOfSubject(subjectId, batchSlug);
@@ -34,7 +36,7 @@ const SubjectDetails = () => {
         <div className="p-6 space-y-6">
             {/* Title */}
             <div className="content-wrapper bg-white p-4 border rounded-md shadow-md">
-                <h1 className="text-2xl font-bold text-gray-800">REASONING (SAINIK)</h1>
+                <h1 className="text-2xl font-bold text-gray-800">{subjectName || "Lecture Title"}</h1>
             </div>
 
             <hr className="border-gray-300" />
@@ -63,27 +65,49 @@ const SubjectDetails = () => {
                     </CardHeader>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 p-4">
-                        {lectureData.map((lecture, index) => (
+                        {lecturesData?.lectures?.data.map((lecture:any, index:number) => (
+                            <Link
+                            // href={`/my-courses/subject/${subject.slug}`}
+                            href={`/learning/live-lecture?lectureId=${lecture._id}&batchSlug=${batchSlug}&subjectName=${subjectName}`}
+                            key={index}
+            
+                            className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
                             <div
                                 key={index}
                                 className="rounded-xl border border-gray-200 shadow-md p-2"
                             >
                                 <img
                                     src={lecture.banner}
-                                    alt={lecture.title}
+                                    alt={lecture.lectureTitle}
                                     className="w-full h-40 object-cover rounded-md"
                                 />
                                 <h3 className="text-md text-gray-800 font-semibold mt-2 text-center">
-                                    {lecture.title}
+                                    {lecture.lectureTitle}
                                 </h3>
+                                <div className="flex items-center justify-between mt-2">
+                                    <span className="text-sm text-gray-500">
+                                        {lecture.starting_date}
+                                    </span>
+                                    <span className="text-sm text-gray-500">
+                                        {lecture.duration} mins
+                                    </span>
+                                    </div>
+                                <hr className="my-2" />
+                                { lecture?.teacher && (
+                                <h4 className="text-gray-800 flex justify-left font-bold ">
+                                By : { lecture?.teacher?.name }
+                                </h4>
+                                )}
+                                
                                 <a
-                                    href={`/learning/live-lecture`}
+                                    // href={`/learning/live-lecture`}
                                     className="block w-full mt-3 bg-orange-600 text-white text-center py-2 rounded-md hover:bg-orange-700 transition"
                                 >
                                     Watch Now
                                 </a>
 
                             </div>
+                            </Link>
                         ))}
                     </div>
                 </Card>
@@ -92,13 +116,13 @@ const SubjectDetails = () => {
             {/* Notes Tab */}
             {activeTab === "note" && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[1, 2].map((item, idx) => (
+                    {lecturesData?.notes?.data.map((item:any, idx:number) => (
                         <div
                             key={idx}
                             className="bg-white p-6 rounded-xl shadow-md border space-y-4 w-full"
                         >
                             <h1 className="text-xl font-bold text-gray-800">
-                                Orientation Class Reasoning
+                                {item.title}
                             </h1>
                             <hr className="border-gray-200" />
                             <div className="flex items-center justify-between">
@@ -108,9 +132,9 @@ const SubjectDetails = () => {
                                     </div>
                                     <div className="flex flex-col">
                                         <span className="text-gray-700 font-medium">
-                                            This Orientation Class Reasoning
+                                            {item?.res[0]?.resource_title || "Untitled Note"}
                                         </span>
-                                        <span className="text-sm text-gray-500">7.8 MB</span>
+                                        <span className="text-sm text-gray-500">{item?.res[0]?.file?.fileSize}</span>
                                     </div>
                                 </div>
 
