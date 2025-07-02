@@ -11,12 +11,12 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config) => {
-    let token;
+    // let token;
 
-    if (typeof window !== "undefined") {
-      token = localStorage.getItem("authToken");
-    }
-    // const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NTEwOTkwNTQsImV4cCI6MTc4MjYzNTA1NH0.7gJChn9_737lC6HkYHFDsjjBH2VK7BgyPdvq6U0M290"
+    // if (typeof window !== "undefined") {
+    //   token = localStorage.getItem("authToken");
+    // }
+    const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NTEwOTkwNTQsImV4cCI6MTc4MjYzNTA1NH0.7gJChn9_737lC6HkYHFDsjjBH2VK7BgyPdvq6U0M290"
     if (token) {
       // console.log("Token found in localStorage:", token);
       config.headers = config.headers || {};
