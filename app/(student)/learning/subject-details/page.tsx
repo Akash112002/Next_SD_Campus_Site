@@ -1,9 +1,11 @@
 import SubjectDetails from '@/components/learning/my-courses/SubjectDetails'
-import React from 'react'
+import React,{Suspense} from 'react'
 
 function SubjectPage() {
     return (
-        <SubjectDetails />
+        <Suspense fallback={<div>Loading lecture...</div>}>
+            <SubjectDetails />
+        </Suspense>
     )
 }
 
