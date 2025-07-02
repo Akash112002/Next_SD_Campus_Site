@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import login from "@/assets/login-img/login.png";
 import { signup } from "@/actions/home";
-
+import Cookies from 'js-cookie';
 export default function Login() {
   const [mobile, setMobile] = useState("");
   const [error, setError] = useState("");
@@ -29,6 +29,7 @@ export default function Login() {
     };
     const signupRes = await signup(data);
     localStorage.setItem("authToken", signupRes?.data);
+    Cookies.set('authToken', signupRes?.data, { expires: 7, path: '/' });
     // console.log(signupRes);
     router.push("/otp");
   };

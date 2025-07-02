@@ -1,7 +1,7 @@
 import React from 'react';
 import MyCourses from '@/components/learning/my-courses/my-courses';
 import { Metadata } from 'next';
-import { getLecturesByBatchSlug, getMyCourses } from "@/actions/home";
+// import { getLecturesByBatchSlug, getMyCourses } from "@/actions/home";
 
 export const metadata: Metadata = {
   title: 'My Courses',
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
   },
 };
 
-const myCourses = await getMyCourses();
-const pageData = { myCourses };
+// const myCourses = await getMyCourses();
+// const pageData = { myCourses };
 
 function page() {
   return (
-    <MyCourses pageData={pageData} />
+    <MyCourses/>
   )
 }
 

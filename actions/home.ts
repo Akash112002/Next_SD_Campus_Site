@@ -49,7 +49,6 @@ import {
   resendOtpApi,
 } from "@/api/Home";
 
-
 export async function getCategoriesPage(data: any) {
   try {
     const response = await getCategoriesPageApi(data);
@@ -158,7 +157,9 @@ export async function getRecommendedCourses() {
 }
 
 export async function getMyCourses() {
+  // Cookies.get("authToken")
   const myCoursesInfo = await getMyCoursesApi();
+  // console.log(myCoursesInfo,"mh couseibvijs");
   return myCoursesInfo?.data;
 }
 

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-console.log(process.env.NEXT_PUBLIC_API_BASE, "tesst env read var");
+// console.log(process.env.NEXT_PUBLIC_API_BASE, "tesst env read var");
 // Create an Axios instance
 const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // Set your API base URL from environment variables
@@ -11,26 +11,29 @@ const axiosInstance = axios.create({
 
 axiosInstance.interceptors.request.use(
   (config) => {
-    // if (typeof window !== "undefined") {
-    //   const token = localStorage.getItem("authToken");
-    //   if (token) {
-      const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NTEyNjY4NDIsImV4cCI6MTc4MjgwMjg0Mn0.il5Hegbp-1nw6nBHysBKSvtKlPtHi_L5hiIOkhCA5pQ"
-        console.log("Token found in localStorage:", token);
-        config.headers = config.headers || {};
-        config.headers.Authorization = `Bearer ${token}`;
-    //   }
-    // }
+    let token;
+
+    if (typeof window !== "undefined") {
+      token = localStorage.getItem("authToken");
+    }
+    // const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NTEwOTkwNTQsImV4cCI6MTc4MjYzNTA1NH0.7gJChn9_737lC6HkYHFDsjjBH2VK7BgyPdvq6U0M290"
+    if (token) {
+      // console.log("Token found in localStorage:", token);
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${token}`;
+    }
     return config;
   },
   (error) => Promise.reject(error)
 );
-console.log("Axios instance created with base URL:", axiosInstance.defaults.baseURL);
+// console.log("Axios instance created with base URL:", axiosInstance.defaults.baseURL);
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
       // Handle unauthorized access (e.g., redirect to login page)
       console.error("Unauthorized access. Redirecting to login...");
+
     }
     return Promise.reject(error);
   }
