@@ -50,7 +50,7 @@ export default function LiveLecture({ params }: { params: any }) {
           <div className="w-full lg:w-2/3 rounded-md shadow-md aspect-video">
             <iframe
               src={lecturesData.data.link.replace("watch?v=", "embed/")}
-              title="YouTube video"
+              title={lecturesData?.data?.lectureTitle || "Lecture Title"}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="w-full h-full rounded-md"
