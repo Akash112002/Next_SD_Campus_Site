@@ -68,24 +68,48 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
 
   useEffect(() => {
     const fetchAll = async () => {
-      const paramDetails = { batchSlug };
-      const lecture = (await fetchLectureDetails(paramDetails)) as any;
-      await fetchSubjectDetails(paramDetails);
-      if (lecture?.batchId) {
-        const batchParamDetails = {
-          batchId: lecture.batchId,
-          page: 1,
-          pageSize: 10,
-        };
-        await fetchBatchDoubts(batchParamDetails);
-        await fetchQuizDetails(batchParamDetails);
-        await fetchBatchCommunities(batchParamDetails);
+      try {
+        const paramDetails = { batchSlug };
+        const lecture = await fetchLectureDetails(paramDetails) as any;
+        await Promise.all([
+          fetchSubjectDetails(paramDetails),
+          fetchAnnouncements(paramDetails)
+        ]);
+      } catch (err) {
+        console.error("Failed to fetch batch details", err);
       }
-      await fetchAnnouncements(paramDetails);
     };
+  
     fetchAll();
-    // eslint-disable-next-line
   }, [batchSlug]);
+
+  useEffect(() => {
+    const fetchAll = async () => {
+      try {
+        const promises = [];
+  
+        if (lectureDetails?.batchId) {
+          const batchParamDetails = {
+            batchId: lectureDetails.batchId,
+            page: 1,
+            pageSize: 10,
+          };
+  
+          promises.push(fetchBatchDoubts(batchParamDetails));
+          promises.push(fetchQuizDetails(batchParamDetails));
+          promises.push(fetchBatchCommunities(batchParamDetails));
+        }
+  
+        await Promise.all(promises);
+      } catch (err) {
+        console.error("Failed to fetch batch details", err);
+      }
+    };
+  
+    fetchAll();
+  }, [lectureDetails]);
+  
+  
   console.log(lectureDetails, "lectureDetails");
   console.log(subjectDetails, "subjectDetails");
   console.log(batchDoubts, "batchDoubts");

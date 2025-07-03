@@ -38,11 +38,11 @@ const SchoolEntranceExams = ({
 	//   console.log(batchesData, "getbacthes");
 	return (
 		<div className="px-0 p-6 max-w-5xl mx-auto">
-			<p className="text-gray-500 mb-2">Home &gt; School Entrance Exams</p>
+			<p className="text-gray-500 mb-2">Home &gt;  {matchedCategory?.slug}</p>
 			<h1 className="text-2xl font-bold mb-6">
 				Batches for
 				<span className="px-2 text-2xl text-orange-500">
-					School Entrance Exams
+				{matchedCategory?.slug}
 				</span>
 			</h1>
 
@@ -92,8 +92,21 @@ const SchoolEntranceExams = ({
 						{batchesData?.batches.map((batch: any, index: number) => (
 							<div
 								key={index}
-								className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
+								className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 "
 							>
+								{batch?.language === "en" && (
+									// <div className="absolute top-2 right-2">
+										<span className="bg-gradient-to-r from-red-500 from-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+										English
+										</span>
+									// </div>
+								) || (
+									// <div className="absolute top-2 right-2">
+										<span className="bg-gradient-to-r from-green-500 from-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+											Hinglish
+										</span>
+									// </div>
+								)}
 								<img
 									src={batch?.banner ?? ""}
 									alt="Batch"

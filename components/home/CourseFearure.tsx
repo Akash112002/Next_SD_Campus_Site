@@ -34,12 +34,12 @@ const cardData = [
     bg: "bg-[#F2ECFF]",
   },
   {
-    title: "Doubt Solve Sessions",
+    title: "Doubt Solving Sessions",
     image: card5,
     bg: "bg-[#F2ECFF]",
   },
   {
-    title: "Mentorship Programs",
+    title: "Mentorship",
     image: card6,
     bg: "bg-[#FFE7DF]",
   },
