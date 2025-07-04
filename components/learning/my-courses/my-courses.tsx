@@ -50,7 +50,7 @@ function MyCourses() {
               />
               <hr className="mb-3" />
               <h4 className="text-gray-500 flex justify-center font-bold ">
-                Complete Foundation course
+                {course?.batchName}
               </h4>
 
               <div className="flex justify-between gap-2">
