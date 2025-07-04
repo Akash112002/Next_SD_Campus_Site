@@ -126,7 +126,7 @@ const SchoolEntranceExams = ({
 												: `${matchedCategory.slug}/${batch.batchSlug}`
 										}
 									>
-										<button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
+										<button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
 											Explore
 										</button>
 									</Link>
