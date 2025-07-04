@@ -1,12 +1,14 @@
-
+"use server"
 
 import LiveLecture from '@/components/learning/lecture/liveLecture'
-import React from 'react'
+import React,{ Suspense } from 'react'
 
 function LecturePage({ params }: {params:any}) {
   
   return (
-    <LiveLecture params={params}/>
+    <Suspense fallback={<div>Loading lecture...</div>}>
+      <LiveLecture params={params} />
+    </Suspense>
   )
 }
 

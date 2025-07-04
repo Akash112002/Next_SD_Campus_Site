@@ -1,30 +1,62 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { MessageCircle, Info, FolderOpen, Star, Flag } from "lucide-react";
+import { liveLectureAPI } from "@/api/subjectDetails";
+import { useSearchParams } from 'next/navigation';
+import useFetch from "@/hooks/use-fetch";
 
 export default function LiveLecture({ params }: { params: any }) {
   const [showComments, setShowComments] = useState(false);
   const [activeTab, setActiveTab] = useState<'info' | 'resources' | 'rating' | 'report'>('info');
 
-  const videoUrl = "/assets/videos/sample.mp4"; // Replace with dynamic source
-  const videoTitle = "Orientation Class Reasoning";
+  
+
+  const searchParams = useSearchParams();
+  const lectureId = searchParams.get('lectureId') as string;
+  const batchSlug = searchParams.get('batchSlug') as string;
+  const { loading, data: lecturesData, fn: fnGetLectures } = useFetch(liveLectureAPI);
+
+  useEffect(() => {
+          async function fetchLectures() {
+  
+              await fnGetLectures(lectureId, batchSlug);
+          }
+  
+          fetchLectures()
+      }, []);
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  console.log(lecturesData, "lecture data");
+
+  const handleCommentSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+
+  };
 
   return (
     <div className="p-6 space-y-6">
       {/* Video Title */}
       <div className="content-wrapper bg-white shadow-md p-4 rounded-md">
-        <h1 className="text-2xl font-bold text-gray-800">{videoTitle}</h1>
+        <h1 className="text-2xl font-bold text-gray-800">{lecturesData?.data?.lectureTitle || "Lecture Title"}</h1>  
       </div>
 
       {/* Video + Comments */}
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Video Player */}
-        <video controls className="w-full lg:w-2/3 rounded-md shadow-md">
-          <source src={videoUrl} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-
+        {lecturesData?.data?.link && (
+          <div className="w-full lg:w-2/3 rounded-md shadow-md aspect-video">
+            <iframe
+              src={lecturesData.data.link.replace("watch?v=", "embed/")}
+              title={lecturesData?.data?.lectureTitle || "Lecture Title"}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full rounded-md"
+            ></iframe>
+          </div>
+        )}
         {/* Live Comments */}
         <div className="lg:w-1/3 bg-gray-100 rounded-md shadow-md p-4 relative">
           <div className="flex items-center justify-between">

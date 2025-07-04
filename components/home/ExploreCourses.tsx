@@ -120,7 +120,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
         >
           <CardHeader>
             <CardTitle className="text-xl">Tuition Classes</CardTitle>
-            <CardDescription>Class 9th and 10th</CardDescription>
+            <CardDescription>Class 9th & 10th</CardDescription>
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">

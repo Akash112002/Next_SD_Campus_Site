@@ -37,12 +37,12 @@ const SchoolEntranceExams = ({
 	}, []);
 	//   console.log(batchesData, "getbacthes");
 	return (
-		<div className="px-0 p-6 max-w-5xl mx-auto">
-			<p className="text-gray-500 mb-2">Home &gt; School Entrance Exams</p>
+		<section className="py-8 px-4 sm:px-10 bg-[#fffefb]">
+			<p className="text-gray-500 mb-2">Home &gt;  {matchedCategory?.slug}</p>
 			<h1 className="text-2xl font-bold mb-6">
 				Batches for
 				<span className="px-2 text-2xl text-orange-500">
-					School Entrance Exams
+				{matchedCategory?.slug}
 				</span>
 			</h1>
 
@@ -92,8 +92,21 @@ const SchoolEntranceExams = ({
 						{batchesData?.batches.map((batch: any, index: number) => (
 							<div
 								key={index}
-								className="w-full rounded-[12px] border border-gray-300 shadow-md p-2"
+								className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 "
 							>
+								{batch?.language === "en" && (
+									// <div className="absolute top-2 right-2">
+										<span className="bg-gradient-to-r from-red-600 from-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+										English
+										</span>
+									// </div>
+								) || (
+									// <div className="absolute top-2 right-2">
+										<span className="bg-gradient-to-r from-green-600 from-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+											Hinglish
+										</span>
+									// </div>
+								)}
 								<img
 									src={batch?.banner ?? ""}
 									alt="Batch"
@@ -101,7 +114,7 @@ const SchoolEntranceExams = ({
 								/>
 								<hr className="mb-3" />
 								<h4 className="text-gray-500 flex justify-center font-bold ">
-									Complete Foundation Batch
+									{batch?.batchName}-{batch?.batchId}
 								</h4>
 
 								<div className="flex justify-between gap-2">
@@ -113,7 +126,7 @@ const SchoolEntranceExams = ({
 												: `${matchedCategory.slug}/${batch.batchSlug}`
 										}
 									>
-										<button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
+										<button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
 											Explore
 										</button>
 									</Link>
@@ -145,7 +158,7 @@ const SchoolEntranceExams = ({
 					<p>Combined JNV & SAINIK batch information.</p>
 				)}
 			</div>
-		</div>
+		</section>
 	);
 };
 

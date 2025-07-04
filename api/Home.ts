@@ -35,7 +35,7 @@ export const getCategoriesPageApi = async (paramsData?: any) => {
       if (name === "getBanner") {
         return axiosInstance.get(uri);
       } else if (name === "getAllStaff") {
-        return axiosInstance.get(uri.replace("[limit]", 10));
+        return axiosInstance.get(uri.replace("[limit]", 100));
       } else if (name === "getAllTestimonal") {
         return axiosInstance.get(uri);
       } else if (name === "getAllBatchesDetails") {
@@ -43,7 +43,7 @@ export const getCategoriesPageApi = async (paramsData?: any) => {
           uri
             .replace("[slug]", paramsData?.catslug)
             .replace("[subCategorySlug]", paramsData?.subcatslug ?? "")
-            .replace("[limit]", paramsData?.limit ?? 10)
+            .replace("[limit]", paramsData?.limit ?? 100)
         );
       } else if (name === "getAllCategory") {
         return axiosInstance.get(uri);
