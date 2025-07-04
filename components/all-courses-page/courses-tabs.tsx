@@ -37,7 +37,7 @@ const SchoolEntranceExams = ({
 	}, []);
 	//   console.log(batchesData, "getbacthes");
 	return (
-		<div className="px-0 p-6 max-w-5xl mx-auto">
+		<section className="py-8 px-4 sm:px-10 bg-[#fffefb]">
 			<p className="text-gray-500 mb-2">Home &gt;  {matchedCategory?.slug}</p>
 			<h1 className="text-2xl font-bold mb-6">
 				Batches for
@@ -96,13 +96,13 @@ const SchoolEntranceExams = ({
 							>
 								{batch?.language === "en" && (
 									// <div className="absolute top-2 right-2">
-										<span className="bg-gradient-to-r from-red-500 from-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+										<span className="bg-gradient-to-r from-red-600 from-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
 										English
 										</span>
 									// </div>
 								) || (
 									// <div className="absolute top-2 right-2">
-										<span className="bg-gradient-to-r from-green-500 from-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+										<span className="bg-gradient-to-r from-green-600 from-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
 											Hinglish
 										</span>
 									// </div>
@@ -114,7 +114,7 @@ const SchoolEntranceExams = ({
 								/>
 								<hr className="mb-3" />
 								<h4 className="text-gray-500 flex justify-center font-bold ">
-									Complete Foundation Batch
+									{batch?.batchName}-{batch?.batchId}
 								</h4>
 
 								<div className="flex justify-between gap-2">
@@ -158,7 +158,7 @@ const SchoolEntranceExams = ({
 					<p>Combined JNV & SAINIK batch information.</p>
 				)}
 			</div>
-		</div>
+		</section>
 	);
 };
 
