@@ -100,7 +100,7 @@ const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => vo
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-95 flex items-center justify-center z-60 px-2 sm:px-0"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-2 sm:px-4"
       onClick={handleBackdropClick}
     >
       <div className="relative w-full max-w-xs sm:max-w-2xl md:w-1/3 aspect-video rounded-2xl shadow-lg">
@@ -111,12 +111,19 @@ const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => vo
         >
           ✕
         </Button>
-        <video
+        {/* <video
           src={videoUrl}
           controls
           autoPlay
           className="w-full h-full rounded-2xl"
-        />
+        /> */}
+        <iframe
+              src={videoUrl.replace("watch?v=", "embed/")}
+              title={"Demo Video"}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="w-full h-full rounded-md"
+            ></iframe>
       </div>
     </div>
   );
