@@ -85,7 +85,7 @@ export default function SainikSchoolPage({
           <Image
             src={batchDetails?.banner??''}
             width={515}
-            height={290}
+            height={200}
             alt="Sainik School"
             className="rounded-xl w-full object-cover"
           />
@@ -93,8 +93,8 @@ export default function SainikSchoolPage({
 
         {/* Right Content */}
         <div className="md:w-1/2 space-y-2">
-          <h1 className="text-xl font-bold">{batchDetails?.batchName ?? ""}</h1>
-          <p className="text-lg font-semibold">
+          <h1 className="text-2xl font-bold">{batchDetails?.batchName ?? ""}</h1>
+          <p className="text-2xl font-semibold">
             {batchDetails?.categoryDetails?.title} ({batchDetails?.batchId})
           </p>
 
