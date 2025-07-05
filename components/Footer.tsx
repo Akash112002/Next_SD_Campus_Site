@@ -57,17 +57,17 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
+                <Link href="/about" className="hover:text-orange-600">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
+                <Link href="/contact-us" className="hover:text-orange-600">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
+                <Link href="/school-entrance-exams" className="hover:text-orange-600">
                   Exams
                 </Link>
               </li>
