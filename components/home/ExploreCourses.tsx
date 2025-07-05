@@ -80,21 +80,21 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardFooter>
         </Card>
       </Link>
-      <Link href="/school-entrance-exams/combo-batch-jnv-sainik" passHref>
+      <Link href="/competitive-exam" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('../assets/images/home/combo.png')] bg-no-repeat bg-right h-[414px]`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
-              Combo (Sainik, JNV)Exams
+              Competitive Exams
             </CardTitle>
             <CardDescription>All Exams Courses</CardDescription>
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Button className="cursor-pointer">SAINIK</Button>
+              <Button className="cursor-pointer">Delhi Police</Button>
               <Button className="cursor-pointer" variant="secondary">
-                JNV{" "}
+                UP Police{" "}
               </Button>
               {/* <Button className="" variant="secondary">
                 TUITIONS{" "}
@@ -114,7 +114,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardFooter>
         </Card>
         </Link>
-        <Link href="/school-entrance-exams/tuition-classes" passHref>
+        <Link href="/tuition-classes" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('../assets/images/home/tuition-img.png')] bg-no-repeat bg-right h-[414px]`}
         >

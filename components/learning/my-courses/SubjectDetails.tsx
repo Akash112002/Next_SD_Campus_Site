@@ -103,7 +103,7 @@ const SubjectDetails = () => {
                                     // href={`/learning/live-lecture`}
                                     className="block w-full mt-3 bg-orange-600 text-white text-center py-2 rounded-md hover:bg-orange-700 transition"
                                 >
-                                    Watch Now
+                                    Study
                                 </a>
 
                             </div>
