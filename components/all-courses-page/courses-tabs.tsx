@@ -94,13 +94,13 @@ const SchoolEntranceExams = ({
 							>
 								{batch?.language === "en" && (
 									// <div className="absolute top-2 right-2">
-										<span className="bg-gradient-to-r from-red-600 from-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+										<span className="bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
 										English
 										</span>
 									// </div>
 								) || (
 									// <div className="absolute top-2 right-2">
-										<span className="bg-gradient-to-r from-green-600 from-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+										<span className="bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
 											Hinglish
 										</span>
 									// </div>
