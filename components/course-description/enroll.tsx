@@ -121,7 +121,7 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                 </div>
               </div>
 
-              {/* Right Card */}
+              {/* Right Card */}  
               <div className="w-full md:w-1/2 border rounded-lg p-4 flex flex-col justify-between h-full">
                 <h2 className="text-lg font-semibold">Payment Summary</h2>
                 <hr className="my-2" />

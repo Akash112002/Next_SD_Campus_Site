@@ -21,7 +21,7 @@ function MyCourses() {
     return "Loading..."
   }
   return (
-    <div className="px-5 p-6 max-w-5xl mx-auto">
+    <section className="px-0 p-6 max-w-6xl mx-auto">
       <p className="text-gray-500 mb-2">Home &gt; Learning &gt; My Courses</p>
       <h1 className="text-2xl font-bold mb-6">
         My Courses
@@ -70,7 +70,7 @@ function MyCourses() {
           ))}
         </div>
       )}
-    </div>
+    </section>
   )
 }
 

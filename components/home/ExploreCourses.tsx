@@ -32,7 +32,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
       <Link href="/school-entrance-exams/sainik-school" passHref>
       
         <Card
-          className={`hover:shadow-xl bg-[url('../assets/images/home/sainikimg.png')] bg-no-repeat bg-right h-[414px]`}
+          className={`hover:shadow-xl bg-[url('../assets/images/home/sainikaipic.png')] bg-no-repeat bg-right h-[414px] w-[290px]`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -57,7 +57,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
       </Link>
       <Link href="/school-entrance-exams/jnv-school" passHref>
         <Card
-          className={`hover:shadow-xl bg-[url('../assets/images/home/jnv-img.png')] bg-no-repeat bg-right h-[414px]`}
+          className={`hover:shadow-xl bg-[url('../assets/images/home/jnvai.png')] bg-no-repeat bg-right h-[414px]`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -82,7 +82,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
       </Link>
       <Link href="/competitive-exam" passHref>
         <Card
-          className={`hover:shadow-xl bg-[url('../assets/images/home/combo.png')] bg-no-repeat bg-right h-[414px]`}
+          className={`hover:shadow-xl bg-[url('../assets/images/home/comboai.png')] bg-no-repeat bg-right h-[414px]`}
         >
           <CardHeader>
             <CardTitle className="text-xl">
@@ -116,7 +116,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
         </Link>
         <Link href="/tuition-classes" passHref>
         <Card
-          className={`hover:shadow-xl bg-[url('../assets/images/home/tuition-img.png')] bg-no-repeat bg-right h-[414px]`}
+          className={`hover:shadow-xl bg-[url('../assets/images/home/tuitionai.png')] bg-no-repeat bg-right h-[414px]`}
         >
           <CardHeader>
             <CardTitle className="text-xl">Tuition Classes</CardTitle>

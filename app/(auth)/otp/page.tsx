@@ -31,25 +31,42 @@ export default function OTP() {
     }
 
     setError("");
+
     const verifyOtpRes = await verifyOtp({ otp });
+    console.log("verification response", verifyOtpRes);
+
     if (verifyOtpRes?.status) {
-      localStorage.setItem("authToken", verifyOtpRes?.data?.token);
-      Cookies.set('authToken', verifyOtpRes?.data?.token, { expires: 7, path: '/' });
+      const token = verifyOtpRes?.data?.token;
+      const responseInfo = verifyOtpRes?.data;
+  
+      localStorage.setItem("authToken", token);
+      Cookies.set("authToken", token, { expires: 7, path: "/" });
+      if (responseInfo) {
+        localStorage.setItem("userProfile", JSON.stringify({
+          name: responseInfo?.name,
+          email: responseInfo?.email,
+          mobile: responseInfo?.mobileNumber??"",
+          profilePhoto:responseInfo?.profilePhoto??''
+        }));
+      }
+
       router.push("/learning/home");
     } else {
       localStorage.removeItem("authToken");
-      Cookies.remove('authToken', { path: '/' });
+      Cookies.remove("authToken", { path: "/" });
       setError("Invalid OTP. Please try again.");
       router.push("/");
     }
+
   };
 
   const handleResend = async () => {
     setResending(true);
     const result = await resendOtp();
     console.log("Resend response:", result);
-    setResending(false);
     setResendTimer(30); // reset countdown
+    // Keep the button disabled until timer ends
+    setTimeout(() => setResending(false), 30000);
   };
 
   return (
@@ -86,6 +103,7 @@ export default function OTP() {
             <button
               type="submit"
               className="w-full bg-button py-3 hover:shadow-xl shadow text-lg rounded-lg"
+              disabled={resending}
             >
               Proceed
             </button>
