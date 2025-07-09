@@ -39,7 +39,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { getStorageItem } from "@/lib/storage";
+
 
 export default function Navbar() {
   const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
@@ -51,7 +51,7 @@ export default function Navbar() {
   // const logoImage =
   //   "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
-
+// useEffect(()=>)
   useEffect(() => {
     const getToken = localStorage.getItem("authToken") as string ;
     if (!getToken) {
@@ -245,7 +245,7 @@ export default function Navbar() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem asChild>
-                    <Link href="/profile">My Profile</Link>
+                    <Link href="/learning/profile">My Profile</Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
