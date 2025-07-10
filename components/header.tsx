@@ -244,7 +244,7 @@ export default function Navbar() {
             {isLoggedIn ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <div className="flex flex-row flex-row-reverse items-center cursor-pointer">
+                  <div className="flex flex-row-reverse items-center cursor-pointer">
                     
                     <Avatar>
                       <AvatarImage
