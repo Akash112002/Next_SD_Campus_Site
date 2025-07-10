@@ -68,6 +68,24 @@ export const getCategoriesPageApi = async (paramsData?: any) => {
   }
 };
 
+export const getAllBatchesDetailsApi = async (paramsData: any) => {
+  try {
+    const uri =
+      "/webContains/getAllBatchesDetails?categorySlug=[slug]&subCategorySlug=[subCategorySlug&?limit=[limit]"; // replace with actual endpoint
+
+    const endpoint = uri
+      .replace("[slug]", paramsData?.catslug ?? "")
+      .replace("[subCategorySlug]", paramsData?.subcatslug ?? "")
+      .replace("[limit]", String(paramsData?.limit ?? 10));
+
+    const response = await axiosInstance.get(endpoint);
+    return response.data.data;
+  } catch (error) {
+    console.error("Error fetching batches:", error);
+    throw error;
+  }
+};
+
 export const getBannerApi = async () => {
   try {
     const response = await axiosInstance.get("webContains/getBanner");
@@ -245,7 +263,7 @@ export const getMyCoursesApi = async () => {
   try {
     const response = await axiosInstance.get("webContains/getMyCourses");
     console.log("My courses response:", response);
-    
+
     return response.data;
   } catch (error) {
     console.log("Error getting my courses : ", error);

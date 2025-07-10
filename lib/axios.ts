@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getItem } from "./storage";
 
 // console.log(process.env.NEXT_PUBLIC_API_BASE, "tesst env read var");
 // Create an Axios instance
@@ -14,7 +15,7 @@ axiosInstance.interceptors.request.use(
     let token;
 
     if (typeof window !== "undefined") {
-      token = localStorage.getItem("authToken");
+      token = getItem("authToken");
     }
     // const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdHVkZW50SWQiOiI2MDgxMDhjMC0xZjcxLTExZjAtYTc4Ni04OTY0NzI2ZjdhNTIiLCJpYXQiOjE3NTEwOTkwNTQsImV4cCI6MTc4MjYzNTA1NH0.7gJChn9_737lC6HkYHFDsjjBH2VK7BgyPdvq6U0M290"
     if (token) {
