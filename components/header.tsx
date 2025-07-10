@@ -39,7 +39,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-
+import { getItem } from "@/lib/storage";
 
 export default function Navbar() {
   const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
@@ -48,12 +48,16 @@ export default function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(true);
 
   const [submenuOpen, setSubmenuOpen] = useState<string | null>(null);
-  // const logoImage =
-  //   "https://www.sdcampus.com/static/media/logo.a933d76bdbe565132250.png";
+  const [profile, setProfile] = useState<any>(null);
+
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
-// useEffect(()=>)
   useEffect(() => {
-    const getToken = localStorage.getItem("authToken") as string ;
+    const getProfile = getItem("userProfile") as any;
+    if (getProfile) {
+      setProfile(JSON.parse(getProfile));
+    }
+
+    const getToken = getItem("authToken") as string;
     if (!getToken) {
       setIsLoggedIn(false);
     }
@@ -62,7 +66,9 @@ export default function Navbar() {
     };
     fetchBanner();
   }, []);
-  // console.log(hoveredCategory);
+
+  console.log(profile, "profile");
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
@@ -75,7 +81,7 @@ export default function Navbar() {
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger className="cursor-pointer">
-                  All Courses 
+                  All Courses
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid gap-2 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr] p-4">
@@ -238,11 +244,23 @@ export default function Navbar() {
             {isLoggedIn ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Avatar className="cursor-pointer">
-                    <AvatarImage src={`Payal`} alt={"Payal"} />
-                    <AvatarFallback>{`PL`}</AvatarFallback>
-                  </Avatar>
+                  <div className="flex flex-row-reverse items-center cursor-pointer">
+                    
+                    <Avatar>
+                      <AvatarImage
+                        src={profile?.profilePhoto ?? ""}
+                        alt={profile?.name ?? ""}
+                      />
+                      <AvatarFallback>
+                        {profile?.name?.charAt(0).toUpperCase() ?? "T"}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="font-medium text-sm text-gray-800">
+                      Hi, {profile?.name?.split(" ")[0] ?? "User"}
+                    </span>
+                  </div>
                 </DropdownMenuTrigger>
+
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem asChild>
                     <Link href="/learning/profile">My Profile</Link>
@@ -254,7 +272,6 @@ export default function Navbar() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => {
-                      // Clear auth and redirect to login
                       localStorage.removeItem("authToken");
                       window.location.href = "/";
                     }}

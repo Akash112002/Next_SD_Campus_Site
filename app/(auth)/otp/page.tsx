@@ -7,6 +7,7 @@ import OTP2 from "@/assets/login-img/otp-2.png";
 import { verifyOtp, resendOtp } from "@/actions/home";
 import { Button } from "@/components/ui/button";
 import Cookies from 'js-cookie';
+import { removeItem, setItem } from "@/lib/storage";
 
 export default function OTP() {
   const [otp, setOtp] = useState("");
@@ -34,15 +35,15 @@ export default function OTP() {
 
     const verifyOtpRes = await verifyOtp({ otp });
     console.log("verification response", verifyOtpRes);
-
+ 
     if (verifyOtpRes?.status) {
       const token = verifyOtpRes?.data?.token;
       const responseInfo = verifyOtpRes?.data;
   
-      localStorage.setItem("authToken", token);
+      setItem("authToken", token);
       Cookies.set("authToken", token, { expires: 7, path: "/" });
       if (responseInfo) {
-        localStorage.setItem("userProfile", JSON.stringify({
+        setItem("userProfile", JSON.stringify({
           name: responseInfo?.name,
           email: responseInfo?.email,
           mobile: responseInfo?.mobileNumber??"",
@@ -52,7 +53,7 @@ export default function OTP() {
 
       router.push("/learning/home");
     } else {
-      localStorage.removeItem("authToken");
+      removeItem("authToken");
       Cookies.remove("authToken", { path: "/" });
       setError("Invalid OTP. Please try again.");
       router.push("/");

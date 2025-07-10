@@ -2,12 +2,13 @@
 "use client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { getItem } from "@/lib/storage";
 
 export default function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem("authToken");
+    const token = getItem("authToken");
     if (!token) {
       router.replace("/login");
     }
