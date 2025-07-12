@@ -15,17 +15,20 @@ import BookImg6 from "@/assets/images/home/books/SD0441.png";
 import BookImg7 from "@/assets/images/home/books/SD0442.png";
 import BookImg8 from "@/assets/images/home/books/SD0443.png";
 
+import Cbs9thClass from "@/assets/images/books/cbs_9th.jpg";
+import Cbs9thClassFront from "@/assets/images/books/cbs_9th_front.jpg";
+
 function StudyResources() {
   // Book data with titles (add more info as needed)
   const books = [
-    { img: BookImg1, title: "Book Title 1" },
-    { img: BookImg2, title: "Book Title 2" },
-    { img: BookImg3, title: "Book Title 3" },
-    { img: BookImg4, title: "Book Title 4" },
-    { img: BookImg5, title: "Book Title 5" },
-    { img: BookImg6, title: "Book Title 6" },
-    { img: BookImg7, title: "Book Title 7" },
-    { img: BookImg8, title: "Book Title 8" },
+    { img: Cbs9thClassFront, imgFront:Cbs9thClass, title: "Book Title 1" },
+    { img: BookImg2, imgFront:Cbs9thClass, title: "Book Title 2" },
+    { img: BookImg3, imgFront:Cbs9thClass, title: "Book Title 3" },
+    { img: BookImg4, imgFront:Cbs9thClass, title: "Book Title 4" },
+    { img: BookImg5, imgFront:Cbs9thClass, title: "Book Title 5" },
+    { img: BookImg6, imgFront:Cbs9thClass, title: "Book Title 6" },
+    { img: BookImg7, imgFront:Cbs9thClass, title: "Book Title 7" },
+    { img: BookImg8, imgFront:Cbs9thClass, title: "Book Title 8" },
   ];
 
   return (
@@ -36,9 +39,9 @@ function StudyResources() {
           <span className="text-primary">Exam Preparation</span>
         </h1>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6 justify-center">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-2 justify-center">
         {books.map((book, idx) => (
-          <BookCard key={idx} image={book.img} title={book.title} />
+          <BookCard key={idx} image={book.img} backImg={book.imgFront} title={book.title} />
         ))}
       </div>
     </section>
@@ -48,35 +51,41 @@ function StudyResources() {
 export default StudyResources;
 
 // BookCard component styled like arihantbooks.com
-function BookCard({ image, title }: { image: any; title: string }) {
+function BookCard({ image, backImg, title }: { image: any; backImg:any, title: string }) {
   return (
     <Link
       href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
       target="_blank"
       className="block"
     >
-      <div className="relative bg-white rounded-lg shadow-[0_2px_16px_0_rgba(0,0,0,0.08)] border border-gray-100 flex flex-col items-center p-2 sm:p-4 h-full group transition-transform duration-200 hover:-translate-y-1 hover:shadow-[0_8px_24px_0_rgba(0,0,0,0.12)]">
-        <div className="absolute z-20 left-3 top-3">
+      <div className="relative bg-white rounded-lg border-0 border-gray-100 flex flex-col items-center p-2 sm:p-4 h-full">
+        {/* <div className="absolute z-20 left-3 top-3">
           <span className="bg-gradient-to-r from-orange-500 to-yellow-400 text-white text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
             Trending
           </span>
-        </div>
-        <div className="w-full aspect-[3/4] flex items-center justify-center mb-2 sm:mb-3 relative overflow-hidden bg-[#f7f7f7] rounded-md">
+        </div> */}
+        {/* Book Image Flip: show back by default, front on hover */}
+        <div className="w-full aspect-[3/4] flex items-center justify-center mb-2 sm:mb-3 relative overflow-hidden rounded-md group">
+          {/* Back Image (default) */}
           <Image
             src={image}
             alt={title}
-            className="object-contain w-full h-full transition-transform duration-300 group-hover:scale-105"
-            width={180}
-            height={240}
-            sizes="(max-width: 768px) 100vw, 200px"
+            className="object-contain w-full h-full transition-opacity duration-300 absolute inset-0 group-hover:opacity-0"
+            priority
+          />
+          {/* Front Image (on hover) */}
+          <Image
+            src={backImg}
+            alt={title}
+            className="object-contain w-full h-full transition-opacity duration-300 opacity-0 group-hover:opacity-100"
             priority
           />
         </div>
-        <div className="w-full text-center mt-1 mb-2 sm:mt-2 sm:mb-3">
+        {/* <div className="w-full text-center mt-1 mb-2 sm:mt-2 sm:mb-3">
           <span className="font-medium text-xs sm:text-sm md:text-base text-gray-800 line-clamp-2">
             {title}
           </span>
-        </div>
+        </div> */}
         <Button className="w-full rounded bg-primary text-white py-2 text-xs sm:text-sm md:text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
           Buy Now
         </Button>

@@ -71,7 +71,7 @@ export const getCategoriesPageApi = async (paramsData?: any) => {
 export const getAllBatchesDetailsApi = async (paramsData: any) => {
   try {
     const uri =
-      "/webContains/getAllBatchesDetails?categorySlug=[slug]&subCategorySlug=[subCategorySlug&?limit=[limit]"; // replace with actual endpoint
+      "/webContains/getAllBatchesDetails?categorySlug=[slug]&subCategorySlug=[subCategorySlug]&?limit=[limit]"; // replace with actual endpoint
 
     const endpoint = uri
       .replace("[slug]", paramsData?.catslug ?? "")

@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { ChevronRight, LogOut, BookOpen, UserCircle, ShoppingBag, Pencil } from "lucide-react";
-import { getItem } from "@/lib/storage";
+import { getItem, removeItem } from "@/lib/storage";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export default function ProfilePage() {
   const [user, setUser] = useState<any>("");
 
   useEffect(() => {
-    const storedUser = getItem("userProfile") as string;
+    const storedUser = JSON.parse(getItem("userProfile") as string);
     console.log(storedUser, "stroed user ");
     if (storedUser) {
 
@@ -26,8 +26,8 @@ export default function ProfilePage() {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem("authToken");
-    localStorage.removeItem("userInfo");
+    removeItem("authToken");
+    removeItem("userInfo");
     router.push("/");
   };
 
@@ -45,7 +45,7 @@ export default function ProfilePage() {
         </Avatar>
         <h2 className="text-xl font-semibold">{user.name}</h2>
         <p className="text-sm text-gray-500">
-          <span className="font-semibold">Enroll Id:</span> {user?.enrollId??''}
+          <span className="font-semibold">Enroll Id:</span> {user?.enrollId ?? ''}
         </p>
       </div>
 
@@ -114,9 +114,9 @@ export default function ProfilePage() {
               <Pencil className="w-5 h-5 cursor-pointer text-gray-500" />
             </div>
             <div className="space-y-2">
-              <p><strong>Name:</strong> {user?.name??''}</p>
-              <p><strong>Email:</strong> {user?.email??''}</p>
-              <p><strong>Mobile:</strong> {user?.mobile??''}</p>
+              <p><strong>Name:</strong> {user?.name ?? ''}</p>
+              <p><strong>Email:</strong> {user?.email ?? ''}</p>
+              <p><strong>Mobile:</strong> {user?.mobile ?? ''}</p>
             </div>
           </div>
         </DialogContent>
