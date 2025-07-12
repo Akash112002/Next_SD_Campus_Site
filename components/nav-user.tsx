@@ -28,14 +28,15 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-
+import { removeItem } from "@/lib/storage"
+import Link from "next/link"
 export function NavUser({
   user,
 }: {
   user: {
     name: string
     email: string
-    avatar: string
+    profilePhoto: string
   }
 }) {
   const { isMobile } = useSidebar()
@@ -50,7 +51,7 @@ export function NavUser({
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg grayscale">
-                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarImage src={user.profilePhoto} alt={user.name} />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -71,7 +72,7 @@ export function NavUser({
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={user.avatar} alt={user.name} />
+                  <AvatarImage src={user.profilePhoto} alt={user.name} />
                   <AvatarFallback className="rounded-lg">CN</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
@@ -86,19 +87,21 @@ export function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <IconUserCircle />
-                Account
+                <Link href={`/learning/my-courses`}>My Courses</Link>
               </DropdownMenuItem>
+
               <DropdownMenuItem>
-                <IconCreditCard />
-                Billing
+                <IconUserCircle />
+                <Link href={`/learning/my-profile`}>My Profile</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem>
-                <IconNotification />
-                Notifications
-              </DropdownMenuItem>
+
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => {
+              removeItem("authToken");
+              removeItem("userProfile");
+              window.location.href = "/";
+            }}>
               <IconLogout />
               Log out
             </DropdownMenuItem>

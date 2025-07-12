@@ -27,7 +27,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-
+import logoImage from "@/public/logo.webp";
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import { getItem } from "@/lib/storage";
 const data = {
   user: {
     name: "shadcn",
@@ -50,7 +53,18 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const [user, setUser] = useState<any>("");
   const pathname = usePathname();
+  useEffect(() => {
+    const storedUser = JSON.parse(getItem("userProfile") as string);
+    // console.log(storedUser, "stroed user ");
+    if (storedUser) {
+
+      // const initials = parsed.name?.split(" ").map((n: string) => n[0]).join("").toUpperCase() || "U";
+
+      setUser(storedUser);
+    }
+  }, []);
 
   return (
     <Sidebar
@@ -67,9 +81,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className="data-[slot=sidebar-menu-button]:!p-2"
             >
               <a href="#" className="flex items-center gap-3">
-                <IconInnerShadowTop className="text-orange-500 size-6" />
+                {/* <IconInnerShadowTop className="text-orange-500 size-6" /> */}
+                <Image src={logoImage} width={50} height={80} alt="Sd campus Logo" />
                 <span className="text-xl font-bold tracking-tight">
-                  Acme Inc.
+                  SD Campus
                 </span>
               </a>
             </SidebarMenuButton>
@@ -91,16 +106,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <li key={i}>
                   <a
                     href={item.url}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-base font-medium border ${
-                      isActive
-                        ? "bg-orange-100 text-orange-700 border-orange-400"
-                        : "hover:bg-orange-50 hover:text-orange-600 border-transparent"
-                    }`}
+                    className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-base font-medium border ${isActive
+                      ? "bg-orange-100 text-orange-700 border-orange-400"
+                      : "hover:bg-orange-50 hover:text-orange-600 border-transparent"
+                      }`}
                   >
                     <item.icon
-                      className={`size-5 ${
-                        isActive ? "text-orange-600" : "text-gray-500"
-                      }`}
+                      className={`size-5 ${isActive ? "text-orange-600" : "text-gray-500"
+                        }`}
                     />
                     {item.title}
                   </a>
@@ -119,7 +132,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </h2>
           <p className="text-[11px] text-gray-500">Made with ❤️ in India</p>
         </div>
-        <NavUser user={data.user} />
+        <NavUser user={user} />
       </SidebarFooter>
     </Sidebar>
   );
