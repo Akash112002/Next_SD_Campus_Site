@@ -40,8 +40,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { getItem } from "@/lib/storage";
-import { getCookie } from "@/services/cookies";
-import { logout } from "@/services/logout";
 
 export default function Navbar() {
   const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
@@ -54,24 +52,22 @@ export default function Navbar() {
 
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
   useEffect(() => {
-    async function fetchUser() {
-      const authProfile = (await getCookie("authUser")) as any;
-      const userProfile = JSON.parse(authProfile);
-      setProfile(userProfile?.profile);
-
-      if (!userProfile?.token) {
-        setIsLoggedIn(false);
-      }
-      // You can setProfile(authProfile) here if needed
+    const getProfile = getItem("userProfile") as any;
+    if (getProfile) {
+      setProfile(JSON.parse(getProfile));
     }
-    fetchUser();
+
+    const getToken = getItem("authToken") as string;
+    if (!getToken) {
+      setIsLoggedIn(false);
+    }
     const fetchBanner = async () => {
       await fnGetCat();
     };
     fetchBanner();
   }, []);
 
-  // console.log(profile, "profile");
+  console.log(profile, "profile");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -249,6 +245,7 @@ export default function Navbar() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <div className="flex flex-row-reverse items-center cursor-pointer">
+                    
                     <Avatar>
                       <AvatarImage
                         src={profile?.profilePhoto ?? ""}
@@ -275,7 +272,8 @@ export default function Navbar() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => {
-                      logout();
+                      localStorage.removeItem("authToken");
+                      window.location.href = "/";
                     }}
                   >
                     Logout
@@ -306,54 +304,66 @@ export default function Navbar() {
 
       {isOpen && (
         <div className="md:hidden px-4 pb-4 pt-2 space-y-4 animate-slide-down">
-          <div>
-            {/* <div className="font-semibold text-base mb-2">Categories</div> */}
+          {/* Show profile info if logged in, else show Sign In button */}
+          {isLoggedIn && profile ? (
+            <div className="flex items-center gap-3 mb-2 p-2 bg-muted rounded-lg">
+              <Avatar>
+                <AvatarImage src={profile?.profilePhoto ?? ""} alt={profile?.name ?? ""} />
+                <AvatarFallback>{profile?.name?.charAt(0).toUpperCase() ?? "T"}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col">
+                <span className="font-medium text-sm text-gray-800">{profile?.name ?? "User"}</span>
+                <span className="text-xs text-gray-500">{profile?.email ?? ""}</span>
+                <Link href="/learning/profile" className="text-primary text-xs underline mt-1">My Profile</Link>
+              </div>
+            </div>
+          ) : (
+            <Link href="/login" passHref>
+              <Button variant="default" className="w-full mt-2">
+                Sign In
+              </Button>
+            </Link>
+          )}
+          {/* All Courses expandable as on browser */}
+          <button
+            className="block w-full px-3 py-2 rounded-md text-base font-semibold text-primary bg-muted mb-2 text-center focus:outline-none"
+            style={{letterSpacing:'0.5px'}}
+            onClick={() => setSubmenuOpen(submenuOpen === 'all-courses' ? null : 'all-courses')}
+          >
+            All Courses
+            <ChevronRight className={`inline ml-2 w-4 h-4 transition-transform ${submenuOpen === 'all-courses' ? 'rotate-90' : ''}`} />
+          </button> 
+          {submenuOpen === 'all-courses' && (
             <div className="space-y-1">
               {categoryData &&
                 categoryData.map((category: any, idx: number) => (
                   <div key={idx}>
-                    <button
-                      onClick={() =>
-                        setSubmenuOpen((prev) =>
-                          prev === category.name ? null : category.name
-                        )
-                      }
+                    <Link
+                      href={`/${category.slug}`}
                       className="w-full flex items-center justify-between text-left px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
+                      onClick={() => setIsOpen(false)}
                     >
                       <span>{category.name}</span>
-                      <ChevronRight
-                        className={`ml-2 w-4 h-4 transition-transform ${
-                          submenuOpen === category.name ? "rotate-90" : ""
-                        }`}
-                      />
-                    </button>
-                    {submenuOpen === category.name &&
-                      category.subCategories &&
-                      category.subCategories.length > 0 && (
-                        <div className="ml-6 mt-1 space-y-1">
-                          {category.subCategories.map(
-                            (sub: any, subIdx: number) => (
-                              <Link
-                                key={subIdx}
-                                href={sub.slug}
-                                className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
-                                onClick={() => setIsOpen(false)}
-                              >
-                                {sub.title}
-                              </Link>
-                            )
-                          )}
-                        </div>
-                      )}
+                      <ChevronRight className="ml-2 w-4 h-4 transition-transform" />
+                    </Link>
+                    {category.subCategories && category.subCategories.length > 0 && (
+                      <div className="ml-6 mt-1 space-y-1">
+                        {category.subCategories.map((sub: any, subIdx: number) => (
+                          <Link
+                            key={subIdx}
+                            href={`/${category.slug}/${sub.slug}`}
+                            className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {sub.title}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
             </div>
-          </div>
-          <Link href="/login" passHref>
-            <Button variant="default" className="w-full mt-2">
-              Sign In
-            </Button>
-          </Link>
+          )}
         </div>
       )}
     </header>

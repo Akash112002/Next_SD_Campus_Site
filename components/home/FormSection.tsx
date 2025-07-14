@@ -10,7 +10,7 @@ import Avtar3 from "@/assets/images/books/queryFormStudents/image2.png";
 import Avtar4 from "@/assets/images/books/queryFormStudents/image3.png";
 export default function FormSection() {
   return (
-    <section className="px-2 sm:px-6 py-8 bg-[#FFFBEF] w-full">
+    <section className="px-2 sm:px-6 py-10 bg-[#FFFBEF] w-full">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-3 items-center">
         {/* Form Section */}
         <Card className="w-full  items-center md:w-1/2 rounded-xl border-none bg-white shadow p-6 flex flex-col justify-between">

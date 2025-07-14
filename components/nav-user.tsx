@@ -85,19 +85,19 @@ export function NavUser({
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
+              <DropdownMenuItem className="cursor-pointer">
                 <IconUserCircle />
-                <Link href={`/learning/my-courses`}>My Courses</Link>
+                <Link className="cursor-pointer" href={`/learning/my-courses`}>My Courses</Link>
               </DropdownMenuItem>
 
               <DropdownMenuItem>
                 <IconUserCircle />
-                <Link href={`/learning/my-profile`}>My Profile</Link>
+                <Link className="cursor-pointer" href={`/learning/my-profile`}>My Profile</Link>
               </DropdownMenuItem>
 
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => {
+            <DropdownMenuItem className="cursor-pointer" onClick={() => {
               removeItem("authToken");
               removeItem("userProfile");
               window.location.href = "/";

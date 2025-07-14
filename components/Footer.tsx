@@ -20,33 +20,33 @@ function Footer() {
         {/* QR Code and App Download Section */}
         <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-0">
           <div className="w-full">
-            <h3 className="text-2xl font-semibold px-4">Scan The QR Code To</h3>
-            <h3 className="text-xl text-primary font-semibold px-4">
+            <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
+            <h3 className="text-xl text-primary font-semibold">
               Download Our App{" "}
             </h3>
 
-            <div className="flex flex-col gap-3 mt-3 w-full px-4 sm:">
+            <div className="flex flex-col gap-3 mt-3 w-full">
               <div >
                 <Image
-                  width={210}
-                  height={210}
+                  width={200}
+                  height={200}
                   src={QrImage}
                   alt="SD Campus App"
                 />
               </div>
-              <div className="w-[240px]">
+              <div className="w-[180px]">
                 <Image src={PlayStoreImg} alt="SD Campus App" />
               </div>
             </div>
           </div>
-          <div className="hidden sm:block">
+          <div className="hidden md:block">
             <Image src={FooterSideImage} alt="Sd Campus" />
           </div>
         </div>
         <hr className="border-1 border-gray-500 mb-4" />
 
         {/* Footer Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8 md:px-10 sm:px-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8 md:px-10 ml-4 md:ml-0">
           {/* Company */}
           <div>
             <h3 className="text-lg font-semibold mb-4">COMPANY</h3>
@@ -67,7 +67,7 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/school-entrance-exams" className="hover:text-orange-600">
+                <Link href="#" className="hover:text-orange-600">
                   Exams
                 </Link>
               </li>
@@ -87,12 +87,12 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
+                <Link href="/return-and-refund-policy" className="hover:text-orange-600">
                   Return & Refund Policy
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
+                <Link href="/privacy-policy" className="hover:text-orange-600">
                   Privacy Policy
                 </Link>
               </li>
@@ -147,7 +147,7 @@ function Footer() {
         <hr className="border-1 border-gray-500 mb-5" />
 
         {/* Social Media Links */}
-        <div className="flex flex-row justify-center gap-2">
+        <div className="flex flex-row justify-center gap-2 ml-4 md:ml-0">
           <div className="border-gray-700">
             Copyright © 2024 SD Empire EdTech Pvt. Ltd. All Rights Reserved.
           </div>
