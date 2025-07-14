@@ -40,6 +40,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { getItem } from "@/lib/storage";
+import { getCookie } from "@/services/cookies";
+import { logout } from "@/services/logout";
 
 export default function Navbar() {
   const { loading, data: categoryData, fn: fnGetCat } = useFetch(getCat);
@@ -52,22 +54,24 @@ export default function Navbar() {
 
   const [hoveredCategory, setHoveredCategory] = useState<number | null>(0);
   useEffect(() => {
-    const getProfile = getItem("userProfile") as any;
-    if (getProfile) {
-      setProfile(JSON.parse(getProfile));
-    }
+    async function fetchUser() {
+      const authProfile = (await getCookie("authUser")) as any;
+      const userProfile = JSON.parse(authProfile);
+      setProfile(userProfile?.profile);
 
-    const getToken = getItem("authToken") as string;
-    if (!getToken) {
-      setIsLoggedIn(false);
+      if (!userProfile?.token) {
+        setIsLoggedIn(false);
+      }
+      // You can setProfile(authProfile) here if needed
     }
+    fetchUser();
     const fetchBanner = async () => {
       await fnGetCat();
     };
     fetchBanner();
   }, []);
 
-  console.log(profile, "profile");
+  // console.log(profile, "profile");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -245,7 +249,6 @@ export default function Navbar() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <div className="flex flex-row-reverse items-center cursor-pointer">
-                    
                     <Avatar>
                       <AvatarImage
                         src={profile?.profilePhoto ?? ""}
@@ -272,8 +275,7 @@ export default function Navbar() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     onClick={() => {
-                      localStorage.removeItem("authToken");
-                      window.location.href = "/";
+                      logout();
                     }}
                   >
                     Logout

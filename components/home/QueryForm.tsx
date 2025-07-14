@@ -64,7 +64,7 @@ function QueryForm() {
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="space-y-6 w-full max-w-md mx-auto bg-white p-6 rounded-lg shadow-md"
+        className="space-y-6 w-full max-w-md mx-auto p-1 rounded-lg"
       >
         <FormField
           control={form.control}

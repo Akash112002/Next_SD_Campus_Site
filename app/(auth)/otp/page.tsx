@@ -6,8 +6,9 @@ import EnterOTPImg from "@/assets/login-img/Enter-OTP-Img.png";
 import OTP2 from "@/assets/login-img/otp-2.png";
 import { verifyOtp, resendOtp } from "@/actions/home";
 import { Button } from "@/components/ui/button";
-import Cookies from 'js-cookie';
+import Cookies from "js-cookie";
 import { removeItem, setItem } from "@/lib/storage";
+import { removeCookie, setCookie } from "@/services/cookies";
 
 export default function OTP() {
   const [otp, setOtp] = useState("");
@@ -34,31 +35,43 @@ export default function OTP() {
     setError("");
 
     const verifyOtpRes = await verifyOtp({ otp });
-    console.log("verification response", verifyOtpRes);
- 
+    // console.log("verification response", verifyOtpRes);
+
     if (verifyOtpRes?.status) {
       const token = verifyOtpRes?.data?.token;
       const responseInfo = verifyOtpRes?.data;
-  
       setItem("authToken", token);
-      Cookies.set("authToken", token, { expires: 7, path: "/" });
       if (responseInfo) {
-        setItem("userProfile", JSON.stringify({
+        setItem(
+          "userProfile",
+          JSON.stringify({
+            name: responseInfo?.name,
+            email: responseInfo?.email,
+            mobile: responseInfo?.mobileNumber ?? "",
+            profilePhoto: responseInfo?.profilePhoto ?? "",
+          })
+        );
+      }
+
+      setCookie("authUser", {
+        token: token,
+        profile: {
           name: responseInfo?.name,
           email: responseInfo?.email,
-          mobile: responseInfo?.mobileNumber??"",
-          profilePhoto:responseInfo?.profilePhoto??''
-        }));
-      }
+          mobile: responseInfo?.mobileNumber ?? "",
+          profilePhoto: responseInfo?.profilePhoto ?? "",
+          enrollId: responseInfo?.enrollId ?? "",
+        },
+      });
 
       router.push("/learning/home");
     } else {
       removeItem("authToken");
-      Cookies.remove("authToken", { path: "/" });
+      removeItem("userProfile");
+      removeCookie("authUser");
       setError("Invalid OTP. Please try again.");
       router.push("/");
     }
-
   };
 
   const handleResend = async () => {
@@ -74,11 +87,26 @@ export default function OTP() {
     <div className="flex justify-center items-center min-h-screen bg-gray-100">
       <div className="w-full max-w-6xl bg-white rounded-[20px] shadow-md flex flex-col md:flex-row items-center p-8 gap-8">
         <div className="hidden md:block w-1/2">
-          <Image src={EnterOTPImg} width={500} height={500} alt="Login" className="object-contain" />
+          <Image
+            src={EnterOTPImg}
+            width={500}
+            height={500}
+            alt="Login"
+            className="object-contain"
+          />
         </div>
-        <form onSubmit={handleSubmit} className="bg-white p-8 rounded shadow-md w-full md:w-1/2 max-w-sm">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-white p-8 rounded shadow-md w-full md:w-1/2 max-w-sm"
+        >
           <div className="flex justify-center py-1">
-            <Image src={OTP2} width={150} height={150} alt="OTP" className="object-contain" />
+            <Image
+              src={OTP2}
+              width={150}
+              height={150}
+              alt="OTP"
+              className="object-contain"
+            />
           </div>
           <h2 className="text-2xl text-black mb-6 text-center">Enter OTP</h2>
           <h6 className="text-center">
@@ -86,7 +114,9 @@ export default function OTP() {
             <span className="text-primary cursor-pointer">Change</span>
           </h6>
 
-          {error && <p className="text-red-500 text-sm text-center mb-4">{error}</p>}
+          {error && (
+            <p className="text-red-500 text-sm text-center mb-4">{error}</p>
+          )}
 
           <div className="mb-4 py-4">
             <input
