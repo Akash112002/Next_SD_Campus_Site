@@ -4,63 +4,86 @@ import Image from "next/image";
 import QueryFormImg from "@/assets/images/home/books/book-demo.png";
 import QueryForm from "./QueryForm";
 import { Card, CardContent } from "@/components/ui/card";
-function FormSection() {
+import Avtar1 from "@/assets/images/books/queryFormStudents/image.png";
+import Avtar2 from "@/assets/images/books/queryFormStudents/image1.png";
+import Avtar3 from "@/assets/images/books/queryFormStudents/image2.png";
+import Avtar4 from "@/assets/images/books/queryFormStudents/image3.png";
+export default function FormSection() {
   return (
-    <section className="px-2 sm:px-6 overflow-hidden w-full">
-      <div className="bg-(--footer-bg-color) mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card
-
-            className={`rounded-xl border-none max-w-full p-0 bg-transparent shadow-none`}
-          >
-            <CardContent className="p-5 flex flex-col items-center text-center justify-between">
+    <section className="px-2 sm:px-6 py-8 bg-[#FFFBEF] w-full">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-3 items-center">
+        {/* Form Section */}
+        <Card className="w-full  items-center md:w-1/2 rounded-xl border-none bg-white shadow p-6 flex flex-col justify-between">
+          <CardContent className="p-0 flex flex-col items-center text-center">
+            <h2 className="font-bold text-2xl sm:text-3xl mb-6">
+              Book A <span className="text-orange-600">Free Demo Session</span>{" "}
+              Now
+            </h2>
+            <div className="w-full">
               <QueryForm />
-            </CardContent>
-          </Card>
-
-
-          <Card
-
-            className={`rounded-xl border-none max-w-full p-0 bg-transparent shadow-none`}
-          >
-            <CardContent className=" relative  text-center justify-between ">
-              <div className="relative aspect-square w-full ml-4">
+            </div>
+            {/* Enrolled Students Row */}
+            <div className="flex items-center gap-2 mt-4">
+              <div className="flex -space-x-2">
                 <Image
-                  src={QueryFormImg}
-                  alt="Happy students learning"
-                  height={300}
-                  // width={100}
-                  className="object-cover rounded-lg w-full"
+                  src={Avtar4}
+                  alt="Student 1"
+                  width={32}
+                  height={32}
+                  className="rounded-full border-2 border-white"
+                />
+                <Image
+                  src={Avtar1}
+                  alt="Student 2"
+                  width={32}
+                  height={32}
+                  className="rounded-full border-2 border-white"
+                />
+                <Image
+                  src={Avtar2}
+                  alt="Student 3"
+                  width={32}
+                  height={32}
+                  className="rounded-full border-2 border-white"
+                />
+                <Image
+                  src={Avtar3}
+                  alt="Student 4"
+                  width={32}
+                  height={32}
+                  className="rounded-full border-2 border-white"
                 />
               </div>
-            </CardContent>
-          </Card>
-        </div>
+              <span className="text-gray-700 text-sm font-medium">
+                100k+ Student Enrolled
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="w-full md:w-1/2 rounded-lg border-none p-0 flex flex-col justify-between">
+          <CardContent className="p-0 flex flex-col items-center text-center">
+            <Image
+              src={QueryFormImg}
+              alt="Happy students learning"
+              className="object-cover"
+              priority
+            />
+          </CardContent>
+        </Card>
+
+        {/* Image Section */}
+        {/* <div className="w-full md:w-1/2 flex justify-center">
+          <div className="relative aspect-[4/3] w-full max-w-[420px] rounded-lg overflow-hidden shadow">
+            <Image
+              src={QueryFormImg}
+              alt="Happy students learning"
+              
+              className="object-cover"
+              priority
+            />
+          </div>
+        </div> */}
       </div>
-      {/* <div className="relative w-full h-full lg:w-1/2 flex justify-center">
-        <div className="relative w-full h-full max-w-[450px] flex flex-col justify-center">
-          <h2 className="font-bold text-center whitespace-nowrap text-2xl mb-6">
-            Book A{" "}
-            <span className="text-primary">Free Demo Session Now</span>
-          </h2>
-          <QueryForm />
-        </div>
-      </div> */}
-
-      {/* Image Section */}
-      {/* <div className="relative w-full h-full lg:w-1/2 flex justify-center">
-        <div className="relative aspect-square w-full h-full max-w-[500px] ml-4">
-          <Image
-            src={QueryFormImg}
-            alt="Happy students learning"
-            fill
-            className="object-cover rounded-lg w-full"
-          />
-        </div>
-      </div> */}
-
     </section>
   );
 }
-
-export default FormSection;
