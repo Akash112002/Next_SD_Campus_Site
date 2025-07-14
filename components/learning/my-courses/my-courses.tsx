@@ -21,8 +21,8 @@ function MyCourses() {
     return "Loading..."
   }
   return (
-    <section className="px-0 p-6 max-w-6xl mx-auto">
-      <p className="text-gray-500 mb-2">Home &gt; Learning &gt; My Courses</p>
+    <section className="pl-6 pr-2 sm:px-6 py-6 max-w-6xl mx-auto">
+      <p className="text-gray-500 mb-2">Home &gt; My Courses</p>
       <h1 className="text-2xl font-bold mb-6">
         My Courses
         <span className="px-2 text-2xl text-orange-500">

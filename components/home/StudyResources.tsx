@@ -6,40 +6,40 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-import BookImg1 from "@/assets/images/home/books/SD0258.png";
+
 import BookImg2 from "@/assets/images/home/books/SD0302.png";
 import BookImg3 from "@/assets/images/home/books/SD0303.png";
 import BookImg4 from "@/assets/images/home/books/SD0439.png";
-import BookImg5 from "@/assets/images/home/books/SD0440.png";
-import BookImg6 from "@/assets/images/home/books/SD0441.png";
-import BookImg7 from "@/assets/images/home/books/SD0442.png";
-import BookImg8 from "@/assets/images/home/books/SD0443.png";
+
 
 import Cbs9thClass from "@/assets/images/books/cbs_9th.jpg";
 import Cbs9thClassFront from "@/assets/images/books/cbs_9th_front.jpg";
+import Sainik9th from "@/assets/images/books/sainik_9th.jpg"; 
+import Front9th from "@/assets/images/books/front_9th.jpg";
+import StudyGuide from "@/assets/images/books/study_guide_9th.jpg";
+import SainikHindi from "@/assets/images/books/sainik_hindi_9th.jpg";
+import SGuide from "@/assets/images/books/s_guide_9th.jpg";
+import Class6thSainik from "@/assets/images/books/class_6th_sainik.jpg";
 
 function StudyResources() {
   // Book data with titles (add more info as needed)
   const books = [
-    { img: Cbs9thClassFront, imgFront:Cbs9thClass, title: "Book Title 1" },
-    { img: BookImg2, imgFront:Cbs9thClass, title: "Book Title 2" },
-    { img: BookImg3, imgFront:Cbs9thClass, title: "Book Title 3" },
-    { img: BookImg4, imgFront:Cbs9thClass, title: "Book Title 4" },
-    { img: BookImg5, imgFront:Cbs9thClass, title: "Book Title 5" },
-    { img: BookImg6, imgFront:Cbs9thClass, title: "Book Title 6" },
-    { img: BookImg7, imgFront:Cbs9thClass, title: "Book Title 7" },
-    { img: BookImg8, imgFront:Cbs9thClass, title: "Book Title 8" },
+    { img:Cbs9thClass, imgFront:Cbs9thClassFront, title: "Book Title 1" },
+    { img: Sainik9th, imgFront:Front9th, title: "Book Title 2" },
+    { img: StudyGuide, imgFront:SGuide, title: "Book Title 3" },
+    { img: SainikHindi, imgFront:Class6thSainik, title: "Book Title 4" },
+
   ];
 
   return (
-    <section className="px-2 sm:px-6 py-8 md:px-10 overflow-hidden w-full">
+    <section className="px-2 sm:px-6 py-12 md:px-10 overflow-hidden w-full">
       <div className="mb-6 text-center">
         <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold">
           Study Resources for{" "}
           <span className="text-primary">Exam Preparation</span>
         </h1>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-2 justify-center">
+      <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-4 gap-4 sm:gap-2 justify-center">
         {books.map((book, idx) => (
           <BookCard key={idx} image={book.img} backImg={book.imgFront} title={book.title} />
         ))}

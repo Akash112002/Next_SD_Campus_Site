@@ -1,3 +1,4 @@
+
 import {
   getBannerApi,
   getCatApi,
@@ -47,6 +48,7 @@ import {
   createCtaApi,
   getCategoriesPageApi,
   resendOtpApi,
+
 } from "@/api/Home";
 
 export async function getCategoriesPage(data: any) {
@@ -200,6 +202,11 @@ export async function getTodayClasses() {
 
 export async function getMyCoursesByBatch(paramDetails: any) {
   const myCoursesInfo = await getMyCoursesByBatchApi(paramDetails);
+  return myCoursesInfo?.data;
+}
+
+export async function createBatchDoubtComment(paramDetails: any) {
+  const myCoursesInfo = await createBatchDoubtComment(paramDetails);
   return myCoursesInfo?.data;
 }
 
