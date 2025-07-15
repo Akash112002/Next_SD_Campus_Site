@@ -61,8 +61,6 @@ const HomeClient = () => {
   async function getBannerData() {
     await fnGetBannerData();
   }
-
-  console.log(batchDetails, "kndfn");
   return (
     <section className="space-y-8">
       <section className="">
