@@ -48,6 +48,7 @@ import {
   createCtaApi,
   getCategoriesPageApi,
   resendOtpApi,
+  createBatchDoubtCommentApi
 
 } from "@/api/Home";
 
@@ -206,8 +207,8 @@ export async function getMyCoursesByBatch(paramDetails: any) {
 }
 
 export async function createBatchDoubtComment(paramDetails: any) {
-  const myCoursesInfo = await createBatchDoubtComment(paramDetails);
-  return myCoursesInfo?.data;
+  const batchDoubtInfo = await createBatchDoubtCommentApi(paramDetails);
+  return batchDoubtInfo?.data;
 }
 
 export async function getSubjectOfBatch(paramDetails: any) {

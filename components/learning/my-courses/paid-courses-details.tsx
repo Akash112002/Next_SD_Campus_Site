@@ -20,6 +20,7 @@ import {
   getQuizzDetailsByBatchId,
   getBatchCommunities,
   getAnnouncementsByBatch,
+  createBatchDoubtComment,
 } from "@/actions/home";
 import { Select } from "@/components/ui/select";
 
@@ -66,6 +67,16 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     loading: loadingAnnouncements,
   } = useFetch(getAnnouncementsByBatch);
 
+  const {
+    data: dataCreated,
+    fn: fnCreateDoubts,
+    loading: creatingDoubt,
+  } = useFetch(createBatchDoubtComment);
+
+  const [comment, setComment] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [selectedDoubtId, setSelectedDoubtId] = useState<string | null>(null);
+
   useEffect(() => {
     const fetchAll = async () => {
       try {
@@ -79,7 +90,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
         console.error("Failed to fetch batch details", err);
       }
     };
-  
+
     fetchAll();
   }, [batchSlug]);
 
@@ -87,29 +98,46 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     const fetchAll = async () => {
       try {
         const promises = [];
-  
+
         if (lectureDetails?.batchId) {
           const batchParamDetails = {
             batchId: lectureDetails.batchId,
             page: 1,
             pageSize: 10,
           };
-  
+
           promises.push(fetchBatchDoubts(batchParamDetails));
           promises.push(fetchQuizDetails(batchParamDetails));
           promises.push(fetchBatchCommunities(batchParamDetails));
         }
-  
+
         await Promise.all(promises);
       } catch (err) {
         console.error("Failed to fetch batch details", err);
       }
     };
-  
+
     fetchAll();
   }, [lectureDetails]);
-  
-  
+
+  useEffect(() => {
+    if (dataCreated) {
+      console.log(dataCreated, "docubt creation response");
+
+    }
+  }, [dataCreated]);
+
+
+  const handleSubmitComment = async () => {
+    console.log(selectedDoubtId,comment,"test frm data");
+    if (!selectedDoubtId || !comment.trim()) return;
+
+    await fnCreateDoubts({
+      batchDoubtId: selectedDoubtId,
+      msg:comment,
+    });
+  };
+
   console.log(lectureDetails, "lectureDetails");
   console.log(subjectDetails, "subjectDetails");
   console.log(batchDoubts, "batchDoubts");
@@ -143,11 +171,10 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${
-              activeTab === tab
-                ? "bg-orange-600 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
+            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${activeTab === tab
+              ? "bg-orange-600 text-white"
+              : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
           >
             {tab}
           </button>
@@ -375,7 +402,11 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                           </span>
                           <span
                             className="flex items-center gap-1 cursor-pointer"
-                            onClick={() => setShowCommentPopup(true)}
+                            onClick={() => {
+                              // console.log("doubtId ",doubt._id,doubt);
+                              setSelectedDoubtId(doubt.id);
+                              setShowCommentPopup(true);
+                            }}
                           >
                             💬 <span>Comment</span>
                           </span>
@@ -416,13 +447,9 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           {showCommentPopup && (
             <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-[1000]">
               <div className="bg-white w-full max-w-md p-6 rounded-xl relative">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">
-                  Comments
-                </h2>
+                <h2 className="text-xl font-bold text-gray-800 mb-4">Comments</h2>
                 <hr className="mb-4" />
-                <p className="text-gray-500 mb-4 text-center">
-                  No comment, be the first one to comment
-                </p>
+                <p className="text-gray-500 mb-4 text-center">No comment, be the first one to comment</p>
                 <div className="flex items-center gap-2 border-t pt-3">
                   <Avatar className="h-10 w-10">
                     <AvatarImage src="/avatar-user.png" />
@@ -430,10 +457,19 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                   </Avatar>
                   <input
                     type="text"
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
                     className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none"
                     placeholder="Add a comment..."
                   />
-                  <button className="text-orange-500 text-xl">📩</button>
+                  <button
+                    className="text-orange-500 text-xl"
+                    onClick={handleSubmitComment}
+                    // disabled={creatingDoubt ? false : true}
+                  >
+                    📩
+                  </button>
+
                 </div>
                 <button
                   className="absolute top-2 right-3 text-gray-400 hover:text-gray-600 text-2xl"
@@ -444,7 +480,6 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
               </div>
             </div>
           )}
-
           {/* Ask a Doubt Popup */}
           {showAskPopup && (
             <div className="fixed inset-0 z-[999] bg-black bg-opacity-50 flex justify-center items-center">
@@ -559,11 +594,10 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     </div>
 
                     <Button
-                      className={`w-full mt-2  cursor-pointer ${
-                        quiz.is_attempted
-                          ? "bg-green-500 hover:bg-green-600"
-                          : "bg-orange-500 hover:bg-amber-600"
-                      } text-white transition`}
+                      className={`w-full mt-2  cursor-pointer ${quiz.is_attempted
+                        ? "bg-green-500 hover:bg-green-600"
+                        : "bg-orange-500 hover:bg-amber-600"
+                        } text-white transition`}
                     >
                       {quiz.is_attempted ? "View Quiz" : "Start Quiz"}
                     </Button>
