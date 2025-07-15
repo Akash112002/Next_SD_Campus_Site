@@ -128,6 +128,18 @@ export const getAllTestimonalApi = async () => {
   }
 };
 
+export const createBatchDoubtCommentApi = async (commentData: any) => {
+  try {
+    const response = await axiosInstance.post("user/createBatchDoubtComment", commentData);
+    return response.data;
+  } catch (error) {
+    console.log("Error creating batch doubt comment:", error);
+    throw error;
+  }
+};
+
+
+
 export const signupApi = async (userDetails: any) => {
   try {
     const response = await axiosInstance.post(
@@ -197,6 +209,18 @@ export const getBatchPlanApi = async (paramDetails: any) => {
     return response.data;
   } catch (error) {
     console.log("Error getting batch plan");
+    throw error;
+  }
+};
+
+export const getDoubtApi = async (paramDetails: any) => {
+  try {
+    const response = await axiosInstance.get(
+      `user/getDoubt?batchDoubtId=${paramDetails?.batchDoubtId}`
+    );
+    return response.data;
+  } catch (error) {
+    console.log("No comment yet :", error);
     throw error;
   }
 };
