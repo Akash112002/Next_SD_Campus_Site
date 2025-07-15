@@ -4,7 +4,7 @@ import { getItem } from "./storage";
 // console.log(process.env.NEXT_PUBLIC_API_BASE, "tesst env read var");
 // Create an Axios instance
 const axiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL, // Set your API base URL from environment variables
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "https://backend-prod.sdcampus.com/api/v1", // Set your API base URL from environment variables
   headers: {
     "Content-Type": "application/json",
   },
