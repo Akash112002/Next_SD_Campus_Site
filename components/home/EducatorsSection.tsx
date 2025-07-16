@@ -7,7 +7,7 @@ import { Play, BadgeCheck } from "lucide-react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import headingUnderline from "@/assets/images/home/heading-underline.png";
-
+import VideoPlayer from "../learning/lecture/VideoPlayer";
 // Swiper Imports
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
@@ -117,13 +117,17 @@ const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => vo
           autoPlay
           className="w-full h-full rounded-2xl"
         /> */}
-        <iframe
+        {/* VideoPlayer */}
+        <VideoPlayer
+              url={videoUrl}
+            />
+        {/* <iframe
               src={videoUrl.replace("watch?v=", "embed/")}
               title={"Demo Video"}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               className="w-full h-full rounded-md"
-            ></iframe>
+            ></iframe> */}
       </div>
     </div>
   );
