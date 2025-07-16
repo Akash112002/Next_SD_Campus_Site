@@ -12,8 +12,9 @@ import {
   FaCompress,
   FaRegWindowRestore,
 } from 'react-icons/fa';
+import { tr } from 'zod/v4/locales';
 
-export default function YouTubePlayer({ url }: { url: string }) {
+export default function VideoPlayer({ url }: { url: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<any>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -25,7 +26,7 @@ export default function YouTubePlayer({ url }: { url: string }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [qualityLevels, setQualityLevels] = useState<string[]>([]);
-  const [currentQuality, setCurrentQuality] = useState<string | null>(null);
+  const [currentQuality, setCurrentQuality] = useState<string | null>('auto');
   const [showControls, setShowControls] = useState(false);
   const [isMini, setIsMini] = useState(false);
   const hideTimer = useRef<NodeJS.Timeout | null>(null);
@@ -62,7 +63,15 @@ export default function YouTubePlayer({ url }: { url: string }) {
     player.setVolume(volume);
     const levels = player.getAvailableQualityLevels();
     setQualityLevels(levels);
-    setCurrentQuality(levels.includes('auto') ? 'auto' : levels[0]);
+    if (levels.includes('auto')) {
+      setCurrentQuality('auto');
+    } else {
+      setCurrentQuality(levels[0]);
+    }
+
+    // player.playVideo(true);
+    player.setLoop(true);
+    setIsPlaying(true);
 
     const update = () => {
       const time = player.getCurrentTime();
@@ -120,7 +129,9 @@ export default function YouTubePlayer({ url }: { url: string }) {
   const handleQualityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const q = e.target.value;
     setCurrentQuality(q);
-    playerRef.current.setPlaybackQuality(q);
+    if (q !== 'auto') {
+      playerRef.current.setPlaybackQuality(q);
+    }
   };
 
   const handleFullscreen = () => {
@@ -142,7 +153,8 @@ export default function YouTubePlayer({ url }: { url: string }) {
     hideTimer.current = setTimeout(() => setShowControls(false), 3000);
   };
 
-  const handleContainerClick = () => {
+  const handleContainerClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).tagName === 'BUTTON' || (e.target as HTMLElement).closest('button') || (e.target as HTMLElement).tagName === 'SELECT') return;
     setShowControls(true);
     resetControlsTimer();
   };
@@ -205,13 +217,13 @@ export default function YouTubePlayer({ url }: { url: string }) {
 
       {!isPlaying && (
         <div className="absolute inset-0 z-30 flex items-center justify-center gap-6">
-          <button onClick={handleRewind} className="bg-black/60 p-3 rounded-full text-white">
+          <button onClick={(e) => { e.stopPropagation(); handleRewind(); }} className="bg-black/60 p-3 rounded-full text-white">
             <FaBackward size={24} />
           </button>
-          <button onClick={handlePlayPause} className="bg-black/60 p-4 rounded-full text-white">
+          <button onClick={(e) => { e.stopPropagation(); handlePlayPause(); }} className="bg-black/60 p-4 rounded-full text-white">
             <FaPlay size={28} />
           </button>
-          <button onClick={handleForward} className="bg-black/60 p-3 rounded-full text-white">
+          <button onClick={(e) => { e.stopPropagation(); handleForward(); }} className="bg-black/60 p-3 rounded-full text-white">
             <FaForward size={24} />
           </button>
         </div>
@@ -223,8 +235,7 @@ export default function YouTubePlayer({ url }: { url: string }) {
 
       <div
         className={`absolute bottom-0 left-0 right-0 z-20 bg-black/70 backdrop-blur-md transition-opacity duration-300
-          ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'} px-2 py-2 text-xs sm:text-sm`
-        }
+          ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'} px-2 py-2 text-xs sm:text-sm`}
       >
         <div className="flex items-center gap-2 text-white" onClick={handleProgressClick}>
           <span>{formatTime(currentTime)}</span>
@@ -250,7 +261,7 @@ export default function YouTubePlayer({ url }: { url: string }) {
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <FaVolumeUp />
+            <FaVolumeUp className="text-xs sm:text-base" />
             <input
               type="range"
               min={0}
@@ -264,14 +275,14 @@ export default function YouTubePlayer({ url }: { url: string }) {
           <select
             value={currentQuality || ''}
             onChange={(e) => { e.stopPropagation(); handleQualityChange(e); }}
-            className="bg-black border border-white text-white px-2 py-1 rounded cursor-pointer"
+            className="bg-black border border-white text-white px-2 py-1 rounded text-xs sm:text-sm cursor-pointer"
           >
             {qualityLevels.map((q) => (
               <option key={q} value={q}>{q}</option>
             ))}
           </select>
 
-          <button onClick={(e) => { e.stopPropagation(); handleFullscreen(); }} className="text-white cursor-pointer">
+          <button onClick={(e) => { e.stopPropagation(); handleFullscreen(); }} className="text-white text-xs sm:text-base cursor-pointer">
             {isFullscreen ? <FaCompress /> : <FaExpand />}
           </button>
         </div>
