@@ -42,7 +42,7 @@ export default function VideoPlayer({ url }: { url: string }) {
       controls: 0,
       modestbranding: 1,
       rel: 0,
-      fs: 0,
+      fs: 1,
       disablekb: 1,
       iv_load_policy: 3,
     },
@@ -58,8 +58,37 @@ export default function VideoPlayer({ url }: { url: string }) {
     const player = event.target;
     playerRef.current = player;
     iframeRef.current = player.getIframe();
-
-    setDuration(player.getDuration());
+  
+    const tryAutoplay = () => {
+      const promise = player.playVideo();
+      if (promise && typeof promise.then === 'function') {
+        promise
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            // If autoplay fails (especially on mobile), wait for user interaction
+            setIsPlaying(false);
+          });
+      } else {
+        // fallback (older browsers)
+        player.playVideo();
+        setIsPlaying(true);
+      }
+    };
+  
+    // Retry until duration is available
+    const checkDuration = () => {
+      const dur = player.getDuration();
+      if (dur > 0) {
+        setDuration(dur);
+      } else {
+        setTimeout(checkDuration, 100);
+      }
+    };
+  
+    checkDuration();
+  
     player.setVolume(volume);
     const levels = player.getAvailableQualityLevels();
     setQualityLevels(levels);
@@ -68,11 +97,9 @@ export default function VideoPlayer({ url }: { url: string }) {
     } else {
       setCurrentQuality(levels[0]);
     }
-
-    // player.playVideo(true);
-    player.setLoop(true);
-    setIsPlaying(true);
-
+  
+    tryAutoplay(); // <-- initiate autoplay on all devices
+  
     const update = () => {
       const time = player.getCurrentTime();
       const dur = player.getDuration();
@@ -81,7 +108,7 @@ export default function VideoPlayer({ url }: { url: string }) {
       requestAnimationFrame(update);
     };
     update();
-  };
+  };  
 
   const handlePlayPause = () => {
     const state = playerRef.current?.getPlayerState();
@@ -137,13 +164,15 @@ export default function VideoPlayer({ url }: { url: string }) {
   const handleFullscreen = () => {
     const container = containerRef.current;
     if (!container) return;
-
-    if (!document.fullscreenElement) {
-      container.requestFullscreen();
-      setIsFullscreen(true);
-    } else {
+  
+    if (document.fullscreenElement) {
       document.exitFullscreen();
       setIsFullscreen(false);
+    } else {
+      container.requestFullscreen().catch((err) => {
+        console.error('Fullscreen request failed:', err);
+      });
+      setIsFullscreen(true);
     }
   };
 
@@ -213,6 +242,7 @@ export default function VideoPlayer({ url }: { url: string }) {
         opts={opts}
         onReady={onReady}
         className="w-full h-full pointer-events-none"
+        iframeClassName="w-full h-full"
       />
 
       {!isPlaying && (
@@ -229,9 +259,9 @@ export default function VideoPlayer({ url }: { url: string }) {
         </div>
       )}
 
-      <div className="absolute top-2 left-2 z-30 bg-black/60 px-2 py-1 rounded text-xs text-white">
+      {/* <div className="absolute top-2 left-2 z-30 bg-black/60 px-2 py-1 rounded text-xs text-white">
         {formatTime(currentTime)} / {formatTime(duration)}
-      </div>
+      </div> */}
 
       <div
         className={`absolute bottom-0 left-0 right-0 z-20 bg-black/70 backdrop-blur-md transition-opacity duration-300
@@ -282,7 +312,13 @@ export default function VideoPlayer({ url }: { url: string }) {
             ))}
           </select>
 
-          <button onClick={(e) => { e.stopPropagation(); handleFullscreen(); }} className="text-white text-xs sm:text-base cursor-pointer">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleFullscreen();
+            }}
+            className="text-white text-xs sm:text-base cursor-pointer z-50"
+          >
             {isFullscreen ? <FaCompress /> : <FaExpand />}
           </button>
         </div>
