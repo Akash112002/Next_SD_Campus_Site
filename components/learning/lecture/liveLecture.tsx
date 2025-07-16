@@ -6,7 +6,7 @@ import { liveLectureAPI } from "@/api/subjectDetails";
 import { useSearchParams } from "next/navigation";
 import useFetch from "@/hooks/use-fetch";
 import ReactPlayer from "react-player";
-import LiveVideo from "./VideoPlayer";
+import YouTubePlayer from "./VideoPlayer";
 import { YouTubeEmbed } from "@/components/ui/youtube-embed";
 import { getYouTubeId } from "@/lib/youtube";
 export default function LiveLecture({ params }: { params: any }) {
@@ -55,7 +55,7 @@ export default function LiveLecture({ params }: { params: any }) {
         {/* Video Player */}
         {lecturesData?.data?.link && (
           <div className="w-full lg:w-2/3 rounded-md shadow-md aspect-video">
-            <LiveVideo
+            <YouTubePlayer
               url={lecturesData.data.link}
             />
             {/* <YouTubeEmbed

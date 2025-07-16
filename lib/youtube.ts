@@ -27,3 +27,28 @@ export function getYouTubeId(url: string | null): string | null {
     return null;
   }
 }
+
+export function getYouTubeVideoId(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+
+    // Handle /embed/:id
+    if (parsed.pathname.startsWith('/embed/')) {
+      return parsed.pathname.split('/embed/')[1];
+    }
+
+    // Handle youtu.be/:id
+    if (parsed.hostname === 'youtu.be') {
+      return parsed.pathname.slice(1);
+    }
+
+    // Handle watch?v=ID
+    if (parsed.searchParams.has('v')) {
+      return parsed.searchParams.get('v');
+    }
+
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
