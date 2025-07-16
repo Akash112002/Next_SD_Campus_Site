@@ -110,7 +110,8 @@ export default function LiveLecture({ params }: { params: any }) {
 
       {/* Tabs */}
       <div className="mt-8">
-        <div className="flex gap-6 border-b pb-2">
+        {/* Responsive Tabs: scrollable on mobile, inline on desktop */}
+        <div className="flex gap-2 sm:gap-6 border-b pb-2 overflow-x-auto scrollbar-hide -mx-2 px-2 sm:mx-0 sm:px-0">
           {[
             {
               key: "info",
@@ -136,11 +137,12 @@ export default function LiveLecture({ params }: { params: any }) {
             <button
               key={key}
               onClick={() => setActiveTab(key as any)}
-              className={`flex items-center gap-1 px-4 py-2 rounded-t-md text-sm font-medium transition-all ${
+              className={`flex items-center gap-1 px-3 sm:px-4 py-2 rounded-t-md text-sm font-medium transition-all whitespace-nowrap ${
                 activeTab === key
                   ? "bg-orange-600 text-white"
                   : "text-gray-700 hover:text-orange-600"
               }`}
+              style={{ minWidth: 90 }}
             >
               {icon}
               {label}

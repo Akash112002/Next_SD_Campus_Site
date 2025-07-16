@@ -138,8 +138,6 @@ export const createBatchDoubtCommentApi = async (commentData: any) => {
   }
 };
 
-
-
 export const signupApi = async (userDetails: any) => {
   try {
     const response = await axiosInstance.post(
