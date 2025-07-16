@@ -29,6 +29,8 @@ const HomeClient = () => {
     fn: fetchTodayClasses,
   } = useFetch(getTodayClasses);
 
+  console.log("Today Classes:", todayClasses);
+
   const {
     loading: loadingBanner,
     data: bannerData,
@@ -49,7 +51,8 @@ const HomeClient = () => {
   }, []);
 
   async function getTodayClasses() {
-    await fetchTodayClasses();
+    const res = await fetchTodayClasses({});
+    console.log("Today Classes API response:", res);
   }
 
   async function getBatchClasses() {
@@ -84,17 +87,22 @@ const HomeClient = () => {
                 <ul className="space-y-3">
                   {todayClasses.map((cls: any, idx: number) => (
                     <li
-                      key={idx}
-                      className="border rounded-lg p-3 flex flex-col md:flex-row md:items-center gap-2 bg-gray-50"
+                      key={cls._id || idx}
+                      className="border rounded-lg p-3 flex flex-col md:flex-row md:items-center justify-between gap-2 bg-gray-50"
                     >
-                      <span className="font-semibold text-lg text-orange-600">
-                        {cls?.title ?? ""}
-                      </span>
-                      <span className="text-gray-700 text-sm">{cls?.time}</span>
-                      <span className="text-gray-500 text-xs">
-                        {cls?.teacher}
-                      </span>
+                      <div>
+                        <p className="font-semibold text-lg text-orange-600">
+                          {cls?.msg ?? "No message"}
+                        </p>
+                        <p className="text-sm text-gray-600">
+                          Status:{" "}
+                          <span className={cls?.status ? "text-green-600" : "text-red-600"}>
+                            {cls?.status ? "Active" : "Inactive"}
+                          </span>
+                        </p>
+                      </div>
                     </li>
+
                   ))}
                 </ul>
               ) : (
@@ -126,64 +134,63 @@ const HomeClient = () => {
           </div>
           {batchDetails ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {batchDetails?.batches.map((batch: any, index: number) => (
-                <div
-                  key={index}
-                  className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 "
-                >
-                  {(batch?.language === "en" && (
-                    // <div className="absolute top-2 right-2">
-                    <span className="bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-                      English
-                    </span>
-                    // </div>
-                  )) || (
-                    // <div className="absolute top-2 right-2">
-                    <span className="bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-                      Hinglish
-                    </span>
-                    // </div>
-                  )}
-                  <img
-                    src={batch?.banner ?? ""}
-                    alt="Batch"
-                    className="w-full rounded-t-[12px]"
-                  />
-                  <hr className="mb-3" />
-                  <h4 className="text-gray-500 flex justify-center font-bold ">
-                    {batch?.batchName}-{batch?.batchId}
-                  </h4>
+              {batchDetails?.batches.map((batch: any, index: number) => {
+                // Find the matched category for this batch if needed
+                let matchedCategory = null;
+                if (batchDetails?.categories && Array.isArray(batchDetails.categories)) {
+                  matchedCategory = batchDetails.categories.find((cat: any) =>
+                    cat?.slug && batch?.categorySlug && cat.slug === batch.categorySlug
+                  );
+                }
+                // fallback: if not found, use first category or empty string
+                if (!matchedCategory && batchDetails?.categories && batchDetails.categories.length > 0) {
+                  matchedCategory = batchDetails.categories[0];
+                }
+                return (
+                  <div
+                    key={index}
+                    className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 "
+                  >
+                    {(batch?.language === "en" && (
+                      <span className="bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+                        English
+                      </span>
+                    )) || (
+                        <span className="bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
+                          Hinglish
+                        </span>
+                      )}
+                    <img
+                      src={batch?.banner ?? ""}
+                      alt="Batch"
+                      className="w-full rounded-t-[12px]"
+                    />
+                    <hr className="mb-3" />
+                    <h4 className="text-gray-500 flex justify-center font-bold ">
+                      {batch?.batchName}-{batch?.batchId}
+                    </h4>
 
-                  <div className="flex justify-between gap-2">
-                    <Link
-                      className="w-full"
-                      href={`/`}
-                      // href={
-                      // 	params?.subcatslug
-                      // 		? `${batch.batchSlug}`
-                      // 		: `${matchedCategory.slug}/${batch.batchSlug}`
-                      // }
-                    >
-                      <button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
-                        Explore
-                      </button>
-                    </Link>
-                    <Link
-                      className="w-full"
-                      href={`/`}
-                      // href={
-                      // 	params?.subcatslug
-                      // 		? `${batch.batchSlug}`
-                      // 		: `${matchedCategory.slug}/${batch.batchSlug}`
-                      // }
-                    >
-                      <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
-                        Buy Now
-                      </button>
-                    </Link>
+                    <div className="flex justify-between gap-2">
+                      <Link
+                        className="w-full"
+                        href={`/ (website )/${matchedCategory?.slug || ''}/${batch.batchSlug}`.replace(/\s+/g, '')}
+                      >
+                        <button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
+                          Explore
+                        </button>
+                      </Link>
+                      <Link
+                        className="w-full"
+                        href={`/ (website )/${matchedCategory?.slug || ''}/${batch.batchSlug}`.replace(/\s+/g, '')}
+                      >
+                        <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
+                          Buy Now
+                        </button>
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <div className="text-gray-500 p-5">

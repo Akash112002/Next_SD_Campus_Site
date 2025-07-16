@@ -369,7 +369,7 @@ export const getLectureByIdApi = async (paramDetails: any) => {
 export const getTodayClassesApi = async () => {
   try {
     const response = await axiosInstance.get("adminPanel/getTodayClasses");
-    return response.data;
+    return response.data.data;
   } catch (error) {
     console.log("Error getting today classes :", error);
     throw error;

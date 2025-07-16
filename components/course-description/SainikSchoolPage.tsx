@@ -201,15 +201,23 @@ export default function SainikSchoolPage({
 
         </div>
       </div>
-      <MobilePopup isOpen={showModal} onClose={() => setShowModal(false)} />
-      <ValidityMonths isOpen={showModal} onClose={() => setShowModal(false)} />
-      <Enroll
-        isOpen={showEnroll}
-        onClose={() => setShowEnroll(false)}
-        batchDetails={batchDetails}
-        selectedValidity={selectedValidity}
-        selectedTab={selectedTab}
-      />
+      {/* Only show login/signin popups if user is NOT logged in */}
+      {typeof window !== 'undefined' && !localStorage.getItem("authToken") && (
+        <>
+          <MobilePopup isOpen={showModal} onClose={() => setShowModal(false)} />
+          <ValidityMonths isOpen={showModal} onClose={() => setShowModal(false)} />
+        </>
+      )}
+      {/* Only show Enroll popup if user IS logged in */}
+      {typeof window !== 'undefined' && localStorage.getItem("authToken") && (
+        <Enroll
+          isOpen={showEnroll}
+          onClose={() => setShowEnroll(false)}
+          batchDetails={batchDetails}
+          selectedValidity={selectedValidity}
+          selectedTab={selectedTab}
+        />
+      )}
     </div>
   );
 }

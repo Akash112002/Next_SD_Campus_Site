@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
-import { initiateCoursePayment } from "@/actions/home";
+import { initiateCoursePayment, veryCoupon } from "@/actions/home";
 import { Label } from "../ui/label";
 import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
@@ -21,6 +21,9 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
   const [withBook, setWithBook] = useState(false);
   const [showCouponInput, setShowCouponInput] = useState(false);
   const [couponCode, setCouponCode] = useState("");
+  const [couponError, setCouponError] = useState("");
+  const [couponSuccess, setCouponSuccess] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
   if (!isOpen) {
     return <></>;
   }
@@ -42,7 +45,7 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
     const totalAmountOfInstallment = localStorage.getItem("totalAmountOfInstallment");
     const CouponId = localStorage.getItem("CouponId");
     let dataForGenerate = {
-      batchId: course?.id,
+      linkwith: course?.id,
       amount: amount.toFixed(2),
       coins: 0,
       isEmi: from !== "emi" ? false : true,
@@ -151,14 +154,13 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
 
                   {/* Coupon Input */}
                   <div className="flex items-center border rounded px-2 py-1 justify-between min-h-[40px] w-full">
-                    <span className="text-gray-500 w-full">Have Coupon code?</span>
                     {!showCouponInput ? (
                       <button
-                        className="text-orange-600 hover:underline text-sm cursor-pointer"
+                        className="text-gray-500 w-full text-left hover:underline focus:outline-none"
                         type="button"
                         onClick={() => setShowCouponInput(true)}
                       >
-                        Apply
+                        Have Coupon code?
                       </button>
                     ) : (
                       <div className="flex items-center gap-2 w-full ml-2">
@@ -169,23 +171,52 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                           onChange={(e) => setCouponCode(e.target.value)}
                         />
                         <Button
-                          className="text-orange-600 hover:underline text-sm cursor-pointer"
+                          className="text-orange-200 hover:underline text-sm cursor-pointer"
                           type="button"
-                          onClick={() => setShowCouponInput(true)}
+                          onClick={async () => {
+                            setCouponError("");
+                            setCouponSuccess("");
+                            if (!couponCode.trim()) {
+                              setCouponError("Please enter a coupon code.");
+                              return;
+                            }
+                            try {
+                              const res = await veryCoupon({ couponCode, link: 'batch', linkWith: batchDetails?.id });
+                              if (res?.success && res?.data) {
+                                // Calculate discount based on coupon type
+                                let discountAmount = 0;
+                                const basePrice = selectedValidity?.salePrice || 0;
+                                if (res.data.type === 'percentage') {
+                                  // e.g. 20% off
+                                  discountAmount = Math.round((basePrice * (res.data.value || 0)) / 100);
+                                } else if (res.data.type === 'flat') {
+                                  // e.g. ₹500 off
+                                  discountAmount = Math.round(res.data.value || 0);
+                                } else if (typeof res.data.discountAmount === 'number') {
+                                  // fallback to API-provided discountAmount
+                                  discountAmount = Math.round(res.data.discountAmount);
+                                }
+                                setAppliedCoupon({ ...res.data, discountAmount });
+                                setCouponSuccess(
+                                  `Coupon applied! Discount: ₹${discountAmount}${res.data.type === 'percentage' ? ` (${res.data.value}% OFF)` : ''}`
+                                );
+                                setCouponError("");
+                                localStorage.setItem("CouponId", res.data.id || res.data.couponId || "");
+                              } else {
+                                setCouponError(res?.message || "Invalid coupon code.");
+                                setCouponSuccess("");
+                              }
+                            } catch (err) {
+                              setCouponError("Invalid or expired coupon code.");
+                              setCouponSuccess("");
+                            }
+                          }}
                         >
                           Apply
                         </Button>
-                        <Button
-                          type="button"
-                          className="text-gray-400 hover:text-red-500 cursor-pointer"
-                          onClick={() => {
-                            setShowCouponInput(false);
-                            setCouponCode("");
-                          }}
-                          aria-label="Cancel coupon"
-                        >
-                          <X size={18} />
-                        </Button>
+                        {/* Coupon feedback */}
+                        {couponError && <div className="text-red-500 text-xs mt-1">{couponError}</div>}
+                        {couponSuccess && <div className="text-green-600 text-xs mt-1">{couponSuccess}</div>}
                       </div>
                     )}
                   </div>
@@ -210,10 +241,16 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                     <span>Payable Amount</span>
                     <span>
                       ₹
-                      {Math.round(
-                        (selectedValidity?.salePrice || 0) +
-                        (withBook ? withBookPrice : 0)
-                      )}
+                      {(() => {
+                        let base = selectedValidity?.salePrice || 0;
+                        let discount = 0;
+                        if (appliedCoupon && appliedCoupon.discountAmount) {
+                          discount = appliedCoupon.discountAmount;
+                        }
+                        // Ensure discount does not exceed base
+                        base = Math.max(0, base - discount);
+                        return Math.round(base + (withBook ? withBookPrice : 0));
+                      })()}
                     </span>
                   </div>
                 </div>

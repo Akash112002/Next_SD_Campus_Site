@@ -43,7 +43,21 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
     }
   };
 
-  if (!isOpen) return null;
+
+  // Don't show popup if user is logged in (CSR/SSR safe)
+
+
+  // Prevent popup flash for logged-in users on refresh (SSR/CSR safe)
+  const [shouldRender, setShouldRender] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setIsLoggedIn(!!localStorage.getItem('authToken'));
+      setShouldRender(true);
+    }
+  }, [isOpen]);
+  if (!shouldRender) return null;
+  if (isLoggedIn || !isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center px-4">
