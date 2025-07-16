@@ -11,6 +11,7 @@ import {
   FaExpand,
   FaCompress,
   FaRegWindowRestore,
+  FaVolumeMute
 } from 'react-icons/fa';
 import { tr } from 'zod/v4/locales';
 
@@ -59,46 +60,16 @@ export default function VideoPlayer({ url }: { url: string }) {
     playerRef.current = player;
     iframeRef.current = player.getIframe();
   
-    const tryAutoplay = () => {
-      const promise = player.playVideo();
-      if (promise && typeof promise.then === 'function') {
-        promise
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch(() => {
-            // If autoplay fails (especially on mobile), wait for user interaction
-            setIsPlaying(false);
-          });
-      } else {
-        // fallback (older browsers)
-        player.playVideo();
-        setIsPlaying(true);
-      }
-    };
+    setDuration(player.getDuration());
   
-    // Retry until duration is available
-    const checkDuration = () => {
-      const dur = player.getDuration();
-      if (dur > 0) {
-        setDuration(dur);
-      } else {
-        setTimeout(checkDuration, 100);
-      }
-    };
+    // Force muted autoplay for mobile
+    player.mute(); // mute to allow autoplay
+    player.playVideo();
+    setIsPlaying(true);
   
-    checkDuration();
-  
-    player.setVolume(volume);
     const levels = player.getAvailableQualityLevels();
     setQualityLevels(levels);
-    if (levels.includes('auto')) {
-      setCurrentQuality('auto');
-    } else {
-      setCurrentQuality(levels[0]);
-    }
-  
-    tryAutoplay(); // <-- initiate autoplay on all devices
+    setCurrentQuality(levels.includes('auto') ? 'auto' : levels[0]);
   
     const update = () => {
       const time = player.getCurrentTime();
@@ -108,7 +79,18 @@ export default function VideoPlayer({ url }: { url: string }) {
       requestAnimationFrame(update);
     };
     update();
-  };  
+  };
+
+  const [isMuted, setIsMuted] = useState(true);
+
+  const toggleMute = () => {
+    if (isMuted) {
+      playerRef.current.unMute();
+    } else {
+      playerRef.current.mute();
+    }
+    setIsMuted(!isMuted);
+  };
 
   const handlePlayPause = () => {
     const state = playerRef.current?.getPlayerState();
@@ -291,7 +273,9 @@ export default function VideoPlayer({ url }: { url: string }) {
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <FaVolumeUp className="text-xs sm:text-base" />
+          <button onClick={(e) => { e.stopPropagation(); toggleMute(); }}>
+            {isMuted ? <FaVolumeMute /> : <FaVolumeUp />}
+          </button>
             <input
               type="range"
               min={0}
