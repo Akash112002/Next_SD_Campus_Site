@@ -5,7 +5,7 @@ import Header from "@/components/header";
 import { getCat } from "@/actions/home";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-
+import { ToastContainer } from 'react-toastify';
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -35,6 +35,7 @@ export default async function RootLayout({
           <Header />
           {children}
           {/* <Footer /> */}
+          <ToastContainer />
         </main>
       </body>
     </html>
