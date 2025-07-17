@@ -52,12 +52,31 @@ function QueryForm() {
   });
 
   const { loading, data, fn: fnSubmitQueryForm } = useFetch(createCta);
+  const [ctaMessage, setCtaMessage] = React.useState<string | null>(null);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    const Payload = { "fullName": values.username, "phoneNumber": values.mobileNumber, "msg": "rtyty",  "utm_campaign": "direct_search", "standard": "", "utm_source": "https://www.sdcampus.com/school-entrance-exams/jnv-exam-complete-live-foundation-batch-2025-27-two-year-program-for-class-6th", "utm_medium": "direct_search" }
-    await fnSubmitQueryForm(Payload);
-    
+    setCtaMessage(null);
+    const Payload = {
+      fullName: values.username,
+      phoneNumber: values.mobileNumber,
+      msg: "rtyty",
+      utm_campaign: "direct_search",
+      standard: "",
+      utm_source:
+        "https://www.sdcampus.com/school-entrance-exams/jnv-exam-complete-live-foundation-batch-2025-27-two-year-program-for-class-6th",
+      utm_medium: "direct_search",
+    };
+    try {
+      const res = await fnSubmitQueryForm(Payload);
+      // @ts-ignore
+      if (res && typeof res === 'object' && 'message' in res && typeof res.message === 'string' && res.message.toLowerCase().includes("already")) {
+        setCtaMessage("CTA already exists.");
+      } else {
+        setCtaMessage("We will get back to you.");
+      }
+    } catch (err) {
+      setCtaMessage("Something went wrong. Please try again.");
+    }
   }
 
   return (
@@ -131,9 +150,16 @@ function QueryForm() {
         <Button
           type="submit"
           className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-md transition cursor-pointer"
+          disabled={!!loading}
         >
-          BOOK A DEMO
+          {loading ? 'Booking...' : 'BOOK A DEMO'}
         </Button>
+
+        {ctaMessage && (
+          <div className="w-full text-center mt-2 text-base font-medium text-green-600 bg-green-50 border border-green-200 rounded p-2">
+            {ctaMessage}
+          </div>
+        )}
       </form>
     </Form>
   );
