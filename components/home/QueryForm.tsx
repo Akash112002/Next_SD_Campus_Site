@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { z } from "zod";
 import {
   Select,
@@ -20,7 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import useFetch from "@/hooks/use-fetch";
 import { createCta } from "@/actions/home";
-
+import { toast as Toast} from 'react-toastify';
 const formSchema = z.object({
   username: z.string().min(2, {
     message: "Username must be at least 2 characters.",
@@ -51,7 +51,7 @@ function QueryForm() {
     },
   });
 
-  const { loading, data, fn: fnSubmitQueryForm } = useFetch(createCta);
+  const { loading, data: queryFormResponse, fn: fnSubmitQueryForm } = useFetch(createCta);
   const [ctaMessage, setCtaMessage] = React.useState<string | null>(null);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
@@ -66,18 +66,17 @@ function QueryForm() {
         "https://www.sdcampus.com/school-entrance-exams/jnv-exam-complete-live-foundation-batch-2025-27-two-year-program-for-class-6th",
       utm_medium: "direct_search",
     };
-    try {
-      const res = await fnSubmitQueryForm(Payload);
-      // @ts-ignore
-      if (res && typeof res === 'object' && 'message' in res && typeof res.message === 'string' && res.message.toLowerCase().includes("already")) {
-        setCtaMessage("CTA already exists.");
-      } else {
-        setCtaMessage("We will get back to you.");
-      }
-    } catch (err) {
-      setCtaMessage("Something went wrong. Please try again.");
-    }
+    await fnSubmitQueryForm(Payload);
   }
+
+
+  useEffect(() => {
+    console.log(queryFormResponse);
+    if (queryFormResponse) {
+      Toast.dismiss();
+      Toast(queryFormResponse?.msg)
+    }
+  }, [queryFormResponse])
 
   return (
     <Form {...form}>

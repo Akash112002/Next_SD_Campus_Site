@@ -198,7 +198,8 @@ export async function getLectureById(paramDetails: any) {
 
 export async function getTodayClasses() {
   const todayClassesInfo = await getTodayClassesApi();
-  return todayClassesInfo?.data;
+  // console.log(todayClassesInfo, "Today Classes Info");
+  return todayClassesInfo;
 }
 
 export async function getMyCoursesByBatch(paramDetails: any) {
@@ -323,5 +324,5 @@ export async function updateIsReadNotification(paramDetails: any) {
 
 export async function createCta(paramDetails: any) {
   const createCtaInfo = await createCtaApi(paramDetails);
-  return createCtaInfo?.data;
+  return createCtaInfo;
 }

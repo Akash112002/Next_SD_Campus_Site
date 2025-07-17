@@ -5,7 +5,7 @@ import { Label } from "../ui/label";
 import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import { X } from "lucide-react";
-import {Button} from "../ui/button";
+import { Button } from "../ui/button";
 
 type Props = {
   isOpen: boolean;
@@ -16,7 +16,13 @@ type Props = {
   setSelectedValidity?: (validity: any) => void;
   selectedTab?: number | null;
 };
-const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, selectedValidity }) => {
+const Enroll: React.FC<Props> = ({
+  isOpen,
+  onClose,
+  children,
+  batchDetails,
+  selectedValidity,
+}) => {
   const withBookPrice = 1500; // Price for the book
   const [withBook, setWithBook] = useState(false);
   const [showCouponInput, setShowCouponInput] = useState(false);
@@ -42,7 +48,9 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
     const from = localStorage.getItem("from");
     const selectedPlan = localStorage.getItem("selectedPlan");
     const emiInstallment = localStorage.getItem("emiInstallment");
-    const totalAmountOfInstallment = localStorage.getItem("totalAmountOfInstallment");
+    const totalAmountOfInstallment = localStorage.getItem(
+      "totalAmountOfInstallment"
+    );
     const CouponId = localStorage.getItem("CouponId");
     let dataForGenerate = {
       linkwith: course?.id,
@@ -65,7 +73,6 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
         : selectedValidity?.validityId;
     }
 
-
     console.log("dataForGenerate", dataForGenerate);
     const res = await initiateCoursePayment(dataForGenerate);
     console.log("res", res);
@@ -85,12 +92,18 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
   };
 
   return (
-    <div className={`fixed inset-0 bg-black/50 flex justify-center items-center z-50 ${isOpen ? 'block' : 'hidden'}`}>
+    <div
+      className={`fixed inset-0 bg-black/50 flex justify-center items-center z-50 ${
+        isOpen ? "block" : "hidden"
+      }`}
+    >
       <div className="bg-white rounded-lg p-6 w-full max-w-3xl max-h-[90vh] overflow-y-auto sm:overflow-y-block">
         {/* Header */}
         <div className="flex justify-between items-center border-b pb-4">
           <h1 className="text-2xl font-bold">Checkout</h1>
-          <button className="text-xl font-semibold" onClick={onClose}>&times;</button>
+          <button className="text-xl font-semibold" onClick={onClose}>
+            &times;
+          </button>
         </div>
 
         {/* Spacer */}
@@ -124,14 +137,16 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                 </div>
               </div>
 
-              {/* Right Card */}  
+              {/* Right Card */}
               <div className="w-full md:w-1/2 border rounded-lg p-4 flex flex-col justify-between h-full">
                 <h2 className="text-lg font-semibold">Payment Summary</h2>
                 <hr className="my-2" />
                 <div className="text-sm space-y-2 flex-grow">
                   <div className="flex justify-between">
                     <span>Total Amount</span>
-                    <span>₹{Math.round(selectedValidity?.regularPrice || 0)}</span>
+                    <span>
+                      ₹{Math.round(selectedValidity?.regularPrice || 0)}
+                    </span>
                   </div>
                   <div className="flex justify-between text-green-600">
                     <span>Discount</span>
@@ -139,14 +154,14 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                       -₹
                       {Math.round(
                         (selectedValidity?.regularPrice || 0) -
-                        (selectedValidity?.salePrice || 0)
+                          (selectedValidity?.salePrice || 0)
                       )}{" "}
                       (
                       {Math.round(
                         (((selectedValidity?.regularPrice || 0) -
                           (selectedValidity?.salePrice || 0)) /
                           (selectedValidity?.regularPrice || 1)) *
-                        100
+                          100
                       )}
                       % OFF)
                     </span>
@@ -181,29 +196,48 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                               return;
                             }
                             try {
-                              const res = await veryCoupon({ couponCode, link: 'batch', linkWith: batchDetails?.id });
-                              if (res?.success && res?.data) {
+                              const couponData = await veryCoupon({
+                                couponCode,
+                                link: "batch",
+                                linkWith: batchDetails?.id,
+                              });
+                              // console.log(res,"test response");
+                              if (couponData) {
                                 // Calculate discount based on coupon type
                                 let discountAmount = 0;
-                                const basePrice = selectedValidity?.salePrice || 0;
-                                if (res.data.type === 'percentage') {
+                                const basePrice =
+                                  selectedValidity?.salePrice || 0;
+                                if (couponData.couponType === "percentage") {
                                   // e.g. 20% off
-                                  discountAmount = Math.round((basePrice * (res.data.value || 0)) / 100);
-                                } else if (res.data.type === 'flat') {
+                                  discountAmount = Math.round(
+                                    (basePrice *
+                                      (couponData.couponValue || 0)) /
+                                      100
+                                  );
+                                } else {
                                   // e.g. ₹500 off
-                                  discountAmount = Math.round(res.data.value || 0);
-                                } else if (typeof res.data.discountAmount === 'number') {
-                                  // fallback to API-provided discountAmount
-                                  discountAmount = Math.round(res.data.discountAmount);
+                                  discountAmount = Math.round(
+                                    couponData.couponValue || 0
+                                  );
                                 }
-                                setAppliedCoupon({ ...res.data, discountAmount });
+                                setAppliedCoupon({
+                                  ...couponData,
+                                  discountAmount,
+                                });
                                 setCouponSuccess(
-                                  `Coupon applied! Discount: ₹${discountAmount}${res.data.type === 'percentage' ? ` (${res.data.value}% OFF)` : ''}`
+                                  `Coupon applied! Discount: ₹${discountAmount}${
+                                    couponData.couponType === "percentage"
+                                      ? ` (${couponData.couponValue}% OFF)`
+                                      : ""
+                                  }`
                                 );
                                 setCouponError("");
-                                localStorage.setItem("CouponId", res.data.id || res.data.couponId || "");
+                                localStorage.setItem(
+                                  "CouponId",
+                                  couponData.id || couponData.couponId || ""
+                                );
                               } else {
-                                setCouponError(res?.message || "Invalid coupon code.");
+                                setCouponError("Invalid coupon code.");
                                 setCouponSuccess("");
                               }
                             } catch (err) {
@@ -215,11 +249,19 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                           Apply
                         </Button>
                         {/* Coupon feedback */}
-                        {couponError && <div className="text-red-500 text-xs mt-1">{couponError}</div>}
-                        {couponSuccess && <div className="text-green-600 text-xs mt-1">{couponSuccess}</div>}
                       </div>
                     )}
                   </div>
+                  {couponError && (
+                    <div className="text-red-500 text-xs mt-1">
+                      {couponError}
+                    </div>
+                  )}
+                  {couponSuccess && (
+                    <div className="text-green-600 text-xs mt-1">
+                      {couponSuccess}
+                    </div>
+                  )}
 
                   <hr />
                   <Label className="hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-[[aria-checked=true]]:border-blue-600 has-[[aria-checked=true]]:bg-blue-50 dark:has-[[aria-checked=true]]:border-blue-900 dark:has-[[aria-checked=true]]:bg-blue-950">
@@ -230,9 +272,12 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                       className="data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:data-[state=checked]:border-blue-700 dark:data-[state=checked]:bg-blue-700"
                     />
                     <div className="grid gap-1.5 font-normal">
-                      <p className="text-sm leading-none font-medium">With Book</p>
+                      <p className="text-sm leading-none font-medium">
+                        With Book
+                      </p>
                       <p className="text-muted-foreground text-sm">
-                        If you need book then check the checkbox (+₹{withBookPrice})
+                        If you need book then check the checkbox (+₹
+                        {withBookPrice})
                       </p>
                     </div>
                   </Label>
@@ -249,31 +294,29 @@ const Enroll: React.FC<Props> = ({ isOpen, onClose, children, batchDetails, sele
                         }
                         // Ensure discount does not exceed base
                         base = Math.max(0, base - discount);
-                        return Math.round(base + (withBook ? withBookPrice : 0));
+                        return Math.round(
+                          base + (withBook ? withBookPrice : 0)
+                        );
                       })()}
                     </span>
                   </div>
                 </div>
                 <div className="mt-6 text-center py-12">
-            <Button
-              onClick={makePayment}
-              className="bg-orange-600 text-white px-6 py-2 rounded-md text-lg font-medium hover:bg-orange-700 w-full md:w-auto"
-            >
-              MAKE PAYMENT
-            </Button>
-          </div>
-              
+                  <Button
+                    onClick={makePayment}
+                    className="bg-orange-600 text-white px-6 py-2 rounded-md text-lg font-medium hover:bg-orange-700 w-full md:w-auto"
+                  >
+                    MAKE PAYMENT
+                  </Button>
+                </div>
               </div>
             </div>
-
           </div>
 
           {/* MAKE PAYMENT button */}
-        
         </div>
       </div>
     </div>
-
   );
 };
 

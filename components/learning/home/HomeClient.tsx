@@ -29,7 +29,7 @@ const HomeClient = () => {
     fn: fetchTodayClasses,
   } = useFetch(getTodayClasses);
 
-  console.log("Today Classes:", todayClasses);
+  // console.log("Today Classes:", todayClasses);
 
   const {
     loading: loadingBanner,
@@ -45,14 +45,14 @@ const HomeClient = () => {
   // getAllBatchesDetailsApi
   // Fetch today's classes on mount
   useEffect(() => {
-    getTodayClasses();
+    todayClassesLoad();
     getBannerData();
     getBatchClasses();
   }, []);
 
-  async function getTodayClasses() {
-    const res = await fetchTodayClasses({});
-    console.log("Today Classes API response:", res);
+  async function todayClassesLoad() {
+    await fetchTodayClasses();
+    // console.log("Today Classes API response:", res);
   }
 
   async function getBatchClasses() {
@@ -64,6 +64,8 @@ const HomeClient = () => {
   async function getBannerData() {
     await fnGetBannerData();
   }
+
+  // console.log(todayClasses,"today classes");
   return (
     <section className="space-y-8">
       <section className="">
@@ -84,27 +86,61 @@ const HomeClient = () => {
               {todayLoading ? (
                 <div>Loading...</div>
               ) : todayClasses.length > 0 ? (
-                <ul className="space-y-3">
-                  {todayClasses.map((cls: any, idx: number) => (
-                    <li
-                      key={cls._id || idx}
-                      className="border rounded-lg p-3 flex flex-col md:flex-row md:items-center justify-between gap-2 bg-gray-50"
-                    >
-                      <div>
-                        <p className="font-semibold text-lg text-orange-600">
-                          {cls?.msg ?? "No message"}
-                        </p>
-                        <p className="text-sm text-gray-600">
-                          Status:{" "}
-                          <span className={cls?.status ? "text-green-600" : "text-red-600"}>
-                            {cls?.status ? "Active" : "Inactive"}
+                <div className="flex flex-wrap gap-6 justify-start">
+                  {todayClasses.map((cls: any, idx: number) => {
+                    // Calculate duration from starting_time and ending_time if not present
+                    let duration = cls?.duration;
+                    if (!duration && cls?.starting_time && cls?.ending_time) {
+                      // Example: "18:00 PM" to "18:45 PM" => 0h 45m
+                      const [startH, startM] = cls.starting_time.replace(' PM', '').split(':').map(Number);
+                      const [endH, endM] = cls.ending_time.replace(' PM', '').split(':').map(Number);
+                      let mins = (endH * 60 + endM) - (startH * 60 + startM);
+                      let hours = Math.floor(mins / 60);
+                      mins = mins % 60;
+                      duration = `${hours > 0 ? `${hours}h ` : ''}${mins}m`;
+                    }
+                    return (
+                      <div
+                        key={cls._id || idx}
+                        className="w-full sm:w-[250px] md:w-[250px] lg:w-[250px] border rounded-[16px] bg-white shadow p-3 flex flex-col items-center"
+                      >
+                        <div className="w-full flex justify-center mb-2">
+                          <img
+                            src={cls?.teacher?.profilePhoto || cls?.banner || '/default-class.png'}
+                            alt="Class Thumbnail"
+                            className="rounded-full w-[70px] h-[70px] object-cover border"
+                          />
+                        </div>
+                        <div className="flex justify-between w-full text-xs text-gray-500 mb-2">
+                          <span className="flex items-center gap-1">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/></svg>
+                            {duration || '0h 00m'}
                           </span>
-                        </p>
+                          <span className="flex items-center gap-1">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 2v2M8 2v2M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
+                            {cls?.starting_time || '00:00'}
+                          </span>
+                        </div>
+                        <div className="font-bold text-base text-gray-800 text-center mb-1">
+                          {cls?.lecture_title || ''}
+                        </div>
+                        <div className="text-xs text-gray-600 text-center mb-1">
+                          Subject: <span className="font-medium">{cls?.subject?.title || ''}</span>
+                        </div>
+                        <div className="text-xs text-gray-600 text-center mb-1">
+                          By: <span className="text-purple-600 font-medium">{cls?.teacher?.FullName || ''}</span>
+                        </div>
+                        <div className="flex justify-center mt-2">
+                          <a href={cls?.link || '#'} target="_blank" rel="noopener noreferrer">
+                            <button className="bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow">
+                              <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                          </a>
+                        </div>
                       </div>
-                    </li>
-
-                  ))}
-                </ul>
+                    );
+                  })}
+                </div>
               ) : (
                 <div className="text-gray-500">
                   No classes scheduled for today.
@@ -173,7 +209,7 @@ const HomeClient = () => {
                     <div className="flex justify-between gap-2">
                       <Link
                         className="w-full"
-                        href={`/ (website )/${matchedCategory?.slug || ''}/${batch.batchSlug}`.replace(/\s+/g, '')}
+                        href={`/${batch?.batchSlug || ''}/${batch?.category?.slug}`}
                       >
                         <button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
                           Explore
@@ -181,7 +217,7 @@ const HomeClient = () => {
                       </Link>
                       <Link
                         className="w-full"
-                        href={`/ (website )/${matchedCategory?.slug || ''}/${batch.batchSlug}`.replace(/\s+/g, '')}
+                        href={`/${batch?.batchSlug || ''}/${batch?.category?.batchSlug}`}
                       >
                         <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
                           Buy Now
