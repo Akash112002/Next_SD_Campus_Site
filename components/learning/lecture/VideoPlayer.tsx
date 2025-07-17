@@ -1,76 +1,141 @@
 'use client';
+
 import React, { useRef, useState, useEffect } from 'react';
 import YouTube from 'react-youtube';
 import { getYouTubeVideoId } from '@/lib/youtube';
 import {
   FaPlay,
   FaPause,
-  FaForward,
-  FaBackward,
   FaVolumeUp,
+  FaVolumeMute,
   FaExpand,
   FaCompress,
-  FaRegWindowRestore,
-  FaVolumeMute
+  FaForward,
+  FaBackward,
 } from 'react-icons/fa';
-import { tr } from 'zod/v4/locales';
+
+function formatTime(time: number): string {
+  const minutes = Math.floor(time / 60).toString().padStart(2, '0');
+  const seconds = Math.floor(time % 60).toString().padStart(2, '0');
+  return `${minutes}:${seconds}`;
+}
 
 export default function VideoPlayer({ url }: { url: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const playerRef = useRef<any>(null);
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
-
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [volume, setVolume] = useState(50);
-  const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [qualityLevels, setQualityLevels] = useState<string[]>([]);
-  const [currentQuality, setCurrentQuality] = useState<string | null>('auto');
-  const [showControls, setShowControls] = useState(false);
-  const [isMini, setIsMini] = useState(false);
-  const hideTimer = useRef<NodeJS.Timeout | null>(null);
 
   const videoId = getYouTubeVideoId(url);
   if (!videoId) return <p>Invalid YouTube URL</p>;
 
-  const opts = {
-    width: '100%',
-    height: '100%',
-    playerVars: {
-      autoplay: 1,
-      controls: 0,
-      modestbranding: 1,
-      rel: 0,
-      fs: 1,
-      disablekb: 1,
-      iv_load_policy: 3,
-    },
+  const playerRef = useRef<any>(null);
+  const iframeRef = useRef<any>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [showControls, setShowControls] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
+  const [qualityLevels, setQualityLevels] = useState<string[]>([]);
+  const [currentQuality, setCurrentQuality] = useState<string>('');
+  const [isMini, setIsMini] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        setIsMini(rect.bottom < 0);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      containerRef.current?.requestFullscreen();
+      setIsFullscreen(true);
+    } else {
+      document.exitFullscreen();
+      setIsFullscreen(false);
+    }
   };
 
-  const formatTime = (sec: number) => {
-    const m = Math.floor(sec / 60).toString().padStart(2, '0');
-    const s = Math.floor(sec % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
+  const handlePlayPause = () => {
+    if (!playerRef.current) return;
+    const player = playerRef.current;
+    if (isPlaying) {
+      player.pauseVideo();
+    } else {
+      player.playVideo();
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  const handleMuteToggle = () => {
+    const player = playerRef.current;
+    if (isMuted) {
+      player.unMute();
+    } else {
+      player.mute();
+    }
+    setIsMuted(!isMuted);
+  };
+
+  const handleForward = () => {
+    const player = playerRef.current;
+    const current = player.getCurrentTime();
+    player.seekTo(current + 10, true);
+  };
+
+  const handleRewind = () => {
+    const player = playerRef.current;
+    const current = player.getCurrentTime();
+    player.seekTo(current - 10, true);
+  };
+
+  const handleContainerClick = () => setShowControls(!showControls);
+
+  const resetControlsTimer = () => {
+    setShowControls(true);
+    clearTimeout((window as any).controlTimer);
+    (window as any).controlTimer = setTimeout(() => setShowControls(false), 3000);
+  };
+
+  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    if (!playerRef.current || !duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const newProgress = clickX / rect.width;
+    const newTime = newProgress * duration;
+    playerRef.current.seekTo(newTime, true);
+    setCurrentTime(newTime);
+    setProgress(newProgress * 100);
+  };
+
+  const handleProgressDrag = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    if (!isDragging || !playerRef.current || !duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dragX = e.clientX - rect.left;
+    const newProgress = Math.max(0, Math.min(1, dragX / rect.width));
+    const newTime = newProgress * duration;
+    playerRef.current.seekTo(newTime, true);
+    setCurrentTime(newTime);
+    setProgress(newProgress * 100);
   };
 
   const onReady = (event: any) => {
     const player = event.target;
     playerRef.current = player;
     iframeRef.current = player.getIframe();
-  
     setDuration(player.getDuration());
-  
-    // Force muted autoplay for mobile
-    player.mute(); // mute to allow autoplay
     player.playVideo();
     setIsPlaying(true);
-  
     const levels = player.getAvailableQualityLevels();
     setQualityLevels(levels);
     setCurrentQuality(levels.includes('auto') ? 'auto' : levels[0]);
-  
     const update = () => {
       const time = player.getCurrentTime();
       const dur = player.getDuration();
@@ -81,141 +146,36 @@ export default function VideoPlayer({ url }: { url: string }) {
     update();
   };
 
-  const [isMuted, setIsMuted] = useState(true);
-
-  const toggleMute = () => {
-    if (isMuted) {
-      playerRef.current.unMute();
-    } else {
-      playerRef.current.mute();
-    }
-    setIsMuted(!isMuted);
-  };
-
-  const handlePlayPause = () => {
-    const state = playerRef.current?.getPlayerState();
-    if (state === 1) {
-      playerRef.current.pauseVideo();
-      setIsPlaying(false);
-    } else {
-      playerRef.current.playVideo();
-      setIsPlaying(true);
+  const onStateChange = (event: any) => {
+    const state = event.data;
+    switch (state) {
+      case 1:
+        setHasStarted(true);
+        setIsPlaying(true);
+        break;
+      case 2:
+      case 0:
+        setIsPlaying(false);
+        break;
     }
   };
 
-  const handleForward = () => {
-    const time = playerRef.current.getCurrentTime();
-    playerRef.current.seekTo(time + 10);
+  const opts = {
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      modestbranding: 1,
+      rel: 0,
+      fs: 0,
+      showinfo: 0,
+    },
   };
-
-  const handleRewind = () => {
-    const time = playerRef.current.getCurrentTime();
-    playerRef.current.seekTo(Math.max(time - 10, 0));
-  };
-
-  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const vol = parseInt(e.target.value, 10);
-    setVolume(vol);
-    playerRef.current.setVolume(vol);
-  };
-
-  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const newProgress = (clickX / rect.width) * 100;
-    const newTime = (newProgress / 100) * duration;
-    playerRef.current.seekTo(newTime);
-    setProgress(newProgress);
-  };
-
-  const handleProgressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const percent = parseFloat(e.target.value);
-    const time = (duration * percent) / 100;
-    playerRef.current.seekTo(time);
-    setProgress(percent);
-  };
-
-  const handleQualityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const q = e.target.value;
-    setCurrentQuality(q);
-    if (q !== 'auto') {
-      playerRef.current.setPlaybackQuality(q);
-    }
-  };
-
-  const handleFullscreen = () => {
-    const container = containerRef.current;
-    if (!container) return;
-  
-    if (document.fullscreenElement) {
-      document.exitFullscreen();
-      setIsFullscreen(false);
-    } else {
-      container.requestFullscreen().catch((err) => {
-        console.error('Fullscreen request failed:', err);
-      });
-      setIsFullscreen(true);
-    }
-  };
-
-  const resetControlsTimer = () => {
-    setShowControls(true);
-    if (hideTimer.current) clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setShowControls(false), 3000);
-  };
-
-  const handleContainerClick = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).tagName === 'BUTTON' || (e.target as HTMLElement).closest('button') || (e.target as HTMLElement).tagName === 'SELECT') return;
-    setShowControls(true);
-    resetControlsTimer();
-  };
-
-  useEffect(() => {
-    const onFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
-    };
-    document.addEventListener('fullscreenchange', onFullscreenChange);
-
-    const onClickOutside = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as Node)) {
-        setShowControls(false);
-      }
-    };
-    document.addEventListener('click', onClickOutside);
-
-    const onScroll = () => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      setIsMini(rect.top < -200);
-    };
-    window.addEventListener('scroll', onScroll);
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      switch (e.key) {
-        case ' ': e.preventDefault(); handlePlayPause(); break;
-        case 'ArrowRight': handleForward(); break;
-        case 'ArrowLeft': handleRewind(); break;
-        case 'ArrowUp': setVolume(v => Math.min(v + 10, 100)); break;
-        case 'ArrowDown': setVolume(v => Math.max(v - 10, 0)); break;
-        case 'f': handleFullscreen(); break;
-      }
-    };
-    document.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.removeEventListener('fullscreenchange', onFullscreenChange);
-      document.removeEventListener('click', onClickOutside);
-      window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, []);
 
   return (
     <div
       ref={containerRef}
       className={`relative bg-black overflow-hidden rounded-xl shadow-md transition-all duration-500
-        ${isFullscreen ? 'fixed inset-0 z-50' : isMini ? 'fixed bottom-4 right-4 w-64 h-36 z-40' : 'w-full max-w-[768px] aspect-video mx-auto'}
-      `}
+        ${isFullscreen ? 'fixed inset-0 z-50' : isMini ? 'fixed bottom-4 right-4 w-64 h-36 z-40' : 'w-full max-w-[768px] aspect-video mx-auto'}`}
       onClick={handleContainerClick}
       onMouseMove={resetControlsTimer}
     >
@@ -223,17 +183,18 @@ export default function VideoPlayer({ url }: { url: string }) {
         videoId={videoId}
         opts={opts}
         onReady={onReady}
-        className="w-full h-full pointer-events-none"
-        iframeClassName="w-full h-full"
+        onStateChange={onStateChange}
+        className="absolute inset-0 z-10"
+        iframeClassName="w-full h-full pointer-events-none"
       />
 
-      {!isPlaying && (
+      {(showControls || !isPlaying) && hasStarted && (
         <div className="absolute inset-0 z-30 flex items-center justify-center gap-6">
           <button onClick={(e) => { e.stopPropagation(); handleRewind(); }} className="bg-black/60 p-3 rounded-full text-white">
             <FaBackward size={24} />
           </button>
           <button onClick={(e) => { e.stopPropagation(); handlePlayPause(); }} className="bg-black/60 p-4 rounded-full text-white">
-            <FaPlay size={28} />
+            {isPlaying ? <FaPause size={28} /> : <FaPlay size={28} />}
           </button>
           <button onClick={(e) => { e.stopPropagation(); handleForward(); }} className="bg-black/60 p-3 rounded-full text-white">
             <FaForward size={24} />
@@ -241,70 +202,53 @@ export default function VideoPlayer({ url }: { url: string }) {
         </div>
       )}
 
-      {/* <div className="absolute top-2 left-2 z-30 bg-black/60 px-2 py-1 rounded text-xs text-white">
-        {formatTime(currentTime)} / {formatTime(duration)}
-      </div> */}
-
       <div
-        className={`absolute bottom-0 left-0 right-0 z-20 bg-black/70 backdrop-blur-md transition-opacity duration-300
+        className={`absolute bottom-0 left-0 right-0 z-30 bg-black/70 backdrop-blur-md transition-opacity duration-300
           ${showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'} px-2 py-2 text-xs sm:text-sm`}
       >
-        <div className="flex items-center gap-2 text-white" onClick={handleProgressClick}>
-          <span>{formatTime(currentTime)}</span>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            step={0.1}
-            value={progress}
-            onChange={handleProgressChange}
-            className="w-full accent-red-500 h-1 sm:h-2 cursor-pointer"
-          />
-          <span>{formatTime(duration)}</span>
-        </div>
-
-        <div className="flex items-center justify-between mt-2 gap-2 sm:gap-4 text-white">
-          <div className="flex gap-3">
-            <button onClick={(e) => { e.stopPropagation(); handleRewind(); }} className="cursor-pointer"><FaBackward /></button>
-            <button onClick={(e) => { e.stopPropagation(); handlePlayPause(); }} className="cursor-pointer">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <button onClick={(e) => { e.stopPropagation(); handlePlayPause(); }} className="text-white">
               {isPlaying ? <FaPause /> : <FaPlay />}
             </button>
-            <button onClick={(e) => { e.stopPropagation(); handleForward(); }} className="cursor-pointer"><FaForward /></button>
+            <button onClick={(e) => { e.stopPropagation(); handleMuteToggle(); }} className="text-white">
+              {isMuted ? <FaVolumeMute /> : <FaVolumeUp />}
+            </button>
+            <span className="text-white">
+              {formatTime(currentTime)} / {formatTime(duration)}
+            </span>
           </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-          <button onClick={(e) => { e.stopPropagation(); toggleMute(); }}>
-            {isMuted ? <FaVolumeMute /> : <FaVolumeUp />}
-          </button>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={volume}
-              onChange={(e) => { e.stopPropagation(); handleVolumeChange(e); }}
-              className="w-full sm:w-24 h-1 sm:h-2 accent-blue-500 cursor-pointer"
-            />
+          <div className="flex items-center gap-2">
+            <select
+              value={currentQuality}
+              onChange={(e) => {
+                const quality = e.target.value;
+                setCurrentQuality(quality);
+                playerRef.current.setPlaybackQuality(quality);
+              }}
+              className="text-white bg-transparent border border-white rounded px-1"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {qualityLevels.map((q) => (
+                <option key={q} value={q}>{q}</option>
+              ))}
+            </select>
+            <button onClick={(e) => { e.stopPropagation(); toggleFullscreen(); }} className="text-white">
+              {isFullscreen ? <FaCompress /> : <FaExpand />}
+            </button>
           </div>
-
-          <select
-            value={currentQuality || ''}
-            onChange={(e) => { e.stopPropagation(); handleQualityChange(e); }}
-            className="bg-black border border-white text-white px-2 py-1 rounded text-xs sm:text-sm cursor-pointer"
-          >
-            {qualityLevels.map((q) => (
-              <option key={q} value={q}>{q}</option>
-            ))}
-          </select>
-
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              handleFullscreen();
-            }}
-            className="text-white text-xs sm:text-base cursor-pointer z-50"
-          >
-            {isFullscreen ? <FaCompress /> : <FaExpand />}
-          </button>
+        </div>
+        <div
+          className="w-full h-1 bg-gray-600 mt-2 relative cursor-pointer"
+          onMouseDown={() => setIsDragging(true)}
+          onMouseUp={() => setIsDragging(false)}
+          onMouseMove={handleProgressDrag}
+          onClick={(e) => { e.stopPropagation(); handleProgressClick(e); }}
+        >
+          <div
+            className="h-1 bg-red-500 absolute top-0 left-0"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
     </div>
