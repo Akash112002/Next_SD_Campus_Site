@@ -70,8 +70,8 @@ const SubjectDetails = () => {
                             // href={`/my-courses/subject/${subject.slug}`}
                             href={`/learning/live-lecture?lectureId=${lecture._id}&batchSlug=${batchSlug}&subjectName=${subjectName}`}
                             key={index}
-            
                             className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
+                                
                             <div
                                 key={index}
                                 className="rounded-xl border border-gray-200 shadow-md p-2"
