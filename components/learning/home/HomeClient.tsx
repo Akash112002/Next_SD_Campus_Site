@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Banner from "@/components/home/Banner";
+import YouTubePlayer from "./VideoPlayer";
 import YouTubeSection from "@/components/home/YouTubeSection";
 import { Card, CardFooter, CardContent, CardTitle } from "@/components/ui/card";
 import Questions from "@/assets/images/my-courses/questions.png";
@@ -128,11 +129,11 @@ const HomeClient = () => {
                           Subject: <span className="font-medium">{cls?.subject?.title || ''}</span>
                         </div>
                         <div className="text-xs text-gray-600 text-center mb-1">
-                          By: <span className="text-purple-600 font-medium">{cls?.teacher?.FullName || ''}</span>
+                          By: <span className="text-orange-600 font-medium">{cls?.teacher?.FullName || ''}</span>
                         </div>
                         <div className="flex justify-center mt-2">
                           <a href={cls?.link || '#'} target="_blank" rel="noopener noreferrer">
-                            <button className="bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow">
+                            <button className="bg-orange-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow">
                               <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                             </button>
                           </a>

@@ -23,7 +23,11 @@ import {
   createBatchDoubtComment,
 } from "@/actions/home";
 import { Select } from "@/components/ui/select";
-
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getMyDoubtApi } from "@/api/Home";
+import DoubtsImg from "@/assets/images/my-courses/doubt.png";
+import Image from "next/image";
+import { AskQuestionForm } from "./AskQuestionForm";
 interface PaidCoursesDetailsProps {
   batchSlug: string;
 }
@@ -51,6 +55,12 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     fn: fetchBatchDoubts,
     loading: loadingDoubts,
   } = useFetch(getBatchDoubt);
+
+  const {
+    data: myDoubts,
+    fn: fnGetMydoubts,
+    loading: loadingMyDoubts,
+  } = useFetch(getMyDoubtApi);
   const {
     data: quizDetails,
     fn: fetchQuizDetails,
@@ -81,10 +91,10 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     const fetchAll = async () => {
       try {
         const paramDetails = { batchSlug };
-        const lecture = await fetchLectureDetails(paramDetails) as any;
+        const lecture = (await fetchLectureDetails(paramDetails)) as any;
         await Promise.all([
           fetchSubjectDetails(paramDetails),
-          fetchAnnouncements(paramDetails)
+          fetchAnnouncements(paramDetails),
         ]);
       } catch (err) {
         console.error("Failed to fetch batch details", err);
@@ -107,6 +117,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           };
 
           promises.push(fetchBatchDoubts(batchParamDetails));
+          promises.push(fnGetMydoubts(batchParamDetails));
           promises.push(fetchQuizDetails(batchParamDetails));
           promises.push(fetchBatchCommunities(batchParamDetails));
         }
@@ -123,19 +134,23 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   useEffect(() => {
     if (dataCreated) {
       console.log(dataCreated, "docubt creation response");
-
     }
   }, [dataCreated]);
 
-
   const handleSubmitComment = async () => {
-    console.log(selectedDoubtId,comment,"test frm data");
+    console.log(selectedDoubtId, comment, "test frm data");
     if (!selectedDoubtId || !comment.trim()) return;
 
     await fnCreateDoubts({
       batchDoubtId: selectedDoubtId,
-      msg:comment,
+      msg: comment,
     });
+  };
+
+   const handleSubmit = (values: any) => {
+    console.log("Form submitted:", values);
+    // Here you would typically send the data to your API
+    setShowAskPopup(false);
   };
 
   console.log(lectureDetails, "lectureDetails");
@@ -143,6 +158,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   console.log(batchDoubts, "batchDoubts");
   console.log(quizDetails, "quizDetails");
   console.log(batchCommunities, "batchCommunities");
+  console.log(myDoubts, "My Doubts");
 
   const tabs: (typeof activeTab)[] = [
     "info",
@@ -171,10 +187,11 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${activeTab === tab
-              ? "bg-orange-600 text-white"
-              : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-              }`}
+            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${
+              activeTab === tab
+                ? "bg-orange-600 text-white"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            }`}
           >
             {tab}
           </button>
@@ -339,100 +356,204 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
       {/* ... inside the component ... */}
       {activeTab === "doubt" && (
         <div className="space-y-6 relative">
-          <div className="flex gap-4 mb-4">
-            <Button variant="default">All Doubts</Button>
-            <Button variant="outline">My Doubts</Button>
-          </div>
+          <Tabs defaultValue="alldoubts">
+            <TabsList>
+              <TabsTrigger value="alldoubts">All Doubts</TabsTrigger>
+              <TabsTrigger value="mydoubts">My Doubts</TabsTrigger>
+            </TabsList>
+            <TabsContent value="alldoubts">
+              {batchDoubts && batchDoubts.totalCounts > 0 ? (
+                <div className="space-y-6">
+                  {batchDoubts.doubts.map((doubt: any, idx: number) => {
+                    const parsedDate = parseISO(doubt?.createdAt);
+                    const timeAgo = isValid(parsedDate)
+                      ? formatDistanceToNowStrict(parsedDate, {
+                          addSuffix: true,
+                        })
+                      : "Invalid date";
 
-          {batchDoubts && batchDoubts.totalCounts > 0 ? (
-            <div className="space-y-6">
-              {batchDoubts.doubts.map((doubt: any, idx: number) => {
-                const parsedDate = parseISO(doubt?.createdAt);
-                const timeAgo = isValid(parsedDate)
-                  ? formatDistanceToNowStrict(parsedDate, { addSuffix: true })
-                  : "Invalid date";
+                    return (
+                      <Card
+                        key={idx}
+                        className="w-full border border-orange-200 rounded-xl shadow-sm transition hover:shadow-md"
+                      >
+                        <div className="flex flex-col p-4 gap-2">
+                          {/* Top - Avatar and User Info */}
+                          <div className="flex items-center gap-4">
+                            <Avatar className="h-12 w-12">
+                              <AvatarImage
+                                src={
+                                  doubt.user?.profilePhoto ||
+                                  "/assets/images/my-courses/doubt.png"
+                                }
+                              />
+                              <AvatarFallback>
+                                {doubt.user?.name?.[0] || "?"}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h3 className="font-semibold text-base text-gray-800">
+                                {doubt.user?.name || "Anonymous"}
+                              </h3>
+                              <p className="text-sm text-gray-500">{timeAgo}</p>
+                            </div>
+                          </div>
 
-                return (
-                  <Card
-                    key={idx}
-                    className="w-full border border-orange-200 rounded-xl shadow-sm transition hover:shadow-md"
-                  >
-                    <div className="flex flex-col p-4 gap-2">
-                      {/* Top - Avatar and User Info */}
-                      <div className="flex items-center gap-4">
-                        <Avatar className="h-12 w-12">
-                          <AvatarImage
-                            src={
-                              doubt.user?.profilePhoto ||
-                              "/assets/images/my-courses/doubt.png"
-                            }
-                          />
-                          <AvatarFallback>
-                            {doubt.user?.name?.[0] || "?"}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <h3 className="font-semibold text-base text-gray-800">
-                            {doubt.user?.name || "Anonymous"}
-                          </h3>
-                          <p className="text-sm text-gray-500">{timeAgo}</p>
+                          {/* Doubt Content */}
+                          <div className="mt-2">
+                            <div className="flex gap-2 mb-2">
+                              <Badge className="bg-orange-100 text-orange-700 border border-orange-300 text-xs">
+                                {doubt.lectureName}
+                              </Badge>
+                              <Badge className="bg-gray-100 text-gray-600 border border-gray-300 text-xs">
+                                {doubt.subject}
+                              </Badge>
+                            </div>
+                            <p className="text-gray-800 text-base">
+                              {doubt.desc}
+                            </p>
+                          </div>
+
+                          <hr className="my-3" />
+
+                          {/* Footer Line - Icons */}
+                          <div className="flex justify-between items-center text-sm text-gray-500">
+                            <div className="flex items-center gap-4">
+                              <span className="flex items-center gap-1 cursor-pointer">
+                                ❤️ <span>Like</span>
+                              </span>
+                              <span
+                                className="flex items-center gap-1 cursor-pointer"
+                                onClick={() => {
+                                  // console.log("doubtId ",doubt._id,doubt);
+                                  setSelectedDoubtId(doubt.id);
+                                  setShowCommentPopup(true);
+                                }}
+                              >
+                                💬 <span>Comment</span>
+                              </span>
+                            </div>
+                            <span className="flex items-center gap-1 text-orange-600">
+                              ⏳ <span>Pending</span>
+                            </span>
+                          </div>
                         </div>
-                      </div>
+                      </Card>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center py-12 text-center border border-gray-200 rounded-lg">
+                  <img
+                    src="/assets/images/my-courses/doubt.png"
+                    alt="No doubts"
+                    className="w-20 h-20 mb-4"
+                  />
+                  <p className="text-gray-500 text-sm mb-4">No Doubts Found</p>
+                  <Button className="bg-orange-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md">
+                    Ask Doubt
+                  </Button>
+                </div>
+              )}
+            </TabsContent>
+            <TabsContent value="mydoubts">
+              {myDoubts && myDoubts.totalCounts > 0 ? (
+                <div className="space-y-6">
+                  {myDoubts.doubts.map((doubt: any, idx: number) => {
+                    const parsedDate = parseISO(doubt?.createdAt);
+                    const timeAgo = isValid(parsedDate)
+                      ? formatDistanceToNowStrict(parsedDate, {
+                          addSuffix: true,
+                        })
+                      : "Invalid date";
 
-                      {/* Doubt Content */}
-                      <div className="mt-2">
-                        <div className="flex gap-2 mb-2">
-                          <Badge className="bg-orange-100 text-orange-700 border border-orange-300 text-xs">
-                            {doubt.lectureName}
-                          </Badge>
-                          <Badge className="bg-gray-100 text-gray-600 border border-gray-300 text-xs">
-                            {doubt.subject}
-                          </Badge>
+                    return (
+                      <Card
+                        key={idx}
+                        className="w-full border border-orange-200 rounded-xl shadow-sm transition hover:shadow-md"
+                      >
+                        <div className="flex flex-col p-4 gap-2">
+                          {/* Top - Avatar and User Info */}
+                          <div className="flex items-center gap-4">
+                            <Avatar className="h-12 w-12">
+                              {doubt?.user?.profilePhoto ? (
+                                <AvatarImage
+                                  src={doubt.user?.profilePhoto || DoubtsImg}
+                                />
+                              ) : (
+                                <Image alt="doubt icon" src={DoubtsImg} />
+                              )}
+
+                              <AvatarFallback>
+                                {doubt.user?.name?.[0] || "?"}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h3 className="font-semibold text-base text-gray-800">
+                                {doubt.user?.name || "Anonymous"}
+                              </h3>
+                              <p className="text-sm text-gray-500">{timeAgo}</p>
+                            </div>
+                          </div>
+
+                          {/* Doubt Content */}
+                          <div className="mt-2">
+                            <div className="flex gap-2 mb-2">
+                              <Badge className="bg-orange-100 text-orange-700 border border-orange-300 text-xs">
+                                {doubt.lectureName}
+                              </Badge>
+                              <Badge className="bg-gray-100 text-gray-600 border border-gray-300 text-xs">
+                                {doubt.subject}
+                              </Badge>
+                            </div>
+                            <p className="text-gray-800 text-base">
+                              {doubt.desc}
+                            </p>
+                          </div>
+
+                          <hr className="my-3" />
+
+                          {/* Footer Line - Icons */}
+                          <div className="flex justify-between items-center text-sm text-gray-500">
+                            <div className="flex items-center gap-4">
+                              <span className="flex items-center gap-1 cursor-pointer">
+                                ❤️ <span>Like</span>
+                              </span>
+                              <span
+                                className="flex items-center gap-1 cursor-pointer"
+                                onClick={() => {
+                                  // console.log("doubtId ",doubt._id,doubt);
+                                  setSelectedDoubtId(doubt.id);
+                                  setShowCommentPopup(true);
+                                }}
+                              >
+                                💬 <span>Comment</span>
+                              </span>
+                            </div>
+                            <span className="flex items-center gap-1 text-orange-600">
+                              ⏳ <span>Pending</span>
+                            </span>
+                          </div>
                         </div>
-                        <p className="text-gray-800 text-base">{doubt.desc}</p>
-                      </div>
-
-                      <hr className="my-3" />
-
-                      {/* Footer Line - Icons */}
-                      <div className="flex justify-between items-center text-sm text-gray-500">
-                        <div className="flex items-center gap-4">
-                          <span className="flex items-center gap-1 cursor-pointer">
-                            ❤️ <span>Like</span>
-                          </span>
-                          <span
-                            className="flex items-center gap-1 cursor-pointer"
-                            onClick={() => {
-                              // console.log("doubtId ",doubt._id,doubt);
-                              setSelectedDoubtId(doubt.id);
-                              setShowCommentPopup(true);
-                            }}
-                          >
-                            💬 <span>Comment</span>
-                          </span>
-                        </div>
-                        <span className="flex items-center gap-1 text-orange-600">
-                          ⏳ <span>Pending</span>
-                        </span>
-                      </div>
-                    </div>
-                  </Card>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center py-12 text-center border border-gray-200 rounded-lg">
-              <img
-                src="/assets/images/my-courses/doubt.png"
-                alt="No doubts"
-                className="w-20 h-20 mb-4"
-              />
-              <p className="text-gray-500 text-sm mb-4">No Doubts Found</p>
-              <Button className="bg-orange-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md">
-                Ask Doubt
-              </Button>
-            </div>
-          )}
+                      </Card>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-col items-center justify-center py-12 text-center border border-gray-200 rounded-lg">
+                  <Image
+                    src={DoubtsImg}
+                    alt="No doubts"
+                    className="w-20 h-20 mb-4"
+                  />
+                  <p className="text-gray-500 text-sm mb-4">No Doubts Found</p>
+                  <Button className="bg-orange-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md">
+                    Ask Doubt
+                  </Button>
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
 
           {/* Floating Ask a Doubt Button */}
           <button
@@ -447,9 +568,13 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           {showCommentPopup && (
             <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-[1000]">
               <div className="bg-white w-full max-w-md p-6 rounded-xl relative">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">Comments</h2>
+                <h2 className="text-xl font-bold text-gray-800 mb-4">
+                  Comments
+                </h2>
                 <hr className="mb-4" />
-                <p className="text-gray-500 mb-4 text-center">No comment, be the first one to comment</p>
+                <p className="text-gray-500 mb-4 text-center">
+                  No comment, be the first one to comment
+                </p>
                 <div className="flex items-center gap-2 border-t pt-3">
                   <Avatar className="h-10 w-10">
                     <AvatarImage src="/avatar-user.png" />
@@ -462,92 +587,29 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none"
                     placeholder="Add a comment..."
                   />
-                  <button
+                  <Button
                     className="text-orange-500 text-xl"
                     onClick={handleSubmitComment}
                     // disabled={creatingDoubt ? false : true}
                   >
                     📩
-                  </button>
-
+                  </Button>
                 </div>
-                <button
+                <Button
                   className="absolute top-2 right-3 text-gray-400 hover:text-gray-600 text-2xl"
                   onClick={() => setShowCommentPopup(false)}
                 >
                   &times;
-                </button>
+                </Button>
               </div>
             </div>
           )}
           {/* Ask a Doubt Popup */}
           {showAskPopup && (
-            <div className="fixed inset-0 z-[999] bg-black bg-opacity-50 flex justify-center items-center">
-              <div className="bg-white w-full max-w-lg p-6 rounded-xl shadow-xl relative space-y-4">
-                <h1 className="text-2xl font-bold text-gray-800">
-                  Create a Post
-                </h1>
-                <hr />
-
-                {/* Select Subject */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Select Subject
-                  </label>
-                  <Select>
-                    <option>REASONING (SAINIK)</option>
-                    <option>ENGLISH (SAINIK)</option>
-                    <option>SCIENCE</option>
-                    <option>GK/GS</option>
-                    <option>MATHS</option>
-                  </Select>
-                </div>
-
-                {/* Description Box */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Tell us more about the issue
-                  </label>
-                  <textarea
-                    className="w-full h-32 p-3 border border-gray-300 rounded-md resize-none"
-                    placeholder="Describe your issue here..."
-                  ></textarea>
-                </div>
-
-                {/* Upload Section */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Attach Photos (Optional)
-                  </label>
-                  <div className="w-full h-36 border-2 border-dashed border-gray-300 rounded-md flex flex-col justify-center items-center cursor-pointer hover:border-orange-500">
-                    <span className="text-4xl text-gray-400">📷</span>
-                    <p className="text-sm text-red-500 mt-2">
-                      You can upload up to 1MB
-                    </p>
-                  </div>
-                </div>
-
-                <hr />
-
-                {/* Submit Button */}
-                <div className="flex justify-end">
-                  <button
-                    onClick={() => setShowAskPopup(false)}
-                    className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-md"
-                  >
-                    Submit
-                  </button>
-                </div>
-
-                {/* Close Icon */}
-                <button
-                  onClick={() => setShowAskPopup(false)}
-                  className="absolute top-2 right-3 text-gray-400 hover:text-gray-600 text-xl"
-                >
-                  &times;
-                </button>
-              </div>
-            </div>
+            <AskQuestionForm
+              onClose={() => setShowAskPopup(false)}
+              onSubmit={handleSubmit}
+            />
           )}
         </div>
       )}
@@ -594,10 +656,11 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     </div>
 
                     <Button
-                      className={`w-full mt-2  cursor-pointer ${quiz.is_attempted
-                        ? "bg-green-500 hover:bg-green-600"
-                        : "bg-orange-500 hover:bg-amber-600"
-                        } text-white transition`}
+                      className={`w-full mt-2  cursor-pointer ${
+                        quiz.is_attempted
+                          ? "bg-green-500 hover:bg-green-600"
+                          : "bg-orange-500 hover:bg-amber-600"
+                      } text-white transition`}
                     >
                       {quiz.is_attempted ? "View Quiz" : "Start Quiz"}
                     </Button>

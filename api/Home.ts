@@ -223,6 +223,29 @@ export const getDoubtApi = async (paramDetails: any) => {
   }
 };
 
+
+export const getMyDoubtApi = async (formData: any) => {
+  try {
+    const response = await axiosInstance.get(
+      `user/getMyBatchDoubts?batchId=${formData?.batchId}&page=${formData.page}&pageSize=${formData.pageSize}`
+    );
+    return response?.data?.data;
+  } catch (error) {
+    console.log("No comment yet :", error);
+    throw error;
+  }
+};
+
+export const createMyDoubt = async (formData: any) => {
+  try {
+    const response = await axiosInstance.post(`user/createDoubt`, formData);
+    return response?.data;
+  } catch (error) {
+    console.log("No comment yet :", error);
+    throw error;
+  }
+};
+
 export const getSubjectDetailsOfBatchApi = async (paramDetails: any) => {
   try {
     const response = await axiosInstance.get(
