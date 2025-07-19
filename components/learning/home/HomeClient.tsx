@@ -29,7 +29,7 @@ const HomeClient = () => {
     fn: fetchTodayClasses,
   } = useFetch(getTodayClasses);
 
-  // console.log("Today Classes:", todayClasses);
+  console.log("Today Classes:", todayClasses);
 
   const {
     loading: loadingBanner,
@@ -100,44 +100,49 @@ const HomeClient = () => {
                       duration = `${hours > 0 ? `${hours}h ` : ''}${mins}m`;
                     }
                     return (
-                      <div
-                        key={cls._id || idx}
-                        className="w-full sm:w-[250px] md:w-[250px] lg:w-[250px] border rounded-[16px] bg-white shadow p-3 flex flex-col items-center"
-                      >
-                        <div className="w-full flex justify-center mb-2">
-                          <img
-                            src={cls?.teacher?.profilePhoto || cls?.banner || '/default-class.png'}
-                            alt="Class Thumbnail"
-                            className="rounded-full w-[70px] h-[70px] object-cover border"
-                          />
+                      <Link
+                            // href={`/my-courses/subject/${subject.slug}`}
+                            href={`/learning/live-lecture?lectureId=${cls?._id}&batchSlug=${cls?.batchDetails?.batchSlug}&subjectName=${cls?.lecture_title || ''}`}
+                            key={idx}
+                            className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
+                                
+                        <div
+                          key={cls._id || idx}
+                          className="w-full sm:w-[250px] md:w-[250px] lg:w-[250px] border rounded-[16px] bg-white shadow p-3 flex flex-col items-center">
+                            
+                          <div className="w-full flex justify-center mb-2">
+                            <img
+                              src={cls?.banner || cls?.teacher?.profilePhoto || '/default-class.png'}
+                              alt="{cls?.lecture_title || 'Class Banner'}"
+                              className="text-md text-gray-800 font-semibold mt-2 text-center"
+                            />
+                          </div>
+                          <div className="flex justify-between w-full text-xs text-gray-500 mb-2">
+                            <span className="flex items-center gap-1">
+                              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/></svg>
+                              {duration || '0h 00m'}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 2v2M8 2v2M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
+                              {cls?.starting_time || '00:00'}
+                            </span>
+                          </div>
+                          <div className="font-bold text-base text-gray-800 text-center mb-1">
+                            {cls?.lecture_title || ''}
+                          </div>
+                          <div className="text-xs text-gray-600 text-center mb-1">
+                            Subject: <span className="font-medium">{cls?.subject?.title || ''}</span>
+                          </div>
+                          <div className="text-xs text-gray-600 text-center mb-1">
+                            By: <span className="text-orange-600 font-medium">{cls?.teacher?.FullName || ''}</span>
+                          </div>
+                          <div className="flex justify-center mt-2">
+                              <button className="bg-orange-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                              </button>
+                          </div>
                         </div>
-                        <div className="flex justify-between w-full text-xs text-gray-500 mb-2">
-                          <span className="flex items-center gap-1">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/></svg>
-                            {duration || '0h 00m'}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16 2v2M8 2v2M3 10h18M5 6h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>
-                            {cls?.starting_time || '00:00'}
-                          </span>
-                        </div>
-                        <div className="font-bold text-base text-gray-800 text-center mb-1">
-                          {cls?.lecture_title || ''}
-                        </div>
-                        <div className="text-xs text-gray-600 text-center mb-1">
-                          Subject: <span className="font-medium">{cls?.subject?.title || ''}</span>
-                        </div>
-                        <div className="text-xs text-gray-600 text-center mb-1">
-                          By: <span className="text-purple-600 font-medium">{cls?.teacher?.FullName || ''}</span>
-                        </div>
-                        <div className="flex justify-center mt-2">
-                          <a href={cls?.link || '#'} target="_blank" rel="noopener noreferrer">
-                            <button className="bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow">
-                              <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                          </a>
-                        </div>
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>
