@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/header";
+
 import { getCat } from "@/actions/home";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -32,7 +32,7 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
         <main className="flex-grow container mx-auto">
-          <Header />
+          
           {children}
           {/* <Footer /> */}
           <ToastContainer />
