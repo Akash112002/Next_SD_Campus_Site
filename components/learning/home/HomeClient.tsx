@@ -128,6 +128,7 @@ const HomeClient = () => {
                             </span>
                           </div>
                           <div className="font-bold text-base text-gray-800 text-center mb-1">
+                          <hr />
                             {cls?.lecture_title || ''}
                           </div>
                           <div className="text-xs text-gray-600 text-center mb-1">
@@ -135,9 +136,10 @@ const HomeClient = () => {
                           </div>
                           <div className="text-xs text-gray-600 text-center mb-1">
                             By: <span className="text-orange-600 font-medium">{cls?.teacher?.FullName || ''}</span>
+                          <hr className="w-full"/>
                           </div>
                           <div className="flex justify-center mt-2">
-                              <button className="bg-orange-500 text-white rounded-full w-10 h-10 flex items-center justify-center shadow">
+                              <button className="bg-[#FF3D00] text-white rounded-full w-10 h-10 flex items-center justify-center shadow cursor-pointer">
                                 <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                               </button>
                           </div>
