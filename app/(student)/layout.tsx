@@ -10,7 +10,7 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar"
 import ProtectedRoute from "@/components/ProtectedRoute";
-
+import Header from "@/components/header";
 function StudentLayout({
   children,
 }: Readonly<{
@@ -18,6 +18,7 @@ function StudentLayout({
 }>) {
   return (
     <ProtectedRoute>
+      <Header />
       <SidebarProvider
         style={
           {
