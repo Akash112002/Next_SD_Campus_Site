@@ -91,7 +91,6 @@ const HomeClient = () => {
                     // Calculate duration from starting_time and ending_time if not present
                     let duration = cls?.duration;
                     if (!duration && cls?.starting_time && cls?.ending_time) {
-                      // Example: "18:00 PM" to "18:45 PM" => 0h 45m
                       const [startH, startM] = cls.starting_time.replace(' PM', '').split(':').map(Number);
                       const [endH, endM] = cls.ending_time.replace(' PM', '').split(':').map(Number);
                       let mins = (endH * 60 + endM) - (startH * 60 + startM);
@@ -101,23 +100,20 @@ const HomeClient = () => {
                     }
                     return (
                       <Link
-                            // href={`/my-courses/subject/${subject.slug}`}
-                            href={`/learning/live-lecture?lectureId=${cls?._id}&batchSlug=${cls?.batchDetails?.batchSlug}&subjectName=${cls?.lecture_title || ''}`}
-                            key={idx}
-                            className="subject-box bg-white shadow rounded-lg hover:shadow-md transition-all duration-300">
-                                
-                        <div
-                          key={cls._id || idx}
-                          className="w-full sm:w-[250px] md:w-[250px] lg:w-[250px] border rounded-[16px] bg-white shadow p-3 flex flex-col items-center">
-                            
-                          <div className="w-full flex justify-center mb-2">
-                            <img
-                              src={cls?.banner || cls?.teacher?.profilePhoto || '/default-class.png'}
-                              alt="{cls?.lecture_title || 'Class Banner'}"
-                              className="text-md text-gray-800 font-semibold mt-2 text-center"
-                            />
-                          </div>
-                          <div className="flex justify-between w-full text-xs text-gray-500 mb-2">
+                        href={`/learning/live-lecture?lectureId=${cls?._id}&batchSlug=${cls?.batchDetails?.batchSlug}&subjectName=${cls?.lecture_title || ''}`}
+                        key={idx}
+                        className="group min-w-[260px] max-w-[260px] w-[260px] bg-white rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
+                      >
+                        <div className="relative w-full aspect-[16/9] bg-gray-100 flex items-center justify-center">
+                          <img
+                            src={cls?.banner || cls?.teacher?.profilePhoto || '/default-class.png'}
+                            alt={cls?.lecture_title || 'Class Banner'}
+                            className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <span className="absolute top-2 left-2 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">Live</span>
+                        </div>
+                        <div className="flex flex-col gap-1 p-4 flex-1">
+                          <div className="flex items-center text-xs text-gray-500 mb-1 gap-2">
                             <span className="flex items-center gap-1">
                               <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/></svg>
                               {duration || '0h 00m'}
@@ -127,21 +123,24 @@ const HomeClient = () => {
                               {cls?.starting_time || '00:00'}
                             </span>
                           </div>
-                          <div className="font-bold text-base text-gray-800 text-center mb-1">
-                          <hr />
-                            {cls?.lecture_title || ''}
-                          </div>
-                          <div className="text-xs text-gray-600 text-center mb-1">
-                            Subject: <span className="font-medium">{cls?.subject?.title || ''}</span>
-                          </div>
-                          <div className="text-xs text-gray-600 text-center mb-1">
-                            By: <span className="text-orange-600 font-medium">{cls?.teacher?.FullName || ''}</span>
-                          <hr className="w-full"/>
-                          </div>
-                          <div className="flex justify-center mt-2">
-                              <button className="bg-[#FF3D00] text-white rounded-full w-10 h-10 flex items-center justify-center shadow cursor-pointer">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                              </button>
+                          <hr className="my-2 border-gray-200" />
+                          <div className="flex flex-row items-center justify-between gap-2 w-full">
+                            <div className="flex flex-col flex-grow min-w-0 pr-2">
+                              <div className="font-bold text-sm text-gray-800 truncate mb-0.5 max-w-full">
+                                {cls?.lecture_title || ''}
+                              </div>
+                              <div className="text-xs text-gray-600 mb-0.5 truncate max-w-full">
+                                Subject: <span className="font-medium">{cls?.subject?.title || ''}</span>
+                              </div>
+                              <div className="text-xs text-gray-600 mb-0.5 truncate max-w-full">
+                                By: <span className="text-orange-600 font-medium">{cls?.teacher?.FullName || ''}</span>
+                              </div>
+                            </div>
+                            <div className="flex-shrink-0 flex items-center justify-end ml-2">
+                              <Button className="bg-gradient-to-tr from-orange-500 to-orange-400 text-white rounded-full w-10 h-10 flex items-center justify-center shadow hover:scale-110 hover:from-orange-600 hover:to-orange-500 transition-all duration-200">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                              </Button>
+                            </div>
                           </div>
                         </div>
                       </Link>
@@ -218,17 +217,17 @@ const HomeClient = () => {
                         className="w-full"
                         href={`/${batch?.batchSlug || ''}/${batch?.category?.slug}`}
                       >
-                        <button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
+                        <Button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
                           Explore
-                        </button>
+                        </Button>
                       </Link>
                       <Link
                         className="w-full"
                         href={`/${batch?.batchSlug || ''}/${batch?.category?.batchSlug}`}
                       >
-                        <button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
+                        <Button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
                           Buy Now
-                        </button>
+                        </Button>
                       </Link>
                     </div>
                   </div>
@@ -312,17 +311,17 @@ const HomeClient = () => {
               {
                 icon: FaFacebookF,
                 color: "text-blue-600",
-                link: "https://facebook.com ",
+                link: "https://www.facebook.com/sdcampus1?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
               },
               {
                 icon: FaInstagram,
                 color: "text-pink-500",
-                link: "https://instagram.com",
+                link: "https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
               },
               {
                 icon: FaLinkedinIn,
                 color: "text-blue-700",
-                link: "https://linkedin.com",
+                link: "https://www.linkedin.com/company/sd-campus/",
               },
               {
                 icon: FaTelegramPlane,
@@ -332,7 +331,7 @@ const HomeClient = () => {
               {
                 icon: FaXTwitter,
                 color: "text-black",
-                link: "https://twitter.com",
+                link: "https://x.com/SdCampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
               },
             ].map(({ icon: Icon, color, link }, i) => (
               <a
