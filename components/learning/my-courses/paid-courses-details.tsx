@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import WeeklyTestPage from "@/components/learning/quiz/quiz";
 import {
   Card,
   CardHeader,
@@ -147,7 +148,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     });
   };
 
-   const handleSubmit = (values: any) => {
+  const handleSubmit = (values: any) => {
     console.log("Form submitted:", values);
     // Here you would typically send the data to your API
     setShowAskPopup(false);
@@ -159,6 +160,23 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   console.log(quizDetails, "quizDetails");
   console.log(batchCommunities, "batchCommunities");
   console.log(myDoubts, "My Doubts");
+
+  const [showQuizPopup, setShowQuizPopup] = useState(false);
+  const [selectedQuiz, setSelectedQuiz] = useState<any>(null);
+  const [showWeeklyTest, setShowWeeklyTest] = useState(false);
+
+  const handleQuizButtonClick = (quiz: any) => {
+    if (!quiz.is_attempted) {
+      setSelectedQuiz(quiz);
+      setShowQuizPopup(true);
+    } else {
+      console.log("Viewing quiz...");
+    }
+  };
+  const handleGoFullScreen = () => {
+    setShowQuizPopup(false);
+    setShowWeeklyTest(true);
+  };
 
   const tabs: (typeof activeTab)[] = [
     "info",
@@ -187,11 +205,10 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${
-              activeTab === tab
-                ? "bg-orange-600 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
+            className={`capitalize px-4 py-2  cursor-pointer rounded-t-md text-sm font-medium transition-all ${activeTab === tab
+              ? "bg-orange-600 text-white"
+              : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
           >
             {tab}
           </button>
@@ -368,8 +385,8 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     const parsedDate = parseISO(doubt?.createdAt);
                     const timeAgo = isValid(parsedDate)
                       ? formatDistanceToNowStrict(parsedDate, {
-                          addSuffix: true,
-                        })
+                        addSuffix: true,
+                      })
                       : "Invalid date";
 
                     return (
@@ -463,8 +480,8 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     const parsedDate = parseISO(doubt?.createdAt);
                     const timeAgo = isValid(parsedDate)
                       ? formatDistanceToNowStrict(parsedDate, {
-                          addSuffix: true,
-                        })
+                        addSuffix: true,
+                      })
                       : "Invalid date";
 
                     return (
@@ -590,7 +607,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                   <Button
                     className="text-orange-500 text-xl"
                     onClick={handleSubmitComment}
-                    // disabled={creatingDoubt ? false : true}
+                  // disabled={creatingDoubt ? false : true}
                   >
                     📩
                   </Button>
@@ -656,11 +673,11 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     </div>
 
                     <Button
-                      className={`w-full mt-2  cursor-pointer ${
-                        quiz.is_attempted
-                          ? "bg-green-500 hover:bg-green-600"
-                          : "bg-orange-500 hover:bg-amber-600"
-                      } text-white transition`}
+                      onClick={() => handleQuizButtonClick(quiz)}
+                      className={`w-full mt-2  cursor-pointer ${quiz.is_attempted
+                        ? "bg-green-500 hover:bg-green-600"
+                        : "bg-orange-500 hover:bg-amber-600"
+                        } text-white transition`}
                     >
                       {quiz.is_attempted ? "View Quiz" : "Start Quiz"}
                     </Button>
@@ -669,6 +686,25 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
               )
             )}
           </div>
+
+          {/* Quiz Popup Modal - Only one button centered on white bg */}
+          {showQuizPopup && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
+              <Button
+                onClick={handleGoFullScreen}
+                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
+              >
+                Go Full Screen
+              </Button>
+            </div>
+          )}
+
+          {/* WeeklyTest Full Screen Overlay */}
+          {showWeeklyTest && (
+            <div className="fixed inset-0 z-[100] bg-white flex items-center justify-center">
+              <WeeklyTestPage />
+            </div>
+          )}
         </div>
       )}
 
