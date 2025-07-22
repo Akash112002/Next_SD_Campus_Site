@@ -13,17 +13,16 @@ import {
 } from "lucide-react";
 
 export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
-  console.log(quizeData,"Quize Info");
+  // Example structure: quizeData = { title, description, questions: [{ question, options: [] }], ... }
   const [showResultPage, setShowResultPage] = useState(false);
   const [started, setStarted] = useState(false);
-  const [activeQuestion, setActiveQuestion] = useState(1);
+  const [activeQuestion, setActiveQuestion] = useState(0); // 0-based index
   const [showSubmitPopup, setShowSubmitPopup] = useState(false);
+  const [selectedOptions, setSelectedOptions] = useState<{ [key: number]: number | null }>({});
 
-  const questions = Array.from({ length: 20 }, (_, i) => i + 1);
-
-  // Simulated answer tracking (replace later with real logic)
-  const totalQuestions = 20;
-  const attempted = 0; // Update with actual logic
+  const questions = Array.isArray(quizeData?.questions) ? quizeData.questions : [];
+  const totalQuestions = questions.length;
+  const attempted = Object.values(selectedOptions).filter((v) => v !== null && v !== undefined).length;
   const skipped = totalQuestions - attempted;
 
   if (showResultPage) {
@@ -35,7 +34,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         {/* Banner */}
         <div className="relative w-full">
           <Image
-            src="/your-dynamic-image-path.png"
+            src={quizeData?.banner || "/your-dynamic-image-path.png"}
             alt="Weekly Test Banner"
             width={1920}
             height={600}
@@ -47,14 +46,11 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         <div className="w-full flex justify-center mt-[-80px] px-4">
           <div className="w-full max-w-6xl bg-white border rounded-xl shadow-md p-6 z-10">
             <h2 className="text-2xl font-semibold mb-2">
-              Sainik Weekly Test (08 June 2025)
+              {quizeData?.title || "Weekly Test"}
             </h2>
             <hr />
             <p className="text-gray-600 mb-4 text-sm leading-relaxed py-4">
-              This test contains multiple choice questions for Math&apos;s,
-              GK/GS, Reasoning, Language. Each question carries 2 marks.
-              According to Exam pattern but Math&apos;s segment marking is 3
-              marks. But in our Mock test Math&apos;s marking is 2 marks.
+              {quizeData?.description || "This test contains multiple choice questions."}
             </p>
             <hr />
 
@@ -62,15 +58,15 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
             <div className="flex flex-wrap gap-6 mb-0 py-4">
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <Calendar className="w-10 h-10" />
-                <span className="text-black font-semibold">25 Questions</span>
+                <span className="text-black font-semibold">{totalQuestions} Questions</span>
               </div>
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <Timer className="w-10 h-10" />
-                <span className="text-black">30 Mins</span>
+                <span className="text-black">{quizeData?.duration || "30 Mins"}</span>
               </div>
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <AlertTriangle className="w-10 h-10" />
-                <span className="text-black">Negative Marks</span>
+                <span className="text-black">{quizeData?.negativeMarking ? "Negative Marks" : "No Negative Marking"}</span>
               </div>
             </div>
 
@@ -90,38 +86,39 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
   }
 
   // Quiz Mode
+  const currentQ = questions[activeQuestion];
   return (
     <div className="min-h-screen bg-white p-2 max-w-7xl">
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b max-w-4xl mx-auto">
-        <div className="font-semibold">20 Questions :</div>
+        <div className="font-semibold">{totalQuestions} Questions :</div>
         <div className="flex items-center gap-2 text-orange-600">
           <Clock size={18} />
-          <span>00:29:42</span>
+          <span>{quizeData?.duration || "00:30:00"}</span>
         </div>
       </div>
 
       {/* Question Tabs */}
       <div className="bg-orange-100 flex items-center justify-between px-4 py-2 max-w-7xl mx-auto">
-        <Button className="p-2">
+        <Button className="p-2" onClick={() => setActiveQuestion((q) => Math.max(0, q - 1))} disabled={activeQuestion === 0}>
           <ChevronLeft />
         </Button>
         <div
           className="flex gap-2 justify-center overflow-x-auto whitespace-nowrap w-full"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {questions.map((q) => (
+          {questions.map((_, idx) => (
             <Button
-              key={q}
-              onClick={() => setActiveQuestion(q)}
+              key={idx}
+              onClick={() => setActiveQuestion(idx)}
               className={`w-8 h-8 rounded-full text-sm inline-block ${
-                q === activeQuestion
+                idx === activeQuestion
                   ? "bg-orange-600 text-white"
                   : "bg-white border text-black"
               }`}
               style={{ minWidth: "2rem" }}
             >
-              {q}
+              {idx + 1}
             </Button>
           ))}
           <style>{`
@@ -129,7 +126,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
             .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
           `}</style>
         </div>
-        <Button className="p-2">
+        <Button className="p-2" onClick={() => setActiveQuestion((q) => Math.min(totalQuestions - 1, q + 1))} disabled={activeQuestion === totalQuestions - 1}>
           <ChevronRight />
         </Button>
       </div>
@@ -137,23 +134,20 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
       {/* Question Body */}
       <div className="p-6 text-center max-w-5xl mx-auto">
         <h2 className="font-semibold text-lg mb-10">
-          Another name for cell membrane is
+          {currentQ?.question || "No question"}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto text-left">
-          {[
-            "Plasma membrane",
-            "Nuclear membrane",
-            "Cytoplasmic membrane",
-            "None of these",
-          ].map((option, i) => (
+          {currentQ?.options?.map((option: string, i: number) => (
             <label
               key={i}
-              className="flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer"
+              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer ${selectedOptions[activeQuestion] === i ? "bg-orange-100 border-orange-400" : ""}`}
             >
               <input
                 type="radio"
                 name={`question-${activeQuestion}`}
                 className="accent-orange-600"
+                checked={selectedOptions[activeQuestion] === i}
+                onChange={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: i }))}
               />
               {option}
             </label>
@@ -161,7 +155,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         </div>
 
         <div className="mt-4 text-right">
-          <Button className="text-white text-sm hover:underline cursor-pointer">
+          <Button className="text-white text-sm hover:underline cursor-pointer" onClick={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: null }))}>
             Clear Option
           </Button>
         </div>
@@ -172,6 +166,8 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         <Button
           variant="ghost"
           className="text-black flex items-center gap-1 cursor-pointer"
+          onClick={() => setActiveQuestion((q) => Math.max(0, q - 1))}
+          disabled={activeQuestion === 0}
         >
           <ChevronLeft size={16} />
           Previous
@@ -187,6 +183,8 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         <Button
           variant="ghost"
           className="text-black flex items-center gap-1 cursor-pointer"
+          onClick={() => setActiveQuestion((q) => Math.min(totalQuestions - 1, q + 1))}
+          disabled={activeQuestion === totalQuestions - 1}
         >
           Next
           <ChevronRight size={16} />
