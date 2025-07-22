@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import QuizResultPage from "@/components/learning/quiz/quiz-score"
+import QuizResultPage from "@/components/learning/quiz/quiz-score";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,8 @@ import {
   Clock,
 } from "lucide-react";
 
-export default function WeeklyTestPage() {
+export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
+  console.log(quizeData,"Quize Info");
   const [showResultPage, setShowResultPage] = useState(false);
   const [started, setStarted] = useState(false);
   const [activeQuestion, setActiveQuestion] = useState(1);
@@ -34,7 +35,7 @@ export default function WeeklyTestPage() {
         {/* Banner */}
         <div className="relative w-full">
           <Image
-            src="/your-dynamic-image-path.png" 
+            src="/your-dynamic-image-path.png"
             alt="Weekly Test Banner"
             width={1920}
             height={600}
@@ -50,10 +51,10 @@ export default function WeeklyTestPage() {
             </h2>
             <hr />
             <p className="text-gray-600 mb-4 text-sm leading-relaxed py-4">
-              This test contains multiple choice questions for Math&apos;s, GK/GS,
-              Reasoning, Language. Each question carries 2 marks. According to
-              Exam pattern but Math&apos;s segment marking is 3 marks. But in our
-              Mock test Math&apos;s marking is 2 marks.
+              This test contains multiple choice questions for Math&apos;s,
+              GK/GS, Reasoning, Language. Each question carries 2 marks.
+              According to Exam pattern but Math&apos;s segment marking is 3
+              marks. But in our Mock test Math&apos;s marking is 2 marks.
             </p>
             <hr />
 
@@ -102,12 +103,15 @@ export default function WeeklyTestPage() {
 
       {/* Question Tabs */}
       <div className="bg-orange-100 flex items-center justify-between px-4 py-2 max-w-7xl mx-auto">
-        <button className="p-2">
+        <Button className="p-2">
           <ChevronLeft />
-        </button>
-        <div className="flex gap-2 justify-center overflow-x-auto whitespace-nowrap w-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        </Button>
+        <div
+          className="flex gap-2 justify-center overflow-x-auto whitespace-nowrap w-full"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {questions.map((q) => (
-            <button
+            <Button
               key={q}
               onClick={() => setActiveQuestion(q)}
               className={`w-8 h-8 rounded-full text-sm inline-block ${
@@ -118,16 +122,16 @@ export default function WeeklyTestPage() {
               style={{ minWidth: "2rem" }}
             >
               {q}
-            </button>
+            </Button>
           ))}
           <style>{`
             .hide-scrollbar::-webkit-scrollbar { display: none; }
             .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
           `}</style>
         </div>
-        <button className="p-2">
+        <Button className="p-2">
           <ChevronRight />
-        </button>
+        </Button>
       </div>
 
       {/* Question Body */}
@@ -149,7 +153,7 @@ export default function WeeklyTestPage() {
               <input
                 type="radio"
                 name={`question-${activeQuestion}`}
-              className="accent-orange-600"
+                className="accent-orange-600"
               />
               {option}
             </label>
@@ -165,7 +169,10 @@ export default function WeeklyTestPage() {
 
       {/* Footer Navigation */}
       <div className="flex items-center justify-between px-6 py-4 border-t max-w-4xl mx-auto">
-        <Button variant="ghost" className="text-black flex items-center gap-1 cursor-pointer">
+        <Button
+          variant="ghost"
+          className="text-black flex items-center gap-1 cursor-pointer"
+        >
           <ChevronLeft size={16} />
           Previous
         </Button>
@@ -177,7 +184,10 @@ export default function WeeklyTestPage() {
           Submit
         </Button>
 
-        <Button variant="ghost" className="text-black flex items-center gap-1 cursor-pointer">
+        <Button
+          variant="ghost"
+          className="text-black flex items-center gap-1 cursor-pointer"
+        >
           Next
           <ChevronRight size={16} />
         </Button>
