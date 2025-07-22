@@ -22,7 +22,7 @@ const SchoolEntranceExams = ({
   const params = useParams();
 
   const matchedCategory = categories.find(
-    (category: any) => category.slug === params.catslug
+	(category: any) => category.slug === params.catslug
   );
 
   console.log(batchesData, "matched cated khdfjb");
@@ -39,50 +39,51 @@ const SchoolEntranceExams = ({
 	return (
 		<section className="py-8 px-4 sm:px-10 bg-[#fffefb]">
 			<p className="text-gray-500 mb-2">Home &gt;  {matchedCategory?.slug}</p>
-			<h1 className="text-2xl font-bold mb-6">
-				Batches for
-				<span className="px-2 text-2xl text-orange-500">
-				{matchedCategory?.slug}
-				</span>
-			</h1>
+	  <h1 className="font-bold mb-6 whitespace-nowrap overflow-hidden text-ellipsis w-full text-base sm:text-2xl">
+		Batches for <span className="px-2 text-orange-500 whitespace-nowrap text-base sm:text-2xl">{matchedCategory?.slug}</span>
+	  </h1>
 
-      		{/* Tabs */}
-			<div className="flex space-x-4 border-b border-gray-200 mb-4">
-				<Link href={`/${matchedCategory?.slug}`}>
-					<Button
-						className={`py-2 px-4 font-medium text-sm ${
-						activeTab === "all"
-							? "border-b-2 border-orange-600 hover:text-white text-white"
-							: "text-gray-600 bg-white hover:text-white"
-						}`}
-						onClick={() => setActiveTab("all")}
-					>
-					All
-					</Button>
-				</Link>
-				{matchedCategory &&
-				matchedCategory?.subCategories?.map((tab: any) => (
-					<Link
-					href={
-						params?.subcatslug
-						? `${tab?.slug}`
-						: `${matchedCategory.slug}/${tab?.slug}`
-					}
-					key={tab.id}
-					>
-					<Button
-						className={`py-2 px-4 font-medium text-sm ${
-						activeTab === tab.slug
-							? "border-b-2 border-orange-600 hover:text-white"
-							: "text-gray-600 bg-white hover:text-white"
-						}`}
-						onClick={() => setActiveTab(tab.slug)}
-					>
-						{tab.title}
-					</Button>
-					</Link>
-				))}
-			</div>
+	  {/* Tabs */}
+	  <div className="flex flex-nowrap gap-2 sm:gap-4 border-b border-gray-200 mb-4 overflow-x-auto scrollbar-hide w-full">
+		<Link href={`/${matchedCategory?.slug}`}>
+		  <Button
+			className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${
+			activeTab === "all"
+			  ? "border-b-2 border-orange-600 bg-orange-500 text-white"
+			  : "text-gray-600 bg-white hover:text-white"
+			}`}
+			onClick={() => setActiveTab("all")}
+		  >
+		  All
+		  </Button>
+		</Link>
+		{matchedCategory &&
+		matchedCategory?.subCategories?.map((tab: any) => (
+		  <Link
+		  href={
+			params?.subcatslug
+			? `${tab?.slug}`
+			: `${matchedCategory.slug}/${tab?.slug}`
+		  }
+		  key={tab.id}
+		  >
+		  <Button
+			className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${
+			activeTab === tab.slug
+			  ? "border-b-2 border-orange-600 bg-orange-500 text-white"
+			  : "text-gray-600 bg-white hover:text-white"
+			}`}
+			onClick={() => setActiveTab(tab.slug)}
+		  >
+			{tab.title}
+		  </Button>
+		  </Link>
+		))}
+		<style>{`
+		  .scrollbar-hide::-webkit-scrollbar { display: none; }
+		  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+		`}</style>
+	  </div>
 			{/* Tab Content */}
 			<div className="mt-4 text-gray-700">
 				{batchesData && (
