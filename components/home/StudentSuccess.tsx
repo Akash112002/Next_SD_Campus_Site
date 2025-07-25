@@ -27,19 +27,17 @@ export default function StudentSuccess({
   return (
     <section className="bg-[#FDFBF6] py-8 px-4">
       <div className="max-w-6xl mx-auto text-center">
-      <h1 className="text-2xl py-2 -ml-2 font-semibold flex flex-row items-center gap-2">
-          {/* <Image src={SucessStoryImg} alt="success story" /> */}
-            Student Success
-            <span className="text-primary flex flex-row items-center gap-2">
-              {" "}
-              <BsHeartFill size={20} className="mt-2" /> Stories
-            </span>
-          </h1>
+      <div className="mb-6 text-left text-xl sm:text-2xl md:text-3xl font-semibold flex flex-row items-center gap-2" style={{fontFamily: 'inherit'}}>
+        Our Success
+        <span className="text-primary flex flex-row items-center gap-2">
+          <BsHeartFill size={20} className="mt-2" /> Stories
+        </span>
+      </div>
         {/* <div className="flex flex-col py-4">
           
         </div> */}
 
-        <Card className="bg-white p-4 shadow-md rounded-xl mb-6">
+        {/* <Card className="bg-white p-4 shadow-md rounded-xl mb-6">
           <div className="flex flex-col md:flex-row items-center">
             <div className="md:w-1/3 w-full flex justify-center mb-4 md:mb-0">
               <Image
@@ -72,11 +70,11 @@ export default function StudentSuccess({
               </div>
             </div>
           </div>
-        </Card>
+        </Card> */}
 
         <Carousel className="rounded-lg shadow-lg">
           <CarouselContent>
-            {testimonalData?.slice(1).map((testimonal: any, index: number) => (
+            {testimonalData?.map((testimonal: any, index: number) => (
               <CarouselItem className="basis-1/3" key={index}>
                 <Card key={index} className="bg-white shadow-sm relative p-4">
                   <div className="relative">

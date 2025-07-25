@@ -20,7 +20,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import useFetch from "@/hooks/use-fetch";
 import { createCta } from "@/actions/home";
-import { toast as Toast} from 'react-toastify';
+import { toast as Toast } from 'react-toastify';
 const formSchema = z.object({
   username: z.string().min(2, {
     message: "Username must be at least 2 characters.",
@@ -113,13 +113,24 @@ function QueryForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent className="max-w-full w-auto min-w-full z-50">
+                  <SelectItem value="Sainik">
+                    Sainik School - Class 6
+                  </SelectItem>
+                  <SelectItem value="Sainik">
+                    Sainik School - Class 9
+                  </SelectItem>
                   <SelectItem value="JNV">
-                    Jawahar Navodaya Vidyalaya Exams
+                    JNV School - Class 6
                   </SelectItem>
-                  <SelectItem value="sainik">
-                    Combo (Sainik, JNV, Tuition) Exams
+                  <SelectItem value="JNV">
+                    JNV School - Class 9
                   </SelectItem>
-                  <SelectItem value="tu">Tuition Classes</SelectItem>
+                  <SelectItem value="tuition">
+                    Tuition - Classe 9
+                  </SelectItem>
+                  <SelectItem value="tuition">
+                    Tuition - Classe 10
+                  </SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage className="text-red-600 mt-1" />

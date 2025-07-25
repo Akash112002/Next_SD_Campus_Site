@@ -605,7 +605,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                     placeholder="Add a comment..."
                   />
                   <Button
-                    className="text-orange-500 text-xl"
+                    className="text-xl"
                     onClick={handleSubmitComment}
                   // disabled={creatingDoubt ? false : true}
                   >
@@ -643,68 +643,73 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {quizDetails?.data?.not_attempted.map(
               (quiz: any, index: number) => (
-                <Card
-                  key={index}
-                  className="bg-gradient-to-br from-orange-50 via-white to-white border border-orange-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
-                >
-                  <div className="p-5 space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold">
-                        📝
+                <Link className="w-full"
+                  href={`/quiz-description/${quiz.id}`}>
+                  <Card
+                    key={index}
+                    className="bg-gradient-to-br from-orange-50 via-white to-white border border-orange-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
+                  >
+                    <div className="p-5 space-y-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold">
+                          📝
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-gray-800">
+                            {quiz.quiz_title}
+                          </h3>
+                          <p className="text-sm text-gray-500">
+                            {quiz.no_ques} Questions •{" "}
+                            {quiz.no_ques * quiz.eachQueMarks} Marks
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-800">
-                          {quiz.quiz_title}
-                        </h3>
-                        <p className="text-sm text-gray-500">
-                          {quiz.no_ques} Questions •{" "}
-                          {quiz.no_ques * quiz.eachQueMarks} Marks
-                        </p>
+
+                      <div className="flex justify-between items-center text-sm text-gray-600">
+                        <span>
+                          📅 {new Date(quiz.quiz_created_at).toLocaleDateString()}
+                        </span>
+                        <span className="font-medium">
+                          ⏳ {quiz.time_duration} mins
+                        </span>
                       </div>
-                    </div>
 
-                    <div className="flex justify-between items-center text-sm text-gray-600">
-                      <span>
-                        📅 {new Date(quiz.quiz_created_at).toLocaleDateString()}
-                      </span>
-                      <span className="font-medium">
-                        ⏳ {quiz.time_duration} mins
-                      </span>
+                      <Link href={`/quiz-description/${quiz.id}`} className="w-full">
+                        <Button
+                          className={`w-full mt-2 cursor-pointer ${quiz.is_attempted
+                            ? "bg-green-500 hover:bg-green-600"
+                            : "bg-orange-500 hover:bg-amber-600"} text-white transition`}
+                          disabled={quiz.is_attempted}
+                        >
+                          {quiz.is_attempted ? "View Quiz" : "Start Quiz"}
+                        </Button>
+                      </Link>
                     </div>
-
-                    <Button
-                      onClick={() => handleQuizButtonClick(quiz)}
-                      className={`w-full mt-2  cursor-pointer ${quiz.is_attempted
-                        ? "bg-green-500 hover:bg-green-600"
-                        : "bg-orange-500 hover:bg-amber-600"
-                        } text-white transition`}
-                    >
-                      {quiz.is_attempted ? "View Quiz" : "Start Quiz"}
-                    </Button>
-                  </div>
-                </Card>
+                  </Card>
+                </Link>
               )
             )}
           </div>
 
           {/* Quiz Popup Modal - Only one button centered on white bg */}
-          {showQuizPopup && (
+          {showQuizPopup && selectedQuiz && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
-              <Button
-                onClick={handleGoFullScreen}
-                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
-              >
-                Go Full Screen
-              </Button>
+              <Link href={`/quiz-description/${selectedQuiz.id}`}>
+                <Button
+                  className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
+                >
+                  Go Full Screen
+                </Button>
+              </Link>
             </div>
           )}
 
           {/* WeeklyTest Full Screen Overlay */}
-          {showWeeklyTest && (
+          {/* {showWeeklyTest && (
             <div className="fixed inset-0 z-[100] bg-white flex items-center justify-center">
               <WeeklyTestPage />
             </div>
-          )}
+          )} */}
         </div>
       )}
 

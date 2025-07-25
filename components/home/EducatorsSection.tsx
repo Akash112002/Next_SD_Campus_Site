@@ -151,7 +151,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
             className="absolute bottom-0 left-0 translate-y-full"
           />
         </span>{" "}
-        To learn from
+        to learn from
       </h2>
 
       <Swiper
