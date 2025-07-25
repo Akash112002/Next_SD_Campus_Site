@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import loginPopupImg from "@/assets/login-img/login-popup-img.png";
 import { signup } from "@/actions/home";
+import Cookies from 'js-cookie';
+import { setItem } from "@/lib/storage";
 
 type Props = {
   isOpen: boolean;
@@ -36,7 +38,8 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
       };
 
       const signupRes = await signup(data);
-      localStorage.setItem("authToken", signupRes?.data);
+      setItem("authToken", signupRes?.data);
+      Cookies.set('authToken', signupRes?.data, { expires: 7, path: '/' });
       router.push("/otp");
     } catch (err) {
       setError("Failed to send OTP. Try again.");
