@@ -33,14 +33,14 @@ function InspiredStudents() {
      <section className="px-10 py-8">
         <div className="flex flex-row py-1 mt-3">
           <h1 className="text-2xl font-semibold">
-            Inspired students.{" "}
-            <span className="text-primary">Inspired results</span>
+            Quality Education.{" "}
+            <span className="text-primary">Record Breaking Results</span>
           </h1>
         </div>
         <div className="text-gray-500 py-2">
-          <p>
+          {/* <p>
             Giving wings to a millions dreams,a million more to go
-          </p>
+          </p> */}
         </div>
 
         <Carousel className="rounded-lg shadow-lg">

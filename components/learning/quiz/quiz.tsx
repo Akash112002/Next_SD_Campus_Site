@@ -34,7 +34,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         {/* Banner */}
         <div className="relative w-full">
           <Image
-            src={quizeData?.banner || "/your-dynamic-image-path.png"}
+            src={quizeData?.banner}
             alt="Weekly Test Banner"
             width={1920}
             height={600}
@@ -107,7 +107,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
           className="flex gap-2 justify-center overflow-x-auto whitespace-nowrap w-full"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {questions.map((_, idx) => (
+          {questions.map((_: any, idx: any) => (
             <Button
               key={idx}
               onClick={() => setActiveQuestion(idx)}

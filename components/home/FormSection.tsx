@@ -16,8 +16,8 @@ export default function FormSection() {
         <Card className="w-full  items-center md:w-1/2 rounded-xl border-none bg-white shadow p-6 flex flex-col justify-between">
           <CardContent className="p-0 flex flex-col items-center text-center">
             <h2 className="font-bold text-2xl sm:text-3xl mb-6">
-              Book A <span className="text-orange-600">Free Demo Session</span>{" "}
-              Now
+              Book a <span className="text-orange-600">FREE Demo </span>{" "}
+               session now
             </h2>
             <div className="w-full">
               <QueryForm />
@@ -55,7 +55,7 @@ export default function FormSection() {
                 />
               </div>
               <span className="text-gray-700 text-sm font-medium">
-                100k+ Student Enrolled
+                1 Millions+ Students Already Attended Demo
               </span>
             </div>
           </CardContent>

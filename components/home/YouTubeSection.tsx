@@ -10,28 +10,24 @@ const playfair = Playfair_Display({
 export default function YouTubeSection() {
   const channels = [
     {
-      name: "SD Campus",
-      link: "https://www.youtube.com/@sdcampusofficial?sub_confirmation=1",
+      name: "SD CAMPUS : Sainik | JNV | RMS",
+      link: "https://www.youtube.com/@SDCAMPUSSAINIKJNVRMS",
     },
     {
       name: "SD CAMPUS : MyTuitionClass",
       link: "https://www.youtube.com/@sdcampusmytuitionclass?sub_confirmation=1",
     },
     {
-      name: "SD Campus Sainik & JNV School English",
-      link: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish?sub_confirmation=1",
+      name: "SD Campus",
+      link: "https://www.youtube.com/@sdcampusofficial?sub_confirmation=1",
     },
   ];
 
   return (
     <section className="py-14 px-6 md:px-10 bg-gradient-to-b from-white to-[#f3f4f6]">
-      <h2 className="lg:text-2xl text-lg font-semibold mb-10 text-center text-gray-900 font-geist">
-        Stay Tuned With{" "}
-        <span className="text-[#FF0000]  decoration-2">
-          SD Campus YouTube
-        </span>{" "}
-        Channels
-      </h2>
+      <div className="mb-6 text-left text-xl sm:text-2xl md:text-3xl font-semibold" style={{fontFamily: 'inherit', fontWeight: 600}}>
+        Stay Tuned With <span className="text-[#FF0000] font-semibold">SD Campus YouTube</span> Channels
+      </div>
 
       <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-8">
         {channels.map((channel) => (
