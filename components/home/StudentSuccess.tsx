@@ -1,14 +1,10 @@
-import React from "react";
-import SucessStoryImg from "@/assets/images/home/success-story.png";
+"use client";
 
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { BsBlockquoteLeft, BsHeartFill } from "react-icons/bs";
-import ReviewImg from "@/assets/images/home/review.gif";
-import ReviewAvatar from "@/assets/images/home/review-avatar.png";
+import { BsHeartFill } from "react-icons/bs";
 import { FaQuoteLeft, FaQuoteRight } from "react-icons/fa";
+
 import {
   Carousel,
   CarouselContent,
@@ -18,67 +14,46 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
-export default function StudentSuccess({
-  testimonalData,
-}: {
-  testimonalData: any;
-}) {
-  // console.log(testimonalData);
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function StudentSuccess({ testimonalData }: { testimonalData: any }) {
+  const [api, setApi] = useState<CarouselApi | null>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Auto slide logic
+  useEffect(() => {
+    if (!api) return;
+
+    intervalRef.current = setInterval(() => {
+      api.next(); // go to next slide
+    }, 2000); // every 2 seconds
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [api]);
+
   return (
     <section className="bg-[#FDFBF6] py-8 px-4">
-      <div className="max-w-6xl mx-auto text-center">
-      <div className="mb-6 text-left text-xl sm:text-2xl md:text-3xl font-semibold flex flex-row items-center gap-2" style={{fontFamily: 'inherit'}}>
-        Our Success
-        <span className="text-primary flex flex-row items-center gap-2">
-          <BsHeartFill size={20} className="mt-2" /> Stories
-        </span>
-      </div>
-        {/* <div className="flex flex-col py-4">
-          
-        </div> */}
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-6 text-xl sm:text-2xl md:text-3xl font-semibold flex items-center gap-2 font-sans">
+          Our Success{" "}
+          <span className="text-primary flex items-center gap-2">
+            <BsHeartFill size={20} className="mt-1" /> Stories
+          </span>
+        </div>
 
-        {/* <Card className="bg-white p-4 shadow-md rounded-xl mb-6">
-          <div className="flex flex-col md:flex-row items-center">
-            <div className="md:w-1/3 w-full flex justify-center mb-4 md:mb-0">
-              <Image
-                src={testimonalData?.[0]?.photo}
-                alt="Student"
-                width={180}
-                height={180}
-                className="rounded-lg object-cover"
-              />
-            </div>
-            <div className="md:w-2/3 text-center flex flex-col items-center">
-              <FaQuoteLeft className="text-primary w-6 h-6 mb-2 text-center" />
-              <p className="text-gray-700 mb-4 justify-center">
-                {testimonalData?.[0]?.message}
-              </p>
-              <div className="flex items-center gap-2">
-                <Image
-                  src={ReviewAvatar}
-                  alt="Avatar"
-                  width={40}
-                  height={40}
-                  className="rounded-full"
-                />
-                <div className="text-left">
-                  <p className="font-semibold text-xl">Ravi Sharma</p>
-                  <h1 className="text-xs font-bold text-gray-500">
-                    Rank -1 | Sainik Entrance Exam
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Card> */}
-
-        <Carousel className="rounded-lg shadow-lg w-full">
+        <Carousel setApi={setApi} className="w-full">
           <CarouselContent>
             {testimonalData?.map((testimonal: any, index: number) => (
-              <CarouselItem className="w-full basis-full px-0" key={index}>
-                <Card key={index} className="flex flex-col md:flex-row items-center bg-white shadow-lg border-l-8 border-orange-500 rounded-2xl p-6 md:p-8 max-w-2xl mx-auto relative overflow-hidden">
-                  <div className="flex-shrink-0 flex flex-col items-center w-full md:w-1/3 mb-4 md:mb-0">
-                    <div className="w-28 h-36 md:w-32 md:h-40 rounded-xl overflow-hidden border-4 border-orange-200 shadow-md mb-2 bg-gray-100">
+              <CarouselItem
+                key={index}
+                className="px-2 md:px-4 basis-full flex justify-center"
+              >
+                <Card className="w-full max-w-4xl flex flex-col md:flex-row items-center bg-white shadow-lg border-l-8 border-orange-500 rounded-2xl p-4 md:p-6">
+                  {/* Student Image and Info */}
+                  <div className="w-full md:w-1/3 flex flex-col items-center mb-4 md:mb-0">
+                    <div className="w-28 h-36 md:w-32 md:h-40 overflow-hidden rounded-xl border-4 border-orange-200 bg-gray-100 shadow-md mb-2">
                       <Image
                         src={testimonal?.photo}
                         alt="Student"
@@ -87,85 +62,33 @@ export default function StudentSuccess({
                         className="object-cover w-full h-full"
                       />
                     </div>
-                    <div className="flex flex-col items-center">
-                      <p className="text-lg font-bold text-orange-600 leading-tight">{testimonal?.studentName}</p>
-                      <p className="text-xs font-semibold text-gray-500">{testimonal?.exam}</p>
+                    <div className="text-center">
+                      <p className="text-lg font-bold text-orange-600">
+                        {testimonal?.studentName}
+                      </p>
+                      <p className="text-xs font-semibold text-gray-500">
+                        {testimonal?.exam}
+                      </p>
                     </div>
                   </div>
-                  <CardContent className="flex-1 flex flex-col justify-center items-start md:pl-8 p-0 w-full">
+
+                  {/* Message */}
+                  <CardContent className="w-full md:w-2/3 text-left md:pl-6 p-0">
                     <FaQuoteLeft className="text-orange-300 text-3xl mb-2" />
-                    <p className="text-base md:text-lg text-gray-700 font-medium mb-2 leading-relaxed">
+                    <p className="text-base sm:text-lg text-gray-700 font-medium mb-2 leading-relaxed">
                       {testimonal?.message}
                     </p>
-                    <FaQuoteRight className="text-orange-300 text-2xl mt-2 self-end" />
+                    <FaQuoteRight className="text-orange-300 text-2xl mt-2 float-right" />
                   </CardContent>
                 </Card>
               </CarouselItem>
             ))}
           </CarouselContent>
+
+          {/* Arrows - Optional (can be removed if you want clean autoplay only) */}
           <CarouselPrevious className="left-2" />
           <CarouselNext className="right-2" />
         </Carousel>
-
-        {/* <div className="flex gap-4 justify-center items-center">
-          <Button variant="ghost" size="icon">
-            <ChevronLeft className="w-5 h-5" />
-          </Button>
-
-          {[1, 2, 3].map((i) => (
-            <Card key={i} className="w-[250px] bg-white p-4 shadow-sm relative">
-              <div className="relative">
-                <Image
-                  src={ReviewImg}
-                  alt="Student"
-                  width={250}
-                  height={100}
-                  className="rounded-md object-cover"
-                />
-                <Button className="absolute bottom-2 right-2 bg-white rounded-full p-1 shadow">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="currentColor"
-                    viewBox="0 0 16 16"
-                    className="w-4 h-4 text-green-600"
-                  >
-                    <path d="M10.804 8 5.396 4.535v6.93z" />
-                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H2z" />
-                  </svg>
-                </Button>
-              </div>
-              <CardContent className="mt-3 p-0">
-                <p className="text-sm text-gray-600 mb-2 line-clamp-4">
-                  SD Campus Transformed My Approach To The BPSC Exam. The
-                  Faculty’s Guidance, Comprehensive Study Material, And Regular
-                  Mock Tests Were Pivotal In My Success.
-                </p>
-                <div className="flex items-center gap-2">
-                  <Image
-                    src={ReviewAvatar}
-                    alt="Avatar"
-                    width={32}
-                    height={32}
-                    className="rounded-full"
-                  />
-                  <div className="text-left">
-                    <p className="text-lg font-medium">Ravi Sharma</p>
-                    <p className="text-xs text-gray-400">
-                      Rank -1 | Sainik Entrance Exam
-                    </p>
-                  </div>
-                  
-                </div>
-              </CardContent>
-            
-               <FaQuoteRight className="absolute bottom-2 right-2 text-primary -mb-5 w-5 h-6" />
-            </Card>
-          ))}
-
-          <Button variant="ghost" size="icon">
-            <ChevronRight className="w-5 h-5" />
-          </Button>
-        </div> */}
       </div>
     </section>
   );
