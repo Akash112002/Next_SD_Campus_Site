@@ -5,10 +5,12 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import loginPopupImg from "@/assets/login-img/login-popup-img.png";
 import { signup } from "@/actions/home";
+
 import { verifyOtp, resendOtp } from "@/actions/home";
 import Cookies from "js-cookie";
 import { removeItem, setItem } from "@/lib/storage";
 import { removeCookie, setCookie } from "@/services/cookies";
+
 type Props = {
   isOpen: boolean;
   onClose: () => void;
@@ -56,6 +58,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
       
       setError("");
 
+
       const verifyOtpRes = await verifyOtp({ otp });
           console.log("verification response", verifyOtpRes);
       
@@ -97,6 +100,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
       // router.push("/dashboard");
       // For now, just close the popup
       onClose();
+
     }
   };
 

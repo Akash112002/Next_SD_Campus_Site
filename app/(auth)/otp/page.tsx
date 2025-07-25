@@ -64,13 +64,13 @@ export default function OTP() {
         },
       });
 
-      router.push("/learning/home");
+      router.replace("/learning/home");
     } else {
       removeItem("authToken");
       removeItem("userProfile");
       removeCookie("authUser");
       setError("Invalid OTP. Please try again.");
-      router.push("/");
+      // router.push("/");
     }
   };
 
