@@ -13,26 +13,14 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel";
-
+import Autoplay from "embla-carousel-autoplay";
 import { Card, CardContent } from "@/components/ui/card";
 
-export default function StudentSuccess({ testimonalData }: { testimonalData: any }) {
-  const [api, setApi] = useState<CarouselApi | null>(null);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Auto slide logic
-  useEffect(() => {
-    if (!api) return;
-
-    intervalRef.current = setInterval(() => {
-      api.next(); // go to next slide
-    }, 2000); // every 2 seconds
-
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [api]);
-
+export default function StudentSuccess({
+  testimonalData,
+}: {
+  testimonalData: any;
+}) {
   return (
     <section className="bg-[#FDFBF6] py-8 px-4">
       <div className="max-w-6xl mx-auto">
@@ -43,7 +31,16 @@ export default function StudentSuccess({ testimonalData }: { testimonalData: any
           </span>
         </div>
 
-        <Carousel setApi={setApi} className="w-full">
+        <Carousel
+          plugins={[
+            Autoplay({
+              delay: 2000, 
+              stopOnInteraction: true, 
+              stopOnMouseEnter: true,
+            }),
+          ]}
+          className="w-full"
+        >
           <CarouselContent>
             {testimonalData?.map((testimonal: any, index: number) => (
               <CarouselItem
