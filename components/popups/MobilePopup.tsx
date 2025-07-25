@@ -5,7 +5,10 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import loginPopupImg from "@/assets/login-img/login-popup-img.png";
 import { signup } from "@/actions/home";
-
+import { verifyOtp, resendOtp } from "@/actions/home";
+import Cookies from "js-cookie";
+import { removeItem, setItem } from "@/lib/storage";
+import { removeCookie, setCookie } from "@/services/cookies";
 type Props = {
   isOpen: boolean;
   onClose: () => void;
@@ -13,33 +16,87 @@ type Props = {
 };
 
 const MobilePopup = ({ isOpen, onClose, children }: Props) => {
+
   const [mobile, setMobile] = useState("");
+  const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
+  const [step, setStep] = useState<"mobile" | "otp">("mobile");
   const router = useRouter();
 
+
+  // Handle mobile submit (Send OTP)
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    if (!mobile.trim()) {
-      setError("Mobile number is required.");
-      return;
-    }
-
-    try {
+    if (step === "mobile") {
+      if (!mobile.trim()) {
+        setError("Mobile number is required.");
+        return;
+      }
+      try {
+        setError("");
+        const data = {
+          user_phone: mobile,
+          utm_campaign: "direct",
+          utm_medium: "signup",
+          utm_source: "sdcampusweb",
+          platform: "website",
+        };
+        const signupRes = await signup(data);
+        // localStorage.setItem("authToken", signupRes?.data);
+        setStep("otp");
+      } catch (err) {
+        setError("Failed to send OTP. Try again.");
+      }
+    } else if (step === "otp") {
+      // Here you would verify the OTP (add your logic)
+      if (!otp.trim()) {
+        setError("OTP is required.");
+        return;
+      }
+      
       setError("");
-      const data = {
-        user_phone: mobile,
-        utm_campaign: "direct",
-        utm_medium: "signup",
-        utm_source: "sdcampusweb",
-        platform: "website",
-      };
 
-      const signupRes = await signup(data);
-      localStorage.setItem("authToken", signupRes?.data);
-      router.push("/otp");
-    } catch (err) {
-      setError("Failed to send OTP. Try again.");
+      const verifyOtpRes = await verifyOtp({ otp });
+          console.log("verification response", verifyOtpRes);
+      
+          if (verifyOtpRes?.status) {
+            const token = verifyOtpRes?.data?.token;
+            const responseInfo = verifyOtpRes?.data;
+            setItem("authToken", token);
+            if (responseInfo) {
+              setItem(
+                "userProfile",
+                JSON.stringify({
+                  name: responseInfo?.name,
+                  email: responseInfo?.email,
+                  mobile: responseInfo?.mobileNumber ?? "",
+                  profilePhoto: responseInfo?.profilePhoto ?? "",
+                })
+              );
+            }
+      
+            setCookie("authUser", {
+              token: token,
+              profile: {
+                name: responseInfo?.name,
+                email: responseInfo?.email,
+                mobile: responseInfo?.mobileNumber ?? "",
+                profilePhoto: responseInfo?.profilePhoto ?? "",
+                enrollId: responseInfo?.enrollId ?? "",
+              },
+            });
+          } else {
+            removeItem("authToken");
+            removeItem("userProfile");
+            removeCookie("authUser");
+            setError("Invalid OTP. Please try again.");
+          }
+
+          window.location.reload();
+      // Example: localStorage.setItem("authToken", "dummy-token");
+      // router.push("/dashboard");
+      // For now, just close the popup
+      onClose();
     }
   };
 
@@ -79,6 +136,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
           className="mx-auto mb-4 rounded-full"
         />
 
+
         <form onSubmit={handleSubmit}>
           {/* Heading */}
           <h1 className="text-2xl font-bold flex justify-center mb-1">
@@ -88,19 +146,36 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
             </span>
           </h1>
           <p className="mb-4 text-gray-600 text-sm flex justify-center">
-            Please enter your mobile number to Login
+            {step === "mobile"
+              ? "Please enter your mobile number to Login"
+              : `OTP sent to +91-${mobile}`}
           </p>
 
           {/* Mobile Input */}
-          <input
-            type="tel"
-            pattern="[0-9]{10}"
-            maxLength={10}
-            placeholder="Mobile"
-            value={mobile}
-            onChange={(e) => setMobile(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
-          />
+          {step === "mobile" && (
+            <input
+              type="tel"
+              pattern="[0-9]{10}"
+              maxLength={10}
+              placeholder="Mobile"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
+            />
+          )}
+
+          {/* OTP Input */}
+          {step === "otp" && (
+            <input
+              type="text"
+              pattern="[0-9]{4,6}"
+              maxLength={6}
+              placeholder="Enter OTP"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              className="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
+            />
+          )}
 
           {/* Error Message */}
           {error && <p className="text-red-600 text-sm mb-2">{error}</p>}
@@ -110,7 +185,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
             type="submit"
             className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition cursor-pointer"
           >
-            Send OTP
+            {step === "mobile" ? "Send OTP" : "Submit OTP"}
           </button>
         </form>
 
