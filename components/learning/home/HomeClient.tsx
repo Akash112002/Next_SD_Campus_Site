@@ -272,11 +272,11 @@ const HomeClient = () => {
             <h3 className="text-xl font-semibold mb-2">Need Our Help?</h3>
 
             <a
-              href="tel:+917428394524"
+              href="tel:+918130700157"
               className="flex items-center justify-center gap-3 text-orange-600 border border-orange-500 px-5 py-3 rounded-lg w-60 mb-3 font-medium text-base hover:shadow transition"
             >
               <FaPhoneAlt className="text-xl" />
-              Call +917428394524
+              Call +918130700157 / 8130700156
             </a>
 
             <a

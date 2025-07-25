@@ -99,12 +99,12 @@ const SubjectDetails = () => {
                                 </h4>
                                 )}
                                 
-                                <a
+                                <button
                                     // href={`/learning/live-lecture`}
                                     className="block w-full mt-3 bg-orange-600 text-white text-center py-2 rounded-md hover:bg-orange-700 transition"
                                 >
                                     Study
-                                </a>
+                                </button>
 
                             </div>
                             </Link>
@@ -141,7 +141,7 @@ const SubjectDetails = () => {
                                 <button
                                     className="flex items-center gap-2 px-4 py-2 text-orange-500 text-sm rounded-md transition"
                                     onClick={() =>
-                                        window.open("/path-to-your-pdf.pdf", "_blank")
+                                        window.open(`${item?.res[0]?.file?.fileLoc}`, "_blank")
                                     }
                                 >
                                     <Eye size={20} />
