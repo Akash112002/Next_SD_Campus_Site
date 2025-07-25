@@ -72,55 +72,33 @@ export default function StudentSuccess({
           </div>
         </Card> */}
 
-        <Carousel className="rounded-lg shadow-lg">
+        <Carousel className="rounded-lg shadow-lg w-full">
           <CarouselContent>
             {testimonalData?.map((testimonal: any, index: number) => (
-              <CarouselItem className="basis-1/3" key={index}>
-                <Card key={index} className="bg-white shadow-sm relative p-4">
-                  <div className="relative">
-                    <Image
-                      src={testimonal?.photo}
-                      alt="Student"
-                      width={350}
-                      height={100}
-                      className="rounded-md object-cover"
-                    />
-                    {/* <Button className="absolute bottom-2 right-2 bg-white rounded-full p-1 shadow">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="currentColor"
-                        viewBox="0 0 16 16"
-                        className="w-4 h-4 text-green-600"
-                      >
-                        <path d="M10.804 8 5.396 4.535v6.93z" />
-                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H2z" />
-                      </svg>
-                    </Button> */}
+              <CarouselItem className="w-full basis-full px-0" key={index}>
+                <Card key={index} className="flex flex-col md:flex-row items-center bg-white shadow-lg border-l-8 border-orange-500 rounded-2xl p-6 md:p-8 max-w-2xl mx-auto relative overflow-hidden">
+                  <div className="flex-shrink-0 flex flex-col items-center w-full md:w-1/3 mb-4 md:mb-0">
+                    <div className="w-28 h-36 md:w-32 md:h-40 rounded-xl overflow-hidden border-4 border-orange-200 shadow-md mb-2 bg-gray-100">
+                      <Image
+                        src={testimonal?.photo}
+                        alt="Student"
+                        width={128}
+                        height={160}
+                        className="object-cover w-full h-full"
+                      />
+                    </div>
+                    <div className="flex flex-col items-center">
+                      <p className="text-lg font-bold text-orange-600 leading-tight">{testimonal?.studentName}</p>
+                      <p className="text-xs font-semibold text-gray-500">{testimonal?.exam}</p>
+                    </div>
                   </div>
-                  <CardContent className="mt-3 p-0">
-                    <p className="text-sm text-gray-600 mb-2 line-clamp-4">
+                  <CardContent className="flex-1 flex flex-col justify-center items-start md:pl-8 p-0 w-full">
+                    <FaQuoteLeft className="text-orange-300 text-3xl mb-2" />
+                    <p className="text-base md:text-lg text-gray-700 font-medium mb-2 leading-relaxed">
                       {testimonal?.message}
                     </p>
-                    <div className="flex items-center gap-2">
-                      <Image
-                        src={ReviewAvatar}
-                        alt="Avatar"
-                        width={32}
-                        height={32}
-                        className="rounded-full"
-                      />
-                      <div className="text-left">
-                        <p className="text-lg font-medium">
-                          {testimonal?.studentName}
-                        </p>
-                        <p className="text-xs text-gray-400">
-                          {testimonal?.exam}
-                        </p>
-                      </div>
-                    </div>
+                    <FaQuoteRight className="text-orange-300 text-2xl mt-2 self-end" />
                   </CardContent>
-
-                  <FaQuoteRight className="absolute bottom-2 right-2 text-primary -mb-3 w-5 h-6" />
                 </Card>
               </CarouselItem>
             ))}
