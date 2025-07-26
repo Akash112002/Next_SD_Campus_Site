@@ -1,14 +1,14 @@
 import React from "react";
 import "@/assets/css/common.css";
-export async function generateMetadata() {
-  return {
-    title: "terms-and-conditions",
-    description: "terms-and-conditions",
-    alternates: {
-      canonical: "terms-and-conditions/",
-    },
-  };
-}
+// export async function generateMetadata() {
+//   return {
+//     title: "terms-and-conditions",
+//     description: "terms-and-conditions",
+//     alternates: {
+//       canonical: "terms-and-conditions/",
+//     },
+//   };
+// }
 function TermCondition() {
   return (
     <div className="container flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-3">

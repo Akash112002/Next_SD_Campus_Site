@@ -1,14 +1,14 @@
 import React from "react";
 import "@/assets/css/common.css";
-export async function generateMetadata() {
-  return {
-    title: "privacy-policy",
-    description: "privacy-policy",
-    alternates: {
-      canonical: "privacy-policy/",
-    },
-  };
-}
+// export async function generateMetadata() {
+//   return {
+//     title: "privacy-policy",
+//     description: "privacy-policy",
+//     alternates: {
+//       canonical: "privacy-policy/",
+//     },
+//   };
+// }
 function PrivacyPolicy() {
   return (
     <div className="flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-5">
