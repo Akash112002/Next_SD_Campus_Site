@@ -33,7 +33,7 @@ function StudyResources() {
 
   return (
     <section className="px-4 sm:px-6 py-12 md:px-10 overflow-hidden w-full">
-      <div className="mb-6 text-left text-xl sm:text-2xl md:text-3xl font-semibold">
+      <div className="mb-6 text-left text-base sm:text-xl md:text-2xl font-semibold whitespace-nowrap overflow-x-auto">
         Study Resources for <span className="text-primary font-semibold">School Entrance Exam Preparation</span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-4 gap-4 sm:gap-2 justify-center">

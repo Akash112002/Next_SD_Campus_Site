@@ -109,14 +109,21 @@ export default function SainikSchoolPage({
             </p>
 
             {/* Feature Icons */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-2 sm:gap-3">
               {batchDetails?.batchFeatures?.map((item: any, idx: number) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 border rounded-lg p-2 shadow-sm text-sm"
+                  className="flex items-center gap-2 border rounded-lg p-2 shadow-sm text-xs sm:text-sm min-w-0 w-full bg-white"
+                  style={{ minHeight: 48 }}
                 >
-                  <Image src={item.icon} alt="feature" width={35} height={35} />
-                  <span className="capitalize">{item.feature}</span>
+                  <Image 
+                    src={item.icon} 
+                    alt={item.feature || 'feature'} 
+                    width={28} 
+                    height={28} 
+                    className="min-w-[28px] min-h-[28px] sm:w-[35px] sm:h-[35px] object-contain" 
+                  />
+                  <span className="capitalize truncate block w-full">{item.feature}</span>
                 </div>
               ))}
             </div>

@@ -7,7 +7,6 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { formatDistanceToNowStrict, parseISO, isValid } from "date-fns";
 
 import { Badge } from "@/components/ui/badge";
@@ -85,6 +84,8 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   } = useFetch(createBatchDoubtComment);
 
   const [comment, setComment] = useState("");
+  const [chatMessages, setChatMessages] = useState<string[]>([]);
+  const [selectedMessages, setSelectedMessages] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedDoubtId, setSelectedDoubtId] = useState<string | null>(null);
 
@@ -139,9 +140,10 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   }, [dataCreated]);
 
   const handleSubmitComment = async () => {
-    console.log(selectedDoubtId, comment, "test frm data");
     if (!selectedDoubtId || !comment.trim()) return;
-
+    // Add message to chat box
+    setChatMessages((prev) => [...prev, comment]);
+    setComment("");
     await fnCreateDoubts({
       batchDoubtId: selectedDoubtId,
       msg: comment,
@@ -395,19 +397,8 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                         className="w-full border border-orange-200 rounded-xl shadow-sm transition hover:shadow-md"
                       >
                         <div className="flex flex-col p-4 gap-2">
-                          {/* Top - Avatar and User Info */}
+                          {/* Top - User Info (avatar removed) */}
                           <div className="flex items-center gap-4">
-                            <Avatar className="h-12 w-12">
-                              <AvatarImage
-                                src={
-                                  doubt.user?.profilePhoto ||
-                                  "/assets/images/my-courses/doubt.png"
-                                }
-                              />
-                              <AvatarFallback>
-                                {doubt.user?.name?.[0] || "?"}
-                              </AvatarFallback>
-                            </Avatar>
                             <div>
                               <h3 className="font-semibold text-base text-gray-800">
                                 {doubt.user?.name || "Anonymous"}
@@ -490,21 +481,8 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                         className="w-full border border-orange-200 rounded-xl shadow-sm transition hover:shadow-md"
                       >
                         <div className="flex flex-col p-4 gap-2">
-                          {/* Top - Avatar and User Info */}
+                          {/* Top - User Info (avatar removed) */}
                           <div className="flex items-center gap-4">
-                            <Avatar className="h-12 w-12">
-                              {doubt?.user?.profilePhoto ? (
-                                <AvatarImage
-                                  src={doubt.user?.profilePhoto || DoubtsImg}
-                                />
-                              ) : (
-                                <Image alt="doubt icon" src={DoubtsImg} />
-                              )}
-
-                              <AvatarFallback>
-                                {doubt.user?.name?.[0] || "?"}
-                              </AvatarFallback>
-                            </Avatar>
                             <div>
                               <h3 className="font-semibold text-base text-gray-800">
                                 {doubt.user?.name || "Anonymous"}
@@ -584,40 +562,89 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           {/* Comment Popup */}
           {showCommentPopup && (
             <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-[1000]">
-              <div className="bg-white w-full max-w-md p-6 rounded-xl relative">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">
-                  Comments
-                </h2>
-                <hr className="mb-4" />
-                <p className="text-gray-500 mb-4 text-center">
-                  No comment, be the first one to comment
-                </p>
-                <div className="flex items-center gap-2 border-t pt-3">
-                  <Avatar className="h-10 w-10">
-                    <AvatarImage src="/avatar-user.png" />
-                    <AvatarFallback>U</AvatarFallback>
-                  </Avatar>
+              <div className="bg-white w-full max-w-md p-0 rounded-xl relative flex flex-col h-[70vh]">
+                <div className="flex items-center justify-between px-6 py-4 border-b">
+                  <h2 className="text-xl font-bold text-gray-800">Comments</h2>
+                  <Button
+                    className="text-gray-400 hover:text-gray-600 text-2xl px-2 py-0 bg-transparent hover:bg-gray-100"
+                    onClick={() => setShowCommentPopup(false)}
+                  >
+                    &times;
+                  </Button>
+                </div>
+                {/* Chat messages area */}
+                {/* Delete selected messages button */}
+                {selectedMessages.length > 0 && (
+                  <div className="flex justify-end px-6 pt-2">
+                    <button
+                      type="button"
+                      className="text-gray-400 hover:text-red-500 focus:outline-none"
+                      title="Delete selected messages"
+                      onClick={() => {
+                        setChatMessages(msgs => msgs.filter((_, i) => !selectedMessages.includes(i)));
+                        setSelectedMessages([]);
+                      }}
+                    >
+                      {/* Trash/Bucket icon */}
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 6h18M9 6V4a2 2 0 012-2h2a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" />
+                      </svg>
+                    </button>
+                  </div>
+                )}
+                <div className="flex-1 overflow-y-auto px-6 py-4 bg-gray-50" id="chat-messages">
+                  {chatMessages.length === 0 && (
+                    <div className="text-center text-gray-400 text-sm">No comments yet. Be the first one to comment.</div>
+                  )}
+                  {chatMessages.map((msg, idx) => (
+                    <div
+                      key={idx}
+                      className={`flex items-end mb-2 justify-end group cursor-pointer select-none ${selectedMessages.includes(idx) ? 'ring-2 ring-red-400 bg-red-50' : ''}`}
+                      onClick={() => {
+                        setSelectedMessages(selected =>
+                          selected.includes(idx)
+                            ? selected.filter(i => i !== idx)
+                            : [...selected, idx]
+                        );
+                      }}
+                    >
+                      <div className="flex flex-col items-end relative w-full">
+                        <div className="bg-orange-100 text-orange-800 px-4 py-2 rounded-lg max-w-xs text-sm shadow">
+                          {msg}
+                        </div>
+                        <span className="text-xs text-gray-400 mt-1">You</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {/* Input area */}
+                <form
+                  className="flex items-center gap-2 border-t px-6 py-4 bg-white"
+                  onSubmit={e => {
+                    e.preventDefault();
+                    if (comment.trim()) handleSubmitComment();
+                  }}
+                >
                   <input
                     type="text"
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none"
-                    placeholder="Add a comment..."
+                    placeholder="Type your message..."
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (comment.trim()) handleSubmitComment();
+                      }
+                    }}
                   />
                   <Button
-                    className="text-xl"
-                    onClick={handleSubmitComment}
-                  // disabled={creatingDoubt ? false : true}
+                    type="submit"
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2 rounded-md font-semibold"
                   >
-                    📩
+                    Send
                   </Button>
-                </div>
-                <Button
-                  className="absolute top-2 right-3 text-gray-400 hover:text-gray-600 text-2xl"
-                  onClick={() => setShowCommentPopup(false)}
-                >
-                  &times;
-                </Button>
+                </form>
               </div>
             </div>
           )}

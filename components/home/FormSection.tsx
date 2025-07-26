@@ -54,7 +54,7 @@ export default function FormSection() {
                   className="rounded-full border-2 border-white"
                 />
               </div>
-              <span className="text-gray-700 text-sm font-medium">
+              <span className="text-gray-700 text-xs sm:text-sm font-medium whitespace-nowrap">
                 1 Millions+ Students Already Attended Demo
               </span>
             </div>
