@@ -25,7 +25,7 @@ const Enroll: React.FC<Props> = ({
 }) => {
   const withBookPrice = 1500; // Price for the book
   const [withBook, setWithBook] = useState(false);
-  const [showCouponInput, setShowCouponInput] = useState(false);
+  // const [showCouponInput, setShowCouponInput] = useState(false);
   const [couponCode, setCouponCode] = useState("");
   const [couponError, setCouponError] = useState("");
   const [couponSuccess, setCouponSuccess] = useState("");
@@ -130,7 +130,7 @@ const Enroll: React.FC<Props> = ({
                   </span>
                 </div>
                 <div className="flex justify-between text-sm text-gray-600 mt-2">
-                  <p>Batch Valid for 6 months Till Dec 02, 2025</p>
+                  <p>Batch Valid for 6 months</p>
                   <button className="text-orange-600 hover:underline">
                     Change Validity
                   </button>
@@ -169,7 +169,7 @@ const Enroll: React.FC<Props> = ({
 
                   {/* Coupon Input */}
                   <div className="flex items-center border rounded px-2 py-1 justify-between min-h-[40px] w-full">
-                    {!showCouponInput ? (
+                    {/* {!showCouponInput ? (
                       <button
                         className="text-gray-500 w-full text-left hover:underline focus:outline-none"
                         type="button"
@@ -177,13 +177,14 @@ const Enroll: React.FC<Props> = ({
                       >
                         Have Coupon code?
                       </button>
-                    ) : (
+                    ) : ( */}
                       <div className="flex items-center gap-2 w-full ml-2">
                         <Input
-                          className="h-8 text-sm w-32"
-                          placeholder="Enter coupon"
+                          className="h-8 text-sm w-50"
+                          placeholder="Have Coupon code?"
                           value={couponCode}
-                          onChange={(e) => setCouponCode(e.target.value)}
+                          onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                          style={{ textTransform: 'uppercase' }}
                         />
                         <Button
                           className="text-orange-200 hover:underline text-sm cursor-pointer"
@@ -250,7 +251,7 @@ const Enroll: React.FC<Props> = ({
                         </Button>
                         {/* Coupon feedback */}
                       </div>
-                    )}
+                    {/* ) } */}
                   </div>
                   {couponError && (
                     <div className="text-red-500 text-xs mt-1">

@@ -107,24 +107,36 @@ export default function LiveLecture({ params }: { params: any }) {
           </div>
 
           {showComments && (
-            <div className="mt-4 space-y-4 max-h-[300px] overflow-y-auto">
+            <div className="mt-4 flex flex-col gap-2 max-h-[300px] overflow-y-auto bg-gray-50 rounded-md p-2">
+              {/* Chat messages */}
               {comments.map((c, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <img src={c.avatar} className="w-8 h-8 rounded-full" alt="User" />
-                  <div className="bg-white p-2 rounded-md shadow text-sm">
-                    <strong>{c.name || "User"}:</strong> {c.text}
+                <div key={i} className={`flex ${c.name === 'Anonymous' ? 'justify-end' : 'justify-start'} w-full`}>
+                  <div className={`rounded-lg px-4 py-2 max-w-[80%] text-sm shadow ${c.name === 'Anonymous' ? 'bg-orange-100 text-orange-800' : 'bg-white text-gray-800'}`}>
+                    {c.text}
                   </div>
                 </div>
               ))}
-
-              <input
-                type="text"
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Write a comment..."
-                className="w-full mt-2 border p-2 rounded-md text-sm"
-              />
+              {/* Comment input area */}
+              <form
+                className="flex gap-2 mt-2"
+                onSubmit={handleCommentSubmit}
+              >
+                <input
+                  type="text"
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Type your message..."
+                  className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-400 text-sm bg-white"
+                />
+                <button
+                  type="submit"
+                  className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md font-semibold shadow"
+                  disabled={!comment.trim()}
+                >
+                  Send
+                </button>
+              </form>
             </div>
           )}
         </div>
