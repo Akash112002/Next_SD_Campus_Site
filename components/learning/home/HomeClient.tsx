@@ -49,7 +49,7 @@ const HomeClient = () => {
     getBannerData();
     getBatchClasses();
   }, []);
-
+console.log("Batch Details:", batchDetails);
   async function todayClassesLoad() {
     await fetchTodayClasses();
     // console.log("Today Classes API response:", res);
@@ -223,7 +223,7 @@ const HomeClient = () => {
                       </Link>
                       <Link
                         className="w-full"
-                        href={`/${batch?.batchSlug || ''}/${batch?.category?.batchSlug}`}
+                        href={`/${batch?.category?.slug}/${batch?.batchSlug || ''}`}
                       >
                         <Button className="w-full h-[46px] cursor-pointer rounded-[6px] border border-[#FF3D00] bg-[#FF3D00] text-white font-medium">
                           Buy Now
