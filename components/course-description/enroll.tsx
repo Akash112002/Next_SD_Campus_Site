@@ -30,6 +30,8 @@ const Enroll: React.FC<Props> = ({
   const [couponError, setCouponError] = useState("");
   const [couponSuccess, setCouponSuccess] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const [couponId, setCouponId] = useState<string | null>(null);
+  const [discountPrice, setDiscountPrice] = useState<number>(0);
   if (!isOpen) {
     return <></>;
   }
@@ -44,6 +46,10 @@ console.log("batchDetails", batchDetails);
     if (withBook) {
       amount += withBookPrice;
     }
+    amount -= discountPrice; // Apply discount if any
+    if (amount <= 0) {
+      amount = 1; // Ensure amount is not negative
+    }
     const course = batchDetails;
     const from = localStorage.getItem("from");
     const selectedPlan = localStorage.getItem("selectedPlan");
@@ -51,7 +57,7 @@ console.log("batchDetails", batchDetails);
     const totalAmountOfInstallment = localStorage.getItem(
       "totalAmountOfInstallment"
     );
-    const CouponId = localStorage.getItem("CouponId");
+    // const CouponId = localStorage.getItem("CouponId");
     let dataForGenerate = {
       batchId: course?.id,
       amount: amount.toFixed(2),
@@ -64,7 +70,9 @@ console.log("batchDetails", batchDetails);
       utm_medium: "",
       utm_source: "",
       platform: "website",
-      couponId: CouponId,
+      couponId: couponId,
+      withBook: withBook,
+      withBookPrice: withBook ? withBookPrice : 0,
       validityId: "", // Added validityId to the object
     };
     if (selectedValidity?.id !== "" || selectedValidity?.validityId !== "") {
@@ -233,10 +241,8 @@ console.log("batchDetails", batchDetails);
                                   }`
                                 );
                                 setCouponError("");
-                                localStorage.setItem(
-                                  "CouponId",
-                                  couponData.id || couponData.couponId || ""
-                                );
+                                setCouponId(couponData.id || couponData.couponId || "");
+                                setDiscountPrice(discountAmount);
                               } else {
                                 setCouponError("Invalid coupon code.");
                                 setCouponSuccess("");
