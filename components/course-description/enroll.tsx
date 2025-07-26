@@ -33,7 +33,7 @@ const Enroll: React.FC<Props> = ({
   if (!isOpen) {
     return <></>;
   }
-
+console.log("batchDetails", batchDetails);
   const makePayment = async () => {
     let amount;
     if (selectedValidity?.salePrice) {
@@ -53,7 +53,7 @@ const Enroll: React.FC<Props> = ({
     );
     const CouponId = localStorage.getItem("CouponId");
     let dataForGenerate = {
-      linkwith: course?.id,
+      batchId: course?.id,
       amount: amount.toFixed(2),
       coins: 0,
       isEmi: from !== "emi" ? false : true,

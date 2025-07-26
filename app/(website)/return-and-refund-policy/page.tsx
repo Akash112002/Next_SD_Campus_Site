@@ -1,14 +1,14 @@
 import React from "react";
 import { FaPhone } from "react-icons/fa";
-export async function generateMetadata() {
-  return {
-    title: "return-and-refund-policy",
-    description: "return-and-refund-policy",
-    alternates: {
-      canonical: "return-and-refund-policy/",
-    },
-  };
-}
+// export async function generateMetadata() {
+//   return {
+//     title: "return-and-refund-policy",
+//     description: "return-and-refund-policy",
+//     alternates: {
+//       canonical: "return-and-refund-policy/",
+//     },
+//   };
+// }
 function page() {
   return (
     <div className="container flex flex-col h-full bg-gray-200">
