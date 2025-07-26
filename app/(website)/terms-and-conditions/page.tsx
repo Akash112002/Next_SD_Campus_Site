@@ -1,5 +1,14 @@
 import React from "react";
-import "@/assets/css/common.css"
+import "@/assets/css/common.css";
+export async function generateMetadata() {
+  return {
+    title: "terms-and-conditions",
+    description: "terms-and-conditions",
+    alternates: {
+      canonical: "terms-and-conditions/",
+    },
+  };
+}
 function TermCondition() {
   return (
     <div className="container flex flex-col h-full bg-gray-100 text-gray-600 px-5 py-3">
@@ -37,23 +46,21 @@ function TermCondition() {
         cookies in agreement with the SD Campus's Privacy Policy.
       </p>
       <p>
-        Most
-        interactive websites use cookies to let us retrieve the user's details
-        for each visit. Cookies are used by our website to enable the
+        Most interactive websites use cookies to let us retrieve the user's
+        details for each visit. Cookies are used by our website to enable the
         functionality of certain areas to make it easier for people visiting our
         website. Some of our affiliate/advertising partners may also use
         cookies.
       </p>
       <h2 className="text-2xl font-bold py-4">License</h2>
       <p>
-        Unless otherwise stated, SD Campus and/or its licensors own the intellectual
-        property rights for all material on SD Campus. All intellectual property rights
-        are reserved. You may access this from SD Campus for your own personal use subjected
-        to restrictions set in these terms and conditions.
+        Unless otherwise stated, SD Campus and/or its licensors own the
+        intellectual property rights for all material on SD Campus. All
+        intellectual property rights are reserved. You may access this from SD
+        Campus for your own personal use subjected to restrictions set in these
+        terms and conditions.
       </p>
-      <p>
-        You must not:
-      </p>
+      <p>You must not:</p>
       <ul className="px-6 text-x">
         <li>Republish material from SD Campus</li>
         <li>Sell, rent or sub-license material from SD Campus</li>
@@ -61,34 +68,39 @@ function TermCondition() {
         <li>Redistribute content from SD Campus</li>
       </ul>
       <p>
-        You hereby grant SD Campus a non-exclusive license to use, reproduce, edit and
-        authorize others to use, reproduce and edit any of your Comments in any and all forms,
-        formats or media.
+        You hereby grant SD Campus a non-exclusive license to use, reproduce,
+        edit and authorize others to use, reproduce and edit any of your
+        Comments in any and all forms, formats or media.
       </p>
       <h2 className="text-2xl font-bold py-4">Hyperlinking to our Content</h2>
       <p>
-        The following organizations may link to our Website without prior written approval:
+        The following organizations may link to our Website without prior
+        written approval:
       </p>
-      <ul className='px-8'>
+      <ul className="px-8">
         <li>Government agencies;</li>
         <li>Search engines;</li>
         <li>News organizations;</li>
-        <li>Online directory distributors may link to our Website in the same manner as they
-          hyperlink to the Websites of other listed businesses;
+        <li>
+          Online directory distributors may link to our Website in the same
+          manner as they hyperlink to the Websites of other listed businesses;
         </li>
-        <li>System wide Accredited Businesses except soliciting non-profit organizations,
-          charity shopping malls, and charity fundraising groups which may not hyperlink to
-          our Web site.
+        <li>
+          System wide Accredited Businesses except soliciting non-profit
+          organizations, charity shopping malls, and charity fundraising groups
+          which may not hyperlink to our Web site.
         </li>
       </ul>
       <p className="py-4">
-        These organizations may link to our home page, to publications or to other Website
-        information so long as the link: (a) is not in any way deceptive; (b) does not falsely
-        imply sponsorship, endorsement or approval of the linking party and its products and/or
-        services; and (c) fits within the context of the linking party's site.
+        These organizations may link to our home page, to publications or to
+        other Website information so long as the link: (a) is not in any way
+        deceptive; (b) does not falsely imply sponsorship, endorsement or
+        approval of the linking party and its products and/or services; and (c)
+        fits within the context of the linking party's site.
       </p>
       <p>
-        We may consider and approve other link requests from the following types of organizations:
+        We may consider and approve other link requests from the following types
+        of organizations:
       </p>
       <ul className="px-6 py-2">
         <li>commonly-known consumer and/or business information sources;</li>
@@ -100,96 +112,123 @@ function TermCondition() {
         <li>educational institutions and trade associations.</li>
       </ul>
       <p>
-        We will approve link requests from these organizations if we decide that:
-        (a) the link would not make us look unfavorably to ourselves or to our accredited businesses;
-        (b) the organization does not have any negative records with us;
-        (c) the benefit to us from the visibility of the hyperlink compensates the absence of SD Campus; and
-        (d) the link is in the context of general resource information.
+        We will approve link requests from these organizations if we decide
+        that: (a) the link would not make us look unfavorably to ourselves or to
+        our accredited businesses; (b) the organization does not have any
+        negative records with us; (c) the benefit to us from the visibility of
+        the hyperlink compensates the absence of SD Campus; and (d) the link is
+        in the context of general resource information.
       </p>
       <p>
-        These organizations may link to our home page so long as the link: (a) is not in any way deceptive;
-        (b) does not falsely imply sponsorship, endorsement or approval of the linking party and its products
-        or services; and (c) fits within the context of the linking party's site.
+        These organizations may link to our home page so long as the link: (a)
+        is not in any way deceptive; (b) does not falsely imply sponsorship,
+        endorsement or approval of the linking party and its products or
+        services; and (c) fits within the context of the linking party's site.
       </p>
       <p>
-        If you are one of the organizations listed in paragraph 2 above and are interested in linking to our website,
-        you must inform us by sending an e-mail to SD Campus. Please include your name, your organization name,
-        contact information as well as the URL of your site, a list of any URLs from which you intend to link
-        to our Website, and a list of the URLs on our site to which you would like to link. Wait 2-3 weeks
-        for a response.
+        If you are one of the organizations listed in paragraph 2 above and are
+        interested in linking to our website, you must inform us by sending an
+        e-mail to SD Campus. Please include your name, your organization name,
+        contact information as well as the URL of your site, a list of any URLs
+        from which you intend to link to our Website, and a list of the URLs on
+        our site to which you would like to link. Wait 2-3 weeks for a response.
       </p>
       <p>Approved organizations may hyperlink to our Website as follows:</p>
       <ul className="px-6">
         <li>By use of our corporate name; or</li>
         <li>By use of the uniform resource locator being linked to; or</li>
-        <li>By use of any other description of our Website being linked to that
-          makes sense within the context and format of content on the linking party's site.
+        <li>
+          By use of any other description of our Website being linked to that
+          makes sense within the context and format of content on the linking
+          party's site.
         </li>
       </ul>
       <p className="py-4">
-        No use of SD Campus's logo or other artwork will be allowed for linking absent a
-        trademark license agreement.
+        No use of SD Campus's logo or other artwork will be allowed for linking
+        absent a trademark license agreement.
       </p>
       <h2 className="text-2xl font-bold py-4 font-black-500">iFrames</h2>
       <p>
-        Without prior approval and written permission, you may not create frames around our Webpages that alter in any
-        way the visual presentation or appearance of our Website.
+        Without prior approval and written permission, you may not create frames
+        around our Webpages that alter in any way the visual presentation or
+        appearance of our Website.
       </p>
       <h2 className="text-2xl font-bold py-4">Content Liability</h2>
       <p>
-        We shall not be hold responsible for any content that appears on your Website.
-        You agree to protect and defend us against all claims that is rising on your Website.
-        No link(s) should appear on any Website that may be interpreted as libelous, obscene or criminal,
-        or which infringes, otherwise violates, or advocates the infringement or other violation of,
+        We shall not be hold responsible for any content that appears on your
+        Website. You agree to protect and defend us against all claims that is
+        rising on your Website. No link(s) should appear on any Website that may
+        be interpreted as libelous, obscene or criminal, or which infringes,
+        otherwise violates, or advocates the infringement or other violation of,
         any third party rights.
       </p>
       <h2 className="text-2xl py-4 font-bold">Reservation of Rights</h2>
-      <p>We reserve the right to request that you remove all links or any particular link to
-        our Website. You approve to immediately remove all links to our Website upon request.
-        We also reserve the right to amen these terms and conditions and it's linking policy
-        at any time. By continuously linking to our Website, you agree to be bound to and follow these
-        linking terms and conditions.
+      <p>
+        We reserve the right to request that you remove all links or any
+        particular link to our Website. You approve to immediately remove all
+        links to our Website upon request. We also reserve the right to amen
+        these terms and conditions and it's linking policy at any time. By
+        continuously linking to our Website, you agree to be bound to and follow
+        these linking terms and conditions.
       </p>
 
       <h2 className="text-2xl font-bold py-4">Reservation of Rights</h2>
-      <p>We reserve the right to request that you remove all links or any particular link to our Website.
-        You approve to immediately remove all links to our Website upon request. We also reserve
-        the right to amen these terms and conditions and it's linking policy at any time. By continuously
-        linking to our Website, you agree to be bound to and follow these linking terms and conditions.
-      </p>
-      <h2 className="text-2xl font-bold py-4">Removal of links from our website</h2>
       <p>
-        If you find any link on our Website that is offensive for any reason, you are free to contact
-        and inform us any moment. We will consider requests to remove links but we are not obligated
-        to or so or to respond to you directly.
+        We reserve the right to request that you remove all links or any
+        particular link to our Website. You approve to immediately remove all
+        links to our Website upon request. We also reserve the right to amen
+        these terms and conditions and it's linking policy at any time. By
+        continuously linking to our Website, you agree to be bound to and follow
+        these linking terms and conditions.
+      </p>
+      <h2 className="text-2xl font-bold py-4">
+        Removal of links from our website
+      </h2>
+      <p>
+        If you find any link on our Website that is offensive for any reason,
+        you are free to contact and inform us any moment. We will consider
+        requests to remove links but we are not obligated to or so or to respond
+        to you directly.
       </p>
       <p>
-        We do not ensure that the information on this website is correct,
-        we do not warrant its completeness or accuracy; nor do we promise to ensure that the website
-        remains available or that the material on the website is kept up to date.
+        We do not ensure that the information on this website is correct, we do
+        not warrant its completeness or accuracy; nor do we promise to ensure
+        that the website remains available or that the material on the website
+        is kept up to date.
       </p>
       <h2 className="text-2xl font-bold py-4">Disclaimer</h2>
       <p>
-        To the maximum extent permitted by applicable law, we exclude all representations, warranties
-        and conditions relating to our website and the use of this website. Nothing in this disclaimer will:
+        To the maximum extent permitted by applicable law, we exclude all
+        representations, warranties and conditions relating to our website and
+        the use of this website. Nothing in this disclaimer will:
       </p>
       <ul className="px-6">
-        <li>limit or exclude our or your liability for death or personal injury;</li>
-        <li>limit or exclude our or your liability for fraud or fraudulent misrepresentation;</li>
-        <li>limit any of our or your liabilities in any way that is not permitted under applicable law; or</li>
+        <li>
+          limit or exclude our or your liability for death or personal injury;
+        </li>
+        <li>
+          limit or exclude our or your liability for fraud or fraudulent
+          misrepresentation;
+        </li>
+        <li>
+          limit any of our or your liabilities in any way that is not permitted
+          under applicable law; or
+        </li>
       </ul>
       <p className="py-4">
-        The limitations and prohibitions of liability set in this Section and elsewhere in this disclaimer: (a) are subject to the preceding paragraph; and
-        (b) govern all liabilities arising under the disclaimer, including liabilities arising in contract,
-        in tort and for breach of statutory duty.
+        The limitations and prohibitions of liability set in this Section and
+        elsewhere in this disclaimer: (a) are subject to the preceding
+        paragraph; and (b) govern all liabilities arising under the disclaimer,
+        including liabilities arising in contract, in tort and for breach of
+        statutory duty.
       </p>
       <p>
-        The limitations and prohibitions of liability set in this Section and elsewhere in this disclaimer:
-        (a) are subject to the preceding paragraph; and
-        (b) govern all liabilities arising under the disclaimer, including liabilities
-        arising in contract, in tort and for breach of statutory duty.
+        The limitations and prohibitions of liability set in this Section and
+        elsewhere in this disclaimer: (a) are subject to the preceding
+        paragraph; and (b) govern all liabilities arising under the disclaimer,
+        including liabilities arising in contract, in tort and for breach of
+        statutory duty.
       </p>
-      
     </div>
   );
 }
