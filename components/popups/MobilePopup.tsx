@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import loginPopupImg from "@/assets/login-img/login-popup-img.png";
 import { signup } from "@/actions/home";
-
 import { verifyOtp, resendOtp } from "@/actions/home";
 import Cookies from "js-cookie";
 import { removeItem, setItem } from "@/lib/storage";
@@ -24,6 +23,8 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
   const [error, setError] = useState("");
   const [step, setStep] = useState<"mobile" | "otp">("mobile");
   const router = useRouter();
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isResending, setIsResending] = useState(false);
 
 
   // Handle mobile submit (Send OTP)
@@ -45,62 +46,61 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
         };
         const signupRes = await signup(data);
         // localStorage.setItem("authToken", signupRes?.data);
+        setItem("authToken", signupRes?.data);
+        Cookies.set('authToken', signupRes?.data, { expires: 7, path: '/' });
         setStep("otp");
       } catch (err) {
         setError("Failed to send OTP. Try again.");
       }
     } else if (step === "otp") {
-      // Here you would verify the OTP (add your logic)
       if (!otp.trim()) {
         setError("OTP is required.");
         return;
       }
-      
       setError("");
-
-
-      const verifyOtpRes = await verifyOtp({ otp });
-          console.log("verification response", verifyOtpRes);
-      
-          if (verifyOtpRes?.status) {
-            const token = verifyOtpRes?.data?.token;
-            const responseInfo = verifyOtpRes?.data;
-            setItem("authToken", token);
-            if (responseInfo) {
-              setItem(
-                "userProfile",
-                JSON.stringify({
-                  name: responseInfo?.name,
-                  email: responseInfo?.email,
-                  mobile: responseInfo?.mobileNumber ?? "",
-                  profilePhoto: responseInfo?.profilePhoto ?? "",
-                })
-              );
-            }
-      
-            setCookie("authUser", {
-              token: token,
-              profile: {
+      setIsVerifying(true);
+      try {
+        // Most APIs expect both mobile and otp for verification
+        const verifyOtpRes = await verifyOtp({ otp, mobile });
+        if (verifyOtpRes?.status) {
+          const token = verifyOtpRes?.data?.token;
+          const responseInfo = verifyOtpRes?.data;
+          setItem("authToken", token);
+          if (responseInfo) {
+            setItem(
+              "userProfile",
+              JSON.stringify({
                 name: responseInfo?.name,
                 email: responseInfo?.email,
                 mobile: responseInfo?.mobileNumber ?? "",
                 profilePhoto: responseInfo?.profilePhoto ?? "",
-                enrollId: responseInfo?.enrollId ?? "",
-              },
-            });
-          } else {
-            removeItem("authToken");
-            removeItem("userProfile");
-            removeCookie("authUser");
-            setError("Invalid OTP. Please try again.");
+              })
+            );
           }
-
+          setCookie("authUser", {
+            token: token,
+            profile: {
+              name: responseInfo?.name,
+              email: responseInfo?.email,
+              mobile: responseInfo?.mobileNumber ?? "",
+              profilePhoto: responseInfo?.profilePhoto ?? "",
+              enrollId: responseInfo?.enrollId ?? "",
+            },
+          });
+          setIsVerifying(false);
+          onClose();
           window.location.reload();
-      // Example: localStorage.setItem("authToken", "dummy-token");
-      // router.push("/dashboard");
-      // For now, just close the popup
-      onClose();
-
+        } else {
+          removeItem("authToken");
+          removeItem("userProfile");
+          removeCookie("authUser");
+          setError("Invalid OTP. Please try again.");
+          setIsVerifying(false);
+        }
+      } catch (err) {
+        setError("Failed to verify OTP. Try again.");
+        setIsVerifying(false);
+      }
     }
   };
 
@@ -170,15 +170,34 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
 
           {/* OTP Input */}
           {step === "otp" && (
-            <input
-              type="text"
-              pattern="[0-9]{4,6}"
-              maxLength={6}
-              placeholder="Enter OTP"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
-            />
+            <>
+              <input
+                type="text"
+                pattern="[0-9]{4,6}"
+                maxLength={6}
+                placeholder="Enter OTP"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-md mb-2 focus:outline-none focus:ring-2 focus:ring-orange-400"
+              />
+              <button
+                type="button"
+                className="w-full bg-gray-200 text-orange-500 py-2 rounded-md hover:bg-gray-300 transition cursor-pointer mb-2"
+                disabled={isResending}
+                onClick={async () => {
+                  setIsResending(true);
+                  setError("");
+                  try {
+                    await resendOtp();
+                  } catch {
+                    setError("Failed to resend OTP. Try again.");
+                  }
+                  setIsResending(false);
+                }}
+              >
+                {isResending ? "Resending..." : "Resend OTP"}
+              </button>
+            </>
           )}
 
           {/* Error Message */}
@@ -188,8 +207,9 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
           <button
             type="submit"
             className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition cursor-pointer"
+            disabled={isVerifying}
           >
-            {step === "mobile" ? "Send OTP" : "Submit OTP"}
+            {step === "mobile" ? "Send OTP" : isVerifying ? "Verifying..." : "Submit OTP"}
           </button>
         </form>
 
