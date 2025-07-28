@@ -35,7 +35,7 @@ const Enroll: React.FC<Props> = ({
   if (!isOpen) {
     return <></>;
   }
-console.log("batchDetails", batchDetails);
+  console.log("batchDetails", batchDetails);
   const makePayment = async () => {
     let amount;
     if (selectedValidity?.salePrice) {
@@ -116,9 +116,9 @@ console.log("batchDetails", batchDetails);
 
         {/* Spacer */}
 
-        <div className="py-6">
+        <div className="py-3">
           <div className="flex flex-col gap-6 md:flex-row md:h-auto max-h-[calc(80vh-10px)]">
-            <div className="py-6 flex flex-col md:flex-row gap-6">
+            <div className="flex flex-col md:flex-row gap-6">
               {/* Left Card */}
               <div className="w-full md:w-1/2 border rounded-lg p-4 flex flex-col h-full sm:w-1/2">
                 <div className="relative w-full h-[420px]">
@@ -126,17 +126,18 @@ console.log("batchDetails", batchDetails);
                     src={batchDetails?.banner || "/default-banner.png"}
                     alt="Course Image"
                     fill
-                    className="rounded-3xl object-contain"
+                    className="rounded-3xl lg:object-contain sm:object-fit"
                   />
                 </div>
-                <div className="mt-4 flex justify-between items-center">
-                  <h2 className="text-lg font-semibold text-gray-800">
+                <div className="mt-4 flex sm:flex-col justify-between items-center">
+                  <h2 className="text-lg lg:text-sm sm:text-sm font-semibold text-gray-800">
                     {batchDetails?.batchName ?? ""}
                   </h2>
-                  <span className="text-lg font-bold text-gray-800">
+                  
+                </div>
+                <span className="text-lg font-semibold text-gray-800">
                     ₹{Math.round(selectedValidity?.salePrice || 0)}
                   </span>
-                </div>
                 <div className="flex justify-between text-sm text-gray-600 mt-2">
                   <p>Batch Valid for 6 months</p>
                   <button className="text-orange-600 hover:underline">
@@ -186,77 +187,91 @@ console.log("batchDetails", batchDetails);
                         Have Coupon code?
                       </button>
                     ) : ( */}
-                      <div className="flex items-center gap-2 w-full ml-2">
-                        <Input
-                          className="h-8 text-sm w-50"
-                          placeholder="Have Coupon code?"
-                          value={couponCode}
-                          onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                          style={{ textTransform: 'uppercase' }}
-                        />
-                        <Button
-                          className="text-orange-200 hover:underline text-sm cursor-pointer"
-                          type="button"
-                          onClick={async () => {
-                            setCouponError("");
-                            setCouponSuccess("");
-                            if (!couponCode.trim()) {
-                              setCouponError("Please enter a coupon code.");
-                              return;
-                            }
-                            try {
-                              const couponData = await veryCoupon({
-                                couponCode,
-                                link: "batch",
-                                linkWith: batchDetails?.id,
-                              });
-                              // console.log(res,"test response");
-                              if (couponData) {
-                                // Calculate discount based on coupon type
-                                let discountAmount = 0;
-                                const basePrice =
-                                  selectedValidity?.salePrice || 0;
-                                if (couponData.couponType === "percentage") {
-                                  // e.g. 20% off
-                                  discountAmount = Math.round(
-                                    (basePrice *
-                                      (couponData.couponValue || 0)) /
-                                      100
-                                  );
-                                } else {
-                                  // e.g. ₹500 off
-                                  discountAmount = Math.round(
-                                    couponData.couponValue || 0
-                                  );
-                                }
-                                setAppliedCoupon({
-                                  ...couponData,
-                                  discountAmount,
-                                });
-                                setCouponSuccess(
-                                  `Coupon applied! Discount: ₹${discountAmount}${
-                                    couponData.couponType === "percentage"
-                                      ? ` (${couponData.couponValue}% OFF)`
-                                      : ""
-                                  }`
+                    <div className="flex items-center gap-2 w-full ml-2">
+                      <Input
+                        className="h-8 text-sm w-50"
+                        placeholder="Have Coupon code?"
+                        value={couponCode}
+                        onChange={(e) =>
+                          setCouponCode(e.target.value.toUpperCase())
+                        }
+                        // style={{ textTransform: "uppercase" }}
+                      />
+                      <Button
+                        className="text-orange-200 hover:underline text-sm cursor-pointer"
+                        type="button"
+                        onClick={async () => {
+                          setCouponError("");
+                          setCouponSuccess("");
+
+                          if (!couponCode.trim()) {
+                            setCouponError("Please enter a coupon code.");
+                            setAppliedCoupon(null);
+                            setDiscountPrice(0);
+                            setCouponId(null);
+                            return;
+                          }
+
+                          try {
+                            const couponData = await veryCoupon({
+                              couponCode,
+                              link: "batch",
+                              linkWith: batchDetails?.id,
+                            });
+
+                            if (couponData) {
+                              let discountAmount = 0;
+                              const basePrice =
+                                selectedValidity?.salePrice || 0;
+
+                              if (couponData.couponType === "percentage") {
+                                discountAmount = Math.round(
+                                  (basePrice * (couponData.couponValue || 0)) /
+                                    100
                                 );
-                                setCouponError("");
-                                setCouponId(couponData.id || couponData.couponId || "");
-                                setDiscountPrice(discountAmount);
                               } else {
-                                setCouponError("Invalid coupon code.");
-                                setCouponSuccess("");
+                                discountAmount = Math.round(
+                                  couponData.couponValue || 0
+                                );
                               }
-                            } catch (err) {
-                              setCouponError("Invalid or expired coupon code.");
+
+                              setAppliedCoupon({
+                                ...couponData,
+                                discountAmount,
+                              });
+                              setCouponSuccess(
+                                `Coupon applied! Discount: ₹${discountAmount}${
+                                  couponData.couponType === "percentage"
+                                    ? ` (${couponData.couponValue}% OFF)`
+                                    : ""
+                                }`
+                              );
+                              setCouponError("");
+                              setCouponId(
+                                couponData.id || couponData.couponId || ""
+                              );
+                              setDiscountPrice(discountAmount);
+                            } else {
+                              setCouponError("Invalid coupon code.");
                               setCouponSuccess("");
+                              setAppliedCoupon(null);
+                              setDiscountPrice(0);
+                              setCouponId(null);
                             }
-                          }}
-                        >
-                          Apply
-                        </Button>
-                        {/* Coupon feedback */}
-                      </div>
+                          } catch (err) {
+                            setCouponError("Invalid or expired coupon code.");
+                            setCouponSuccess("");
+                            setAppliedCoupon(null);
+                            setDiscountPrice(0);
+                            setCouponId(null);
+                          }
+                        }}
+                      >
+                        Apply
+                      </Button>
+
+                      {/* Coupon feedback */}
+                    </div>
                     {/* ) } */}
                   </div>
                   {couponError && (
