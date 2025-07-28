@@ -1,198 +1,121 @@
-"use client";
+'use client';
 
 import React, { useState } from 'react';
+import { X } from 'lucide-react';
 
-type props = {
-    isOpen?: boolean;
-    onClose?: () => void;
-    children?: React.ReactNode;
-    batchDetails?: any;
-    setBatchDetails?: (details: any) => void;
-    selectedValidity?: any;
-    activeTab?: 'ACHIEVER' | 'CHAMPION';
-    setActiveTab?: (tab: 'ACHIEVER' | 'CHAMPION') => void;
-}
-
-const ValidityMonths: React.FC<props> = ({ isOpen, onClose, children, batchDetails, selectedValidity, activeTab, setActiveTab }) => {
-    const [activeTabState, setActiveTabState] = useState<'ACHIEVER' | 'CHAMPION'>(activeTab || 'ACHIEVER');
-
-    const tabs: ('ACHIEVER' | 'CHAMPION')[] = ['ACHIEVER', 'CHAMPION'];
-    const handleActiveTabState = (tab: 'ACHIEVER' | 'CHAMPION') => {
-        setActiveTabState(tab);
-        if (setActiveTab) {
-            setActiveTab(tab);
-        }
-    };
-    if (!isOpen) return null;
-   
-    return (
-        <div className="p-4 space-y-6">
-            <div className="content-wrapper">
-                <h1 className="text-2xl font-bold text-gray-800">
-                    Sainik School 2025-26 Complete Live Foundation Batch for Class 6th
-                </h1>
-            </div>
-
-            {/* Tabs */}
-            <div className="flex flex-wrap gap-4 border-b pb-2">
-                {tabs.map((tab) => (
-                    <button
-                        key={tab}
-                        onClick={handleActiveTabState.bind(null, tab)}
-                        className={`capitalize px-4 py-2 rounded-t-md text-sm font-medium transition-all ${activeTab === tab
-                                ? 'bg-orange-600 text-white'
-                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                            }`}
-                    >
-                        {tab}
-                    </button>
-                ))}
-            </div>
-
-            {/* ACHIEBER Tab */}
-            {activeTab === 'ACHIEVER' && (
-                <div>
-                    <h2 className='text-2xl font-bold'>Package includes</h2>
-                    <table>
-                        <tr>
-                            <th>---</th>
-                            <th>6 Months <br /> (Achiever) </th>
-                            <th>Till Exam <br /> (12 Month) </th>
-                        </tr>
-                        <tr>
-                            <td>Best Sainik Educators</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>LIVE+ Recorded classes</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Study Plan</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Test series</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Books</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Class Notes & PDF</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Live Mentorship</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Live Doubt Solving</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Community</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Pitara</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                    </table>
-                </div>
-
-
-            )}
-
-
-
-            {/* CHAMPION Tab */}
-            {activeTab === 'CHAMPION' && (
-                <div>
-                    <h2 className='text-2xl font-bold'>Package includes</h2>
-                    <table>
-                        <tr>
-                            <th>---</th>
-                            <th>6 Months <br /> (Achiever) </th>
-                            <th>Till Exam <br /> (12 Month) </th>
-                        </tr>
-                        <tr>
-                            <td>Best Sainik Educators</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>LIVE+ Recorded classes</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Study Plan</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Test series</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Books</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Class Notes & PDF</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Live Mentorship</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Live Doubt Solving</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Community</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                        <tr>
-                            <td>Pitara</td>
-                            <td>--</td>
-                            <td>--</td>
-                        </tr>
-                    </table>
-                </div>
-
-            )}
-            <p>
-                Discover the benefits of Champion 12 Months <span className="underline text-primary"> Know More </span>
-            </p>
-            <br />
-            <div>
-                <p className="text-2xl font-bold">₹13199</p>
-                <button className="bg-orange-500 text-white px-4 py-2 rounded-md hover:bg-amber-600 cursor-pointer">
-                    BUY NOW
-                </button>
-            </div>
-        </div>
-    );
+type Feature = {
+  title: string;
+  achiever: boolean;
+  champion: boolean;
 };
 
-export default ValidityMonths;
+type PlanPricing = {
+  label: string;
+  price: number;
+  originalPrice: number;
+  discountPercent: number;
+};
+
+type Props = {
+  isOpen: boolean;
+  onClose: () => void;
+  features: Feature[];
+  pricing: {
+    achiever: PlanPricing;
+    champion: PlanPricing;
+  };
+  defaultTab?: 'ACHIEVER' | 'CHAMPION';
+};
+
+export default function ValidityModal({
+  isOpen,
+  onClose,
+  features,
+  pricing,
+  defaultTab = 'ACHIEVER',
+}: Props) {
+  const [activeTab, setActiveTab] = useState<'ACHIEVER' | 'CHAMPION'>(defaultTab);
+
+  if (!isOpen) return null;
+
+  const currentPricing = activeTab === 'ACHIEVER' ? pricing.achiever : pricing.champion;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
+      <div className="bg-black text-white w-full max-w-3xl rounded-xl overflow-hidden shadow-xl">
+        {/* Header */}
+        <div className="flex justify-between items-center px-4 py-3 border-b border-gray-700">
+          <h2 className="text-sm sm:text-base font-semibold">
+            Sainik School 2026-27 Complete Live Foundation Batch for Class 6th (English Medium)
+          </h2>
+          <button onClick={onClose}>
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Tabs */}
+        <div className="flex justify-center gap-4 py-3">
+          {['ACHIEVER', 'CHAMPION'].map((tab) => (
+            <button
+              key={tab}
+              className={`relative px-6 py-2 rounded-md border text-sm font-medium transition ${
+                activeTab === tab
+                  ? tab === 'ACHIEVER'
+                    ? 'bg-yellow-200 text-black'
+                    : 'bg-pink-100 text-black'
+                  : 'bg-gray-900 border-gray-700 text-white'
+              }`}
+              onClick={() => setActiveTab(tab as 'ACHIEVER' | 'CHAMPION')}
+            >
+              {tab}
+              {tab === 'CHAMPION' && (
+                <span className="absolute -top-2 right-2 bg-orange-400 text-xs px-1 py-0.5 rounded">
+                  Recommended
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Features Table */}
+        <div className="overflow-x-auto px-4 pb-4">
+          <table className="w-full table-auto text-sm text-left border-separate border-spacing-y-2">
+            <thead>
+              <tr>
+                <th className="py-2">Package includes</th>
+                <th className="py-2 text-center">6 Months<br />(Achiever)</th>
+                <th className="py-2 text-center">Till Exam<br />(12 Months)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {features.map((f, i) => (
+                <tr key={i} className="bg-gray-800 rounded-md">
+                  <td className="py-2 px-3">{f.title}</td>
+                  <td className="text-center">{f.achiever ? '✅' : '❌'}</td>
+                  <td className="text-center">{f.champion ? '✅' : '❌'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Info strip */}
+        <div className="bg-black border-t border-gray-700 text-sm px-4 py-2 text-yellow-400">
+          💡 Discover the benefits of Achiever 6 Months <span className="underline cursor-pointer">Know More</span>
+        </div>
+
+        {/* Footer with Price */}
+        <div className="flex items-center justify-between px-4 py-4 bg-gray-900">
+          <div className="text-lg font-semibold">
+            ₹{currentPricing.price}
+            <span className="text-sm line-through text-gray-400 ml-2">₹{currentPricing.originalPrice}</span>
+            <span className="text-green-400 text-sm ml-2">({currentPricing.discountPercent}% OFF)</span>
+          </div>
+          <button className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium cursor-pointer">
+            BUY NOW
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
