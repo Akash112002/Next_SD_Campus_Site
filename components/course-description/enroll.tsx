@@ -116,9 +116,9 @@ const Enroll: React.FC<Props> = ({
 
         {/* Spacer */}
 
-        <div className="py-6">
+        <div className="py-3">
           <div className="flex flex-col gap-6 md:flex-row md:h-auto max-h-[calc(80vh-10px)]">
-            <div className="py-6 flex flex-col md:flex-row gap-6">
+            <div className="flex flex-col md:flex-row gap-6">
               {/* Left Card */}
               <div className="w-full md:w-1/2 border rounded-lg p-4 flex flex-col h-full sm:w-1/2">
                 <div className="relative w-full h-[420px]">
@@ -126,17 +126,18 @@ const Enroll: React.FC<Props> = ({
                     src={batchDetails?.banner || "/default-banner.png"}
                     alt="Course Image"
                     fill
-                    className="rounded-3xl object-contain"
+                    className="rounded-3xl lg:object-contain sm:object-fit"
                   />
                 </div>
-                <div className="mt-4 flex justify-between items-center">
-                  <h2 className="text-lg font-semibold text-gray-800">
+                <div className="mt-4 flex sm:flex-col justify-between items-center">
+                  <h2 className="text-lg lg:text-sm sm:text-sm font-semibold text-gray-800">
                     {batchDetails?.batchName ?? ""}
                   </h2>
-                  <span className="text-lg font-bold text-gray-800">
+                  
+                </div>
+                <span className="text-lg font-semibold text-gray-800">
                     ₹{Math.round(selectedValidity?.salePrice || 0)}
                   </span>
-                </div>
                 <div className="flex justify-between text-sm text-gray-600 mt-2">
                   <p>Batch Valid for 6 months</p>
                   <button className="text-orange-600 hover:underline">
@@ -194,7 +195,7 @@ const Enroll: React.FC<Props> = ({
                         onChange={(e) =>
                           setCouponCode(e.target.value.toUpperCase())
                         }
-                        style={{ textTransform: "uppercase" }}
+                        // style={{ textTransform: "uppercase" }}
                       />
                       <Button
                         className="text-orange-200 hover:underline text-sm cursor-pointer"
