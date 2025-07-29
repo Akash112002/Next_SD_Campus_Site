@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { MessageCircle, Info, FolderOpen, Star, Flag } from "lucide-react";
 import { liveLectureAPI } from "@/api/subjectDetails";
 import { useSearchParams } from "next/navigation";
 import useFetch from "@/hooks/use-fetch";
 import VideoPlayer from "./VideoPlayer";
 import io from "socket.io-client";
+import { getItem, removeItem } from "@/lib/storage";
 
 const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3000");
 
@@ -39,17 +40,23 @@ export default function LiveLecture({ params }: { params: any }) {
     event.preventDefault();
     sendComment();
   };
-
+console.log("comment",comment)
+  let roomId = lecturesData?.commonName;
+  const details = JSON.parse(getItem("userProfile") as string);
+  const name = details?.name || details?.FullName;
+  const avatar = details?.profilePhoto || "/assets/images/avatar.png";
   const sendComment = () => {
+    
     if (comment.trim()) {
       const newComment = {
         text: comment,
-        avatar: "/assets/images/avatar.png",
-        name: "Anonymous",
-        batchName: lecturesData?.data?.batchName || "",
-        batchId: lecturesData?.data?.batchId || "",
+        name: name,
+        roomId: roomId,
+        avatar: avatar,
+        batchName: lecturesData?.data?.batchDetails?.batchName || "",
+        batchId: lecturesData?.data?.batchDetails?.batchId || "",
       };
-      socket.emit("send-message", newComment, lectureId);
+      socket.emit("send-message", newComment.text, newComment.name, newComment.roomId, newComment.avatar, newComment.batchName, newComment.batchId);
       setComment("");
     }
   };
@@ -64,19 +71,34 @@ export default function LiveLecture({ params }: { params: any }) {
     fnGetLectures(lectureId, batchSlug);
   }, [lectureId, batchSlug]);
 
+  
   useEffect(() => {
-    socket.emit("join-room", lectureId);
+    socket.emit("create", lecturesData?.data?.commonName);
 
     const handleReceiveMessage = (data: Comment) => {
+      console.log("Received message:", data);
       setComments((prev) => [...prev, data]);
     };
 
-    socket.on("receive-message", handleReceiveMessage);
+    socket.on("receive-message", (message, name, userIconUrl, batchName, batchId) => {
+      handleReceiveMessage({ text: message, name, avatar: userIconUrl, batchName, batchId });
+    });
 
     return () => {
       socket.off("receive-message", handleReceiveMessage);
     };
-  }, [lectureId]);
+  }, [lecturesData]);
+  // console.log("Comments:", comments);
+
+  const messagesEndRef = useRef<HTMLDivElement | null>(null); // ← for auto scroll
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [comments]);
 
   if (loading) return <div>Loading...</div>;
 
@@ -107,38 +129,73 @@ export default function LiveLecture({ params }: { params: any }) {
           </div>
 
           {showComments && (
-            <div className="mt-4 flex flex-col gap-2 max-h-[300px] overflow-y-auto bg-gray-50 rounded-md p-2">
-              {/* Chat messages */}
-              {comments.map((c, i) => (
-                <div key={i} className={`flex ${c.name === 'Anonymous' ? 'justify-end' : 'justify-start'} w-full`}>
-                  <div className={`rounded-lg px-4 py-2 max-w-[80%] text-sm shadow ${c.name === 'Anonymous' ? 'bg-orange-100 text-orange-800' : 'bg-white text-gray-800'}`}>
-                    {c.text}
+            <div className="mt-4 flex flex-col gap-2 max-h-[300px] overflow-y-auto bg-gray-50 rounded-md p-2 break-words overflow-x-hidden">
+              {comments.filter((c, i, arr) =>
+                  i === 0 || !(c.text === arr[i - 1].text && c.name === arr[i - 1].name)
+                ).map((c: Comment, i: number) => (
+                <div
+                    key={i}
+                    className={`flex ${c.name === name ? 'justify-end' : 'justify-start'} w-full mb-2`}
+                >
+                  <div className="flex items-start gap-2 max-w-[80%]">
+                    {/* Avatar on left (only for others) */}
+                    {c.name !== name && (
+                      <img
+                        src={c.avatar}
+                        alt={c.name}
+                        className="w-6 h-6 rounded-full mt-1"
+                      />
+                    )}
+
+                    <div>
+                      <div
+                        className={`rounded-lg px-4 py-2 text-sm shadow ${
+                          c.name === name
+                            ? 'bg-green-100 text-green-800'
+                            : 'bg-gray-100 text-gray-800'
+                        }`}
+                      >
+                        <span className="font-medium">{c.name}</span>
+                        <div className="break-words">{c.text}</div>
+                      </div>
+                    </div>
+
+                    {/* Avatar on right (only for current user) */}
+                    {c.name === name && (
+                      <img
+                        src={c.avatar}
+                        alt={c.name}
+                        className="w-6 h-6 rounded-full mt-1"
+                      />
+                    )}
                   </div>
                 </div>
               ))}
-              {/* Comment input area */}
-              <form
-                className="flex gap-2 mt-2"
-                onSubmit={handleCommentSubmit}
-              >
-                <input
-                  type="text"
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Type your message..."
-                  className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-400 text-sm bg-white"
-                />
-                <button
-                  type="submit"
-                  className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md font-semibold shadow"
-                  disabled={!comment.trim()}
-                >
-                  Send
-                </button>
-              </form>
+              <div ref={messagesEndRef} />
             </div>
           )}
+          <div className={`text-center text-gray-500 mt-12`}>
+            <form
+              className="flex gap-2 absolute bottom-4 left-0 right-0 bg-white p-2 rounded-md shadow-md"
+              onSubmit={handleCommentSubmit}
+            >
+              <input
+                type="text"
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Type your message..."
+                className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-orange-400 text-sm bg-white"
+              />
+              <button
+                type="submit"
+                className="flex-shrink-0 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md font-semibold shadow"
+                disabled={!comment.trim()}
+              >
+                Send
+              </button>
+            </form>
+          </div>
         </div>
       </div>
 
