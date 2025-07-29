@@ -48,7 +48,8 @@ import {
   createCtaApi,
   getCategoriesPageApi,
   resendOtpApi,
-  createBatchDoubtCommentApi
+  createBatchDoubtCommentApi,
+  createMyDoubtApi
 
 } from "@/api/Home";
 
@@ -262,9 +263,26 @@ export async function getBatchCommunities(paramDetails: any) {
   return batchCommunitiesInfo?.data;
 }
 
+//get Lecture Details by Batch Slug and Lecture Id
+export async function getLectureDetailsByBatchSlugAndId(paramDetails: any) {
+  try {
+    const lectureDetailsInfo = await getLectureByIdApi(paramDetails);
+    return lectureDetailsInfo?.data;
+  } catch (error) {
+    console.error("Error fetching lecture details:", error);
+    return null;
+  }
+}
+
+
 export async function getBatchMyCommunities(paramDetails: any) {
   const batchMyCommunitiesInfo = await getBatchMycommunitiesApi(paramDetails);
   return batchMyCommunitiesInfo?.data;
+}
+
+export async function createDoubt(paramDetails: any) {
+  const doubtResponse = await createMyDoubtApi(paramDetails);
+  return doubtResponse?.data;
 }
 
 export async function createCommunity(paramDetails: any) {
