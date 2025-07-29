@@ -236,7 +236,7 @@ export const getMyDoubtApi = async (formData: any) => {
   }
 };
 
-export const createMyDoubt = async (formData: any) => {
+export const createMyDoubtApi = async (formData: any) => {
   try {
     const response = await axiosInstance.post(`user/createDoubt`, formData);
     return response?.data;

@@ -110,7 +110,7 @@ console.log("Batch Details:", batchDetails);
                             alt={cls?.lecture_title || 'Class Banner'}
                             className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
                           />
-                          <span className="absolute top-2 left-2 bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">Live</span>
+                          <span className="absolute top-2 left-2 bg-orange-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">Live</span>
                         </div>
                         <div className="flex flex-col gap-1 p-4 flex-1">
                           <div className="flex items-center text-xs text-gray-500 mb-1 gap-2">
@@ -137,7 +137,7 @@ console.log("Batch Details:", batchDetails);
                               </div>
                             </div>
                             <div className="flex-shrink-0 flex items-center justify-end ml-2">
-                              <Button className="bg-gradient-to-tr from-orange-500 to-orange-400 text-white rounded-full w-10 h-10 flex items-center justify-center shadow hover:scale-110 hover:from-orange-600 hover:to-orange-500 transition-all duration-200">
+                              <Button className=" from-orange-600 text-white rounded-full w-10 h-10 flex items-center justify-center shadow hover:scale-110 hover:from-orange-600 hover:to-orange-500 transition-all duration-200 cursor-pointer">
                                 <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                               </Button>
                             </div>

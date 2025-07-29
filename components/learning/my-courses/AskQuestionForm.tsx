@@ -1,5 +1,5 @@
 "use client";
-
+import React, { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -21,10 +21,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import useFetch from "@/hooks/use-fetch";
+import { getLectureDetailsByBatchSlugAndId } from "@/actions/home";
 
 // Define form schema
 const formSchema = z.object({
   subject: z.string().min(1, "Please select a subject"),
+  lectureId: z.string().min(1, "Please select a lecture"),
   description: z.string().min(10, "Description must be at least 10 characters"),
   // For file uploads, you'd typically handle separately but we'll include in schema
   attachment: z.any().optional(),
@@ -34,18 +37,38 @@ type FormValues = z.infer<typeof formSchema>;
 
 export function AskQuestionForm({
   onClose,
+  subjects,
   onSubmit,
 }: {
   onClose: () => void;
+  subjects: any;
   onSubmit: (values: FormValues) => void;
 }) {
+
+  //useFetch hook to handle API calls getLectureDetailsByBatchSlugAndId
+  const { loading, data: lectureDetails, fn: fnGetLectureDetails } = useFetch(getLectureDetailsByBatchSlugAndId);
+  const [lectureOptions, setLectureOptions] = React.useState<any[]>([]);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       subject: "",
+      lectureId: "",
       description: "",
     },
   });
+
+  // When subject changes, fetch lectures for that subject
+  useEffect(() => {
+    const subjectId = form.watch("subject");
+    if (subjectId) {
+      fnGetLectureDetails(subjectId).then((res: any) => {
+        console.log("Fetched lectures:", res);
+        setLectureOptions(res?.data?.lectures || []);
+      });
+    } else {
+      setLectureOptions([]);
+    }
+  }, [form.watch("subject")]);
 
   // Handle file upload
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,13 +108,45 @@ export function AskQuestionForm({
                       className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
                     >
                       <option value="">Select a subject</option>
-                      <option value="REASONING (SAINIK)">
+                      {
+                        subjects.map((subject: any) => (
+                          <option key={subject?.id} value={subject?.id}>
+                            {subject?.title}
+                          </option>
+                        ))
+                      }
+
+                      {/* <option value="REASONING (SAINIK)">
                         REASONING (SAINIK)
                       </option>
                       <option value="ENGLISH (SAINIK)">ENGLISH (SAINIK)</option>
                       <option value="SCIENCE">SCIENCE</option>
                       <option value="GK/GS">GK/GS</option>
-                      <option value="MATHS">MATHS</option>
+                      <option value="MATHS">MATHS</option> */}
+                    </select>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="lectureId"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Select Lecture</FormLabel>
+                  <FormControl>
+                    <select
+                      {...field}
+                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                    >
+                      <option value="">Select a Lecture</option>
+                      {lectureOptions.map((lecture: any) => (
+                        <option key={lecture?._id} value={lecture?._id}>
+                          {lecture?.title}
+                        </option>
+                      ))}
                     </select>
                   </FormControl>
                   <FormMessage />
