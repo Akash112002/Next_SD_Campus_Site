@@ -46,9 +46,12 @@ export function AskQuestionForm({
   batchSlug: string;
   onSubmit: (values: FormValues) => void;
 }) {
-
   //useFetch hook to handle API calls getLectureDetailsByBatchSlugAndId
-  const { loading, data: lectureDetails, fn: fnGetLectureDetails } = useFetch(getLecturesOfSubject);
+  const {
+    loading,
+    data: lectureDetails,
+    fn: fnGetLectureDetails,
+  } = useFetch(getLecturesOfSubject);
   const [lectureOptions, setLectureOptions] = React.useState<any[]>([]);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -59,20 +62,16 @@ export function AskQuestionForm({
     },
   });
 
+  const handleSubjectChange = async (subjectId: string) => {
+    if (!subjectId) return;
 
+    const payload = {
+      subjectId: subjectId,
+      batchSlug: batchSlug,
+    };
 
-  const handleSubjectChange = async () => {
-    const subjectId = form.watch("subject");
-    if (subjectId) {
-      const payload = {
-        subjectId: subjectId,
-        batchSlug: batchSlug,
-      };
-      const res = await fnGetLectureDetails(payload);
-      console.log("Fetched lectures:", res);
-      setLectureOptions(res || []);
-    }
-  }
+    await fnGetLectureDetails(payload);
+  };
 
   // Handle file upload
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,6 +89,15 @@ export function AskQuestionForm({
       form.clearErrors("attachment");
     }
   };
+  useEffect(() => {
+    if (lectureDetails) {
+      const lectures = lectureDetails.map((lecture: any) => ({
+        id: lecture?._id,
+        title: lecture?.lectureTitle,
+      }));
+      setLectureOptions(lectures);
+    }
+  }, [lectureDetails]);
 
   return (
     <div className="fixed inset-0 z-[999] bg-black bg-opacity-50 flex justify-center items-center">
@@ -100,40 +108,41 @@ export function AskQuestionForm({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             {/* Subject Select */}
-            <FormField
-              control={form.control}
-              name="subject"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Select Subject</FormLabel>
-                  <FormControl>
-                    <select
-                      {...field}
-                      onChange={handleSubjectChange}
-                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+            <div className="w-full">
+              <FormField
+                control={form.control}
+                name="subject"
+                render={({ field }) => (
+                  <FormItem className="w-full">
+                    <FormLabel>Select Subject</FormLabel>
+                    <Select
+                      onValueChange={async (value) => {
+                        field.onChange(value); // Update form value
+                        await handleSubjectChange(value); // Fetch lectures
+                      }}
+                      value={field.value}
                     >
-                      <option value="">Select a subject</option>
-                      {
-                        subjects.map((subject: any) => (
-                          <option key={subject?.id} value={subject?.id}>
-                            {subject?.title}
-                          </option>
-                        ))
-                      }
-
-                      {/* <option value="REASONING (SAINIK)">
-                        REASONING (SAINIK)
-                      </option>
-                      <option value="ENGLISH (SAINIK)">ENGLISH (SAINIK)</option>
-                      <option value="SCIENCE">SCIENCE</option>
-                      <option value="GK/GS">GK/GS</option>
-                      <option value="MATHS">MATHS</option> */}
-                    </select>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select Subject" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent
+                        position="popper"
+                        className="z-[1000] w-full"
+                      >
+                        {subjects.map((subject: any) => (
+                          <SelectItem key={subject.id} value={subject.id}>
+                            {subject.title}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             <FormField
               control={form.control}
@@ -148,7 +157,7 @@ export function AskQuestionForm({
                     >
                       <option value="">Select a Lecture</option>
                       {lectureOptions.map((lecture: any) => (
-                        <option key={lecture?._id} value={lecture?._id}>
+                        <option key={lecture?.id} value={lecture?.id}>
                           {lecture?.title}
                         </option>
                       ))}
