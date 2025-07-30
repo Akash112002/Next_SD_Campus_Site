@@ -286,7 +286,7 @@ const Enroll: React.FC<Props> = ({
                   )}
 
                   <hr />
-                  <Label className="hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-[[aria-checked=true]]:border-blue-600 has-[[aria-checked=true]]:bg-blue-50 dark:has-[[aria-checked=true]]:border-blue-900 dark:has-[[aria-checked=true]]:bg-blue-950">
+                  {/* <Label className="hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-[[aria-checked=true]]:border-blue-600 has-[[aria-checked=true]]:bg-blue-50 dark:has-[[aria-checked=true]]:border-blue-900 dark:has-[[aria-checked=true]]:bg-blue-950">
                     <Checkbox
                       id="toggle-2"
                       checked={withBook}
@@ -302,7 +302,7 @@ const Enroll: React.FC<Props> = ({
                         {withBookPrice})
                       </p>
                     </div>
-                  </Label>
+                  </Label> */}
 
                   <div className="flex justify-between font-semibold text-base">
                     <span>Payable Amount</span>
