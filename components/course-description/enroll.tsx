@@ -139,7 +139,7 @@ const Enroll: React.FC<Props> = ({
                     ₹{Math.round(selectedValidity?.salePrice || 0)}
                   </span>
                 <div className="flex justify-between text-sm text-gray-600 mt-2">
-                  <p>Batch Valid for 6 months</p>
+                  <p>Till Exam</p>
                   <button className="text-orange-600 hover:underline">
                     Change Validity
                   </button>
