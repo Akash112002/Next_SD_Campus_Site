@@ -24,7 +24,7 @@ export default function StudentSuccess({
   return (
     <section className="bg-[#FDFBF6] py-8 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-6 text-xl sm:text-2xl md:text-3xl font-semibold flex items-center gap-2 font-sans">
+        <div className="mb-6 text-xl sm:text-xl md:text-2xl font-semibold flex items-center gap-2 font-sans">
           Our Success{" "}
           <span className="text-primary flex items-center gap-2">
             <BsHeartFill size={20} className="mt-1" /> Stories
@@ -45,12 +45,12 @@ export default function StudentSuccess({
             {testimonalData?.map((testimonal: any, index: number) => (
               <CarouselItem
                 key={index}
-                className="px-2 md:px-4 basis-full flex justify-center"
+                className="px-0 md:px-4 basis-full flex justify-center"
               >
-                <Card className="w-full max-w-4xl flex flex-col md:flex-row items-center bg-white shadow-lg border-l-8 border-orange-500 rounded-2xl p-4 md:p-6">
+                <Card className="w-full max-w-4xl flex flex-col md:flex-row items-center bg-white shadow-lg border-l-8 border-orange-500 rounded-2xl p-2 sm:p-4 md:p-6">
                   {/* Student Image and Info */}
                   <div className="w-full md:w-1/3 flex flex-col items-center mb-4 md:mb-0">
-                    <div className="w-28 h-36 md:w-32 md:h-40 overflow-hidden rounded-xl border-4 border-orange-200 bg-gray-100 shadow-md mb-2">
+                    <div className="w-24 h-32 sm:w-28 sm:h-36 md:w-32 md:h-40 overflow-hidden rounded-xl border-4 border-orange-200 bg-gray-100 shadow-md mb-2">
                       <Image
                         src={testimonal?.photo}
                         alt="Student"

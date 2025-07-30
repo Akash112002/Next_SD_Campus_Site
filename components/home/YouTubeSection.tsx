@@ -11,10 +11,10 @@ export default function YouTubeSection() {
   const channels = [
     {
       name: "SD CAMPUS : Sainik | JNV | RMS",
-      link: "https://www.youtube.com/@SDCAMPUSSAINIKJNVRMS",
+      link: "https://www.youtube.com/@SDCAMPUSSAINIKJNVRMS?sub_confirmation=1",
     },
     {
-      name: "SD CAMPUS : MyTuitionClass",
+      name: "SD CAMPUS : My Tuition Class",
       link: "https://www.youtube.com/@sdcampusmytuitionclass?sub_confirmation=1",
     },
     {
@@ -24,17 +24,16 @@ export default function YouTubeSection() {
   ];
 
   return (
-    <section className="py-14 px-4 md:px-10 bg-gradient-to-b from-white to-[#f3f4f6]">
-      <div className="mb-6 text-left text-xl sm:text-2xl md:text-3xl font-semibold">
+    <section className="py-14 px-6 md:px-10 bg-gradient-to-b from-white to-[#f3f4f6]">
+      <div className="mb-6 text-left text-xl sm:text-xl md:text-2xl font-semibold" style={{fontFamily: 'inherit', fontWeight: 600}}>
         Stay Tuned With <span className="text-[#FF0000] font-semibold">SD Campus YouTube</span> Channels
       </div>
 
       <div className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-8">
-        {channels.map((channel,id) => (
+        {channels.map((channel) => (
           <Link
             key={channel.link}
             href={channel.link}
-            // key={id}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${channel.name} on YouTube`}

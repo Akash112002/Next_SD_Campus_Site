@@ -138,8 +138,8 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
   const [videoUrl, setVideoUrl] = useState("");
 
   return (
-    <section className="py-8 px-4 sm:px-10 bg-[#fffefb]">
-      <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+    <section className="py-12 px-4 sm:px-10 bg-[#fffefb]">
+      <h1 className="md:text-3xl sm:text-2xl font-Semibold sm:font-bold mb-4">
         India's top{" "}
         <span className="text-primary relative inline-block">
           Educators
@@ -152,7 +152,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
           />
         </span>{" "}
         to learn from
-      </h2>
+      </h1>
 
       <Swiper
         modules={[Navigation, Autoplay]}

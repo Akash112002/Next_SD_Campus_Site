@@ -30,12 +30,10 @@ function InspiredStudents() {
     "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
   ];
   return (
-     <section className="px-10 py-8">
-        <div className="flex flex-row py-1 mt-3">
-          <h1 className="text-2xl font-semibold">
-            Quality Education.{" "}
-            <span className="text-primary">Record Breaking Results</span>
-          </h1>
+     <section className="py-2 px-4 sm:px-10">
+        <div className="mb-4 text-left font-semibold break-words text-lg sm:text-xl md:text-2xl flex flex-col md:flex-row md:items-center md:gap-2">
+          <span className="block md:inline">Quality Education.</span>
+          <span className="text-primary font-semibold block md:inline">Record Breaking Results</span>
         </div>
         <div className="text-gray-500 py-2">
           {/* <p>

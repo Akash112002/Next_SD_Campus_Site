@@ -15,7 +15,7 @@ export default function FormSection() {
         {/* Form Section */}
         <Card className="w-full  items-center md:w-1/2 rounded-xl border-none bg-white shadow p-6 flex flex-col justify-between">
           <CardContent className="p-0 flex flex-col items-center text-center">
-            <h2 className="font-bold text-2xl sm:text-3xl mb-6">
+            <h2 className="font-bold md:text-2xl sm:text-xl mb-6">
               Book a <span className="text-orange-600">FREE Demo </span>{" "}
                session now
             </h2>

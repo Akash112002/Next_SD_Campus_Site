@@ -207,7 +207,7 @@ export default function Navbar() {
                   className={navigationMenuTriggerStyle()}
                   asChild
                 >
-                  <Link href="/about">About-Us</Link>
+                  <Link href="/about">About Us</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
@@ -216,8 +216,8 @@ export default function Navbar() {
 
         <div className="hidden md:flex text-center items-center gap-4">
           {/* Phone Info */}
-          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl shadow-md bg-muted hover:bg-muted/80 transition">
-            <span className="text-primary">
+          <div className="flex items-center gap-2 px-4 py-2 rounded-2xl shadow-md bg-muted hover:bg-muted/90 transition">
+            <span className="text-orange-600 item-rounded-full animate-pulse border border-orange-600 rounded-full p-1">
               <Phone size={18} />
             </span>
             <span className="text-sm font-medium">7428394519</span>
