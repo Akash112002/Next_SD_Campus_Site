@@ -22,7 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import useFetch from "@/hooks/use-fetch";
-import { getLectureDetailsByBatchSlugAndId } from "@/actions/home";
+import { getLecturesOfSubject } from "@/actions/home";
 
 // Define form schema
 const formSchema = z.object({
@@ -38,15 +38,17 @@ type FormValues = z.infer<typeof formSchema>;
 export function AskQuestionForm({
   onClose,
   subjects,
+  batchSlug,
   onSubmit,
 }: {
   onClose: () => void;
   subjects: any;
+  batchSlug: string;
   onSubmit: (values: FormValues) => void;
 }) {
 
   //useFetch hook to handle API calls getLectureDetailsByBatchSlugAndId
-  const { loading, data: lectureDetails, fn: fnGetLectureDetails } = useFetch(getLectureDetailsByBatchSlugAndId);
+  const { loading, data: lectureDetails, fn: fnGetLectureDetails } = useFetch(getLecturesOfSubject);
   const [lectureOptions, setLectureOptions] = React.useState<any[]>([]);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -57,18 +59,20 @@ export function AskQuestionForm({
     },
   });
 
-  // When subject changes, fetch lectures for that subject
-  useEffect(() => {
+
+
+  const handleSubjectChange = async () => {
     const subjectId = form.watch("subject");
     if (subjectId) {
-      fnGetLectureDetails(subjectId).then((res: any) => {
-        console.log("Fetched lectures:", res);
-        setLectureOptions(res?.data?.lectures || []);
-      });
-    } else {
-      setLectureOptions([]);
+      const payload = {
+        subjectId: subjectId,
+        batchSlug: batchSlug,
+      };
+      const res = await fnGetLectureDetails(payload);
+      console.log("Fetched lectures:", res);
+      setLectureOptions(res || []);
     }
-  }, [form.watch("subject")]);
+  }
 
   // Handle file upload
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,6 +109,7 @@ export function AskQuestionForm({
                   <FormControl>
                     <select
                       {...field}
+                      onChange={handleSubjectChange}
                       className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
                     >
                       <option value="">Select a subject</option>

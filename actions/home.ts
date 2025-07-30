@@ -254,7 +254,9 @@ export async function getLeaderBoard(paramDetails: any) {
 }
 
 export async function getLecturesOfSubject(paramDetails: any) {
+  // console.log("Fetching lectures of subject with params:", paramDetails);
   const lecturesOfSubjectInfo = await getLecturesOfSubjectApi(paramDetails);
+  // console.log("Fetched lectures:kdfiuhdbgbdigbd", lecturesOfSubjectInfo);
   return lecturesOfSubjectInfo?.data;
 }
 

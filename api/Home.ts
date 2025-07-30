@@ -514,6 +514,7 @@ export const getLecturesOfSubjectApi = async (paramDetails: any) => {
     const response = await axiosInstance.get(
       `webContains/getLecturesOfSubject?subjectId=${paramDetails?.subjectId}&batchSlug=${paramDetails?.batchSlug}`
     );
+    // console.log("Fetched lectures: kjdfbgkbdkgb", response.data);
     return response.data;
   } catch (error) {
     console.log("Error getting lecture of Subject :", error);
