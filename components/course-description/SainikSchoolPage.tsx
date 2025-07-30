@@ -132,7 +132,7 @@ export default function SainikSchoolPage({
           {/* Price + Validity + Enroll */}
           <div className="space-y-4 pt-4 border-t border-gray-300">
             <div className="flex justify-between items-center">
-              <h2 className="font-semibold text-lg">Select Validity</h2>
+              <h2 className="font-semibold text-lg">Validity</h2>
               <div className="text-right">
                 <p className="text-xl font-bold text-orange-600">
                   ₹{Math.round(selectedValidity?.salePrice)}
@@ -148,7 +148,7 @@ export default function SainikSchoolPage({
 
             {/* Validity Tabs */}
             <div className="flex justify-between items-center gap-4 flex-wrap">
-              {batchDetails?.validities.map((validity: any) => (
+              {batchDetails?.validities && batchDetails.validities.length > 1 && batchDetails?.validities.map((validity: any) => (
                 <button
                   key={validity.month}
                   onClick={() => setSelectedTab(validity.month)}
@@ -157,10 +157,20 @@ export default function SainikSchoolPage({
                     : "text-orange-500 border-orange-500 bg-white hover:bg-orange-100"
                     }`}
                 >
-                  {validity.month} {validity.month === 5 ? "Day" : "Month"}
+                  {validity.month} {validity.month === 5 ? "Days" : "Months"}
                   <span className="ml-1 text-xs">/ ₹{Math.round(validity.salePrice)}</span>
                 </button>
-              ))}
+              ))}{
+                  batchDetails?.validities && batchDetails.validities.length === 1 && (
+                    <button
+                    className={`px-4 py-1.5 rounded-full border text-sm font-medium 
+                      bg-orange-500 text-white`}
+                  >
+                    
+                    <span className="ml-1 text-xs">{batchDetails.validities[0].month === 24 ? "24 Months" : "Till Exam"}</span>
+                  </button>
+                  )
+                }
 
 
               {/* Enroll Button */}
@@ -212,7 +222,7 @@ export default function SainikSchoolPage({
       {typeof window !== 'undefined' && !localStorage.getItem("authToken") && (
         <>
           <MobilePopup isOpen={showModal} onClose={() => setShowModal(false)} />
-          <ValidityMonths isOpen={showModal} onClose={() => setShowModal(false)} />
+          {/* <ValidityMonths isOpen={showModal} onClose={() => setShowModal(false)} /> */}
         </>
       )}
       {/* Only show Enroll popup if user IS logged in */}
