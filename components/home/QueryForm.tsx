@@ -113,23 +113,23 @@ function QueryForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent className="max-w-full w-auto min-w-full z-50">
-                  <SelectItem value="Sainik">
+                  <SelectItem value="Sainik-6">
                     Sainik School - Class 6
                   </SelectItem>
-                  <SelectItem value="Sainik">
+                  <SelectItem value="Sainik-9">
                     Sainik School - Class 9
                   </SelectItem>
-                  <SelectItem value="JNV">
+                  <SelectItem value="JNV-6">
                     JNV School - Class 6
                   </SelectItem>
-                  <SelectItem value="JNV">
+                  <SelectItem value="JNV-9">
                     JNV School - Class 9
                   </SelectItem>
-                  <SelectItem value="tuition">
-                    Tuition - Classe 9
+                  <SelectItem value="tuition-9">
+                    Tuition - Class 9
                   </SelectItem>
-                  <SelectItem value="tuition">
-                    Tuition - Classe 10
+                  <SelectItem value="tuition-10">
+                    Tuition - Class 10
                   </SelectItem>
                 </SelectContent>
               </Select>

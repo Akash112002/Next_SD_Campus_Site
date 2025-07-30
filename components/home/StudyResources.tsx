@@ -32,9 +32,10 @@ function StudyResources() {
   ];
 
   return (
-    <section className="px-4 sm:px-6 py-12 md:px-10 overflow-hidden w-full">
-      <div className="mb-6 text-left text-base sm:text-xl md:text-2xl font-semibold whitespace-nowrap overflow-x-auto">
-        Study Resources for <span className="text-primary font-semibold">School Entrance Exam Preparation</span>
+    <section className="px-2 sm:px-8 py-12 md:px-10 w-full">
+      <div className="mb-6 text-left font-semibold break-words text-lg sm:text-xl md:text-2xl flex flex-col md:flex-row md:items-center md:gap-2">
+        <span className="block md:inline">Study Resources for</span>
+        <span className="text-primary font-semibold block md:inline">School Entrance Exam Preparation</span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-4 gap-4 sm:gap-2 justify-center">
         {books.map((book, idx) => (
@@ -49,6 +50,10 @@ export default StudyResources;
 
 // BookCard component styled like arihantbooks.com
 function BookCard({ image, backImg, title }: { image: any; backImg:any, title: string }) {
+  const [isFlipped, setIsFlipped] = React.useState(false);
+  // Handle touch for mobile/tablet
+  const handleTouchStart = () => setIsFlipped(true);
+  const handleTouchEnd = () => setIsFlipped(false);
   return (
     <Link
       href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
@@ -56,33 +61,30 @@ function BookCard({ image, backImg, title }: { image: any; backImg:any, title: s
       className="block"
     >
       <div className="relative bg-white rounded-lg border-0 border-gray-100 flex flex-col items-center p-2 sm:p-4 h-full">
-        {/* <div className="absolute z-20 left-3 top-3">
-          <span className="bg-gradient-to-r from-orange-500 to-yellow-400 text-white text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-            Trending
-          </span>
-        </div> */}
-        {/* Book Image Flip: show back by default, front on hover */}
-        <div className="w-full aspect-[3/4] flex items-center justify-center mb-2 sm:mb-3 relative overflow-hidden rounded-md group">
+        <div
+          className="w-full aspect-[3/4] flex items-center justify-center mb-2 sm:mb-3 relative overflow-hidden rounded-md group"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onMouseEnter={() => setIsFlipped(true)}
+          onMouseLeave={() => setIsFlipped(false)}
+        >
           {/* Back Image (default) */}
           <Image
             src={image}
             alt={title}
-            className="object-contain w-full h-full transition-opacity duration-300 absolute inset-0 group-hover:opacity-0"
+            className={`object-contain w-full h-full transition-opacity duration-300 absolute inset-0 ${isFlipped ? 'opacity-0' : 'opacity-100'}`}
             priority
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
-          {/* Front Image (on hover) */}
+          {/* Front Image (on hover/touch) */}
           <Image
             src={backImg}
             alt={title}
-            className="object-contain w-full h-full transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+            className={`object-contain w-full h-full transition-opacity duration-300 absolute inset-0 ${isFlipped ? 'opacity-100' : 'opacity-0'}`}
             priority
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         </div>
-        {/* <div className="w-full text-center mt-1 mb-2 sm:mt-2 sm:mb-3">
-          <span className="font-medium text-xs sm:text-sm md:text-base text-gray-800 line-clamp-2">
-            {title}
-          </span>
-        </div> */}
         <Button className="w-full rounded bg-primary text-white py-2 text-xs sm:text-sm md:text-base font-semibold hover:brightness-110 hover:shadow-xl cursor-pointer">
           Buy Now
         </Button>

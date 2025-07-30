@@ -20,13 +20,13 @@ function Footer() {
         {/* QR Code and App Download Section */}
         <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-0">
           <div className="w-full">
-            <h3 className="text-2xl font-semibold ">Scan The QR Code To</h3>
-            <h3 className="text-xl text-primary font-semibold">
-              Download Our App{" "}
+            <h3 className="text-2xl font-semibold ml-4">Scan The QR Code To</h3>
+            <h3 className="text-xl text-primary font-semibold ml-4">
+              Download Our App
             </h3>
 
             <div className="flex flex-col gap-3 mt-3 w-full">
-              <div >
+              <div className="ml-4">
                 <Image
                   width={200}
                   height={200}
@@ -34,8 +34,14 @@ function Footer() {
                   alt="SD Campus App"
                 />
               </div>
-              <div className="w-[180px]">
-                <Image src={PlayStoreImg} alt="SD Campus App" />
+              <div className="ml-4">
+                <Image
+                  src={PlayStoreImg}
+                  alt="SD Campus App"
+                  width={200}
+                  height={200}
+                  style={{ objectFit: 'contain' }}
+                />
               </div>
             </div>
           </div>
@@ -149,7 +155,7 @@ function Footer() {
         {/* Social Media Links */}
         <div className="flex flex-row justify-center gap-2 ml-4 md:ml-0">
           <div className="border-gray-700">
-            Copyright © 2024 SD Empire EdTech Pvt. Ltd. All Rights Reserved.
+            Copyright © 2025-26 SD Empire EdTech Pvt. Ltd. All Rights Reserved.
           </div>
           <div className="flex space-x-2 text-center justify-center items-center">
             <Link
