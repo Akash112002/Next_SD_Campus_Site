@@ -194,7 +194,7 @@ export default async function RootLayout({
           }}
         />
         </Head>
-      <GoogleTagManager gtmId="G-1BWWMZ4NNH" />
+      <GoogleTagManager gtmId="AW-712270860" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
