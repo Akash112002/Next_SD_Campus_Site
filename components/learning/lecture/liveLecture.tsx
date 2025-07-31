@@ -79,7 +79,8 @@ console.log("comment",comment)
       console.log("Received message:", data);
       setComments((prev) => [...prev, data]);
     };
-
+    setComment("Joined the lecture");
+    sendComment();
     socket.on("receive-message", (message, name, userIconUrl, batchName, batchId) => {
       handleReceiveMessage({ text: message, name, avatar: userIconUrl, batchName, batchId });
     });
