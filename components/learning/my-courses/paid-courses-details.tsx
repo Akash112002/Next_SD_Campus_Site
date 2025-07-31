@@ -25,7 +25,7 @@ import {
 } from "@/actions/home";
 import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getMyDoubtApi,createDoubtApi } from "@/api/Home";
+import { getMyDoubtApi } from "@/api/Home";
 
 import DoubtsImg from "@/assets/images/my-courses/doubt.png";
 import Image from "next/image";
@@ -36,7 +36,7 @@ interface PaidCoursesDetailsProps {
 
 const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   const [activeTab, setActiveTab] = useState<
-    "info" | "lecture" | "doubt" | "quiz" | "community" | "announcement"
+    "info" | "lecture" | "doubt" | "quiz"  | "announcement"
   >("info");
   const [showCommentPopup, setShowCommentPopup] = useState(false);
   const [showAskPopup, setShowAskPopup] = useState(false);
@@ -207,7 +207,6 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     "lecture",
     "doubt",
     "quiz",
-    "community",
     "announcement",
   ];
   return (
@@ -763,87 +762,6 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
               <WeeklyTestPage />
             </div>
           )} */}
-        </div>
-      )}
-
-      {/* Community*/}
-      {activeTab === "community" && (
-        <div className="space-y-6">
-          {/* Buttons */}
-          <div className="flex gap-4">
-            <button className="px-4 py-2 bg-orange-600 text-white rounded-full text-sm hover:bg-amber-600 transition">
-              <span className="font-medium">All Posts</span>
-            </button>
-            <button className="px-4 py-2 bg-white-300 text-gray-800 rounded-full text-sm hover:bg-orange-600 transition">
-              <span className="font-medium">My Posts</span>
-            </button>
-          </div>
-
-          {batchCommunities && batchCommunities.totalCounts > 0 ? (
-            <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
-              <div className="create-doubt mb-4">
-                <h1 className="text-2xl font-bold">All Communities Posts</h1>
-                <p className="text-gray-500">
-                  Total Communities: {batchCommunities?.totalCounts}
-                </p>
-              </div>
-              {batchCommunities.communities.map(
-                (community: any, index: number) => (
-                  <div
-                    key={index}
-                    className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm"
-                  >
-                    <div className="create-doubt mb-4">
-                      <img
-                        src={
-                          community?.user?.profilePhoto ||
-                          "/assets/images/my-courses/doubt.png"
-                        }
-                        alt="community"
-                        className="w-24 h-24 object-contain mx-auto"
-                      />
-                      <h1 className="">{community?.user?.name}</h1>
-                      <p className="text-gray-500">{community?.createdAt}</p>
-                    </div>
-
-                    <p className="text-gray-600 text-base mb-4">
-                      {community.desc}
-                    </p>
-                    {/* <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
-                  View Doubt
-                </button> */}
-                  </div>
-                )
-              )}
-              {/* <div className="w-1/4 create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
-              <div className="create-doubt mb-4">
-                <img
-                  src="/assets/images/my-courses/doubt.png"
-                  alt="doubt"
-                  className="w-24 h-24 object-contain mx-auto"
-                />
-              </div>
-              <p className="text-gray-600 text-base mb-4">No Any Doubt</p>
-              <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
-                Ask Doubt
-              </button>
-            </div> */}
-            </div>
-          ) : (
-            <div className="w-full create-doubt-container flex flex-col items-center justify-center border border-gray-200 rounded-lg p-6 text-center shadow-sm">
-              <div className="create-doubt mb-4">
-                <img
-                  src="/assets/images/my-courses/doubt.png"
-                  alt="doubt"
-                  className="w-24 h-24 object-contain mx-auto"
-                />
-              </div>
-              <p className="text-gray-600 text-base mb-4">No Doubts Found</p>
-              <button className="bg-orange-500 text-white px-6 py-2 rounded-md hover:bg-amber-600 transition-all">
-                Ask Doubt
-              </button>
-            </div>
-          )}
         </div>
       )}
 
