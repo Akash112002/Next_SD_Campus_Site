@@ -216,7 +216,7 @@ const HomeClient = () => {
                     <div className="flex justify-between gap-2">
                       <Link
                         className="w-full"
-                        href={`/${batch?.batchSlug || ''}/${batch?.category?.slug}`}
+                        href={`/${batch?.category?.slug}/${batch?.batchSlug || ''}`}
                       >
                         <Button className="w-full h-[46px] rounded-[6px] border border-[#FF3D00] bg-white text-[#FF3D00] font-medium cursor-pointer">
                           Explore
