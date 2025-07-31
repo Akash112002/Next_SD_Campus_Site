@@ -19,7 +19,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import { getAllBatchesDetailsApi } from "@/api/Home";
+import { getAllBatchesAfterLoginApi } from "@/api/Home";
 
 const HomeClient = () => {
   const params = useParams();
@@ -41,7 +41,7 @@ const HomeClient = () => {
     loading: loadingBatch,
     data: batchDetails,
     fn: fnGetAllBatchesDetailsApi,
-  } = useFetch(getAllBatchesDetailsApi);
+  } = useFetch(getAllBatchesAfterLoginApi);
   // getAllBatchesDetailsApi
   // Fetch today's classes on mount
   useEffect(() => {
@@ -49,7 +49,7 @@ const HomeClient = () => {
     getBannerData();
     getBatchClasses();
   }, []);
-console.log("Batch Details:", batchDetails);
+
   async function todayClassesLoad() {
     await fetchTodayClasses();
     // console.log("Today Classes API response:", res);
@@ -57,10 +57,11 @@ console.log("Batch Details:", batchDetails);
 
   async function getBatchClasses() {
     await fnGetAllBatchesDetailsApi({
-      limit: 10,
+      categorySlug: "school-entrance-exams",
+      limit: 100,
     });
   }
-
+  console.log("Batch Details:", batchDetails);
   async function getBannerData() {
     await fnGetBannerData();
   }
@@ -176,7 +177,7 @@ console.log("Batch Details:", batchDetails);
           </div>
           {batchDetails ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {batchDetails?.batches.map((batch: any, index: number) => {
+              {batchDetails?.data?.batches.map((batch: any, index: number) => {
                 // Find the matched category for this batch if needed
                 let matchedCategory = null;
                 if (batchDetails?.categories && Array.isArray(batchDetails.categories)) {

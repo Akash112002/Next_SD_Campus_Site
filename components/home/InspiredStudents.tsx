@@ -44,10 +44,10 @@ function InspiredStudents() {
         <Carousel className="rounded-lg shadow-lg">
           <CarouselContent>
             {sliderImages.map((img, index) => (
-              <CarouselItem key={index}>
-                <Card className={`hover:shadow-xl p-0 gap-0`}>
-                  <CardContent className="h-full p-0">
-                    <Image src={serverImage} width={1200} height={0}    alt="Books" />
+              <CarouselItem key={index} className="flex justify-center">
+                <Card className="hover:shadow-xl p-0 gap-0 rounded-xl border-none bg-white shadow-md flex items-center justify-center w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] mx-auto">
+                  <CardContent className="flex items-center justify-center w-full h-full p-4">
+                    <Image src={serverImage} width={400} height={250} alt="Books" className="object-contain w-full h-auto max-h-[180px] sm:max-h-[220px] md:max-h-[260px] rounded-lg" />
                   </CardContent>
                 </Card>
               </CarouselItem>
