@@ -32,7 +32,7 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
       <Link href="/school-entrance-exams/sainik-school" passHref>
       
         <Card
-          className={`hover:shadow-xl bg-[url('../assets/images/home/sainikaipic.png')] bg-no-repeat bg-right h-[414px] w-[290px]`}
+          className="hover:shadow-xl bg-[url('../assets/images/home/sainikaipic.png')] bg-no-repeat bg-right h-[414px]"
         >
           <CardHeader>
             <CardTitle className="text-xl">

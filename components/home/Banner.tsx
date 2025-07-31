@@ -34,19 +34,19 @@ export default function Banner({ bannerData }: { bannerData: any }) {
   }, [api]);
 
   return (
-    <div>
-      <section className="px-2 sm:px-6 md:px-10">
-        <div className="relative rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl">
+    <div className="w-full">
+      <section className="px-0 w-full max-w-none">
+        <div className="relative w-full">
           <Carousel setApi={setApi} opts={{ loop: true }}>
             <CarouselContent>
               {bannerData?.map((item: any, index: number) => (
                 <CarouselItem key={index}>
-                  <div className="relative h-[180px] xs:h-[220px] sm:h-[280px] md:h-[350px] lg:h-[414px] w-full group bg-white">
+                  <div className="relative h-[180px] xs:h-[220px] sm:h-[280px] md:h-[350px] lg:h-[414px] w-full group">
                     <Image
                       src={item?.url}
                       alt={`Banner ${index + 1}`}
                       fill
-                      className="object-cover transition-transform duration-1000 ease-in-out group-hover:scale-105"
+                      className="object-contain transition-transform duration-1000 ease-in-out group-hover:scale-105"
                       sizes="100vw"
                       priority
                     />
