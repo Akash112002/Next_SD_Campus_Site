@@ -193,7 +193,7 @@ export default async function RootLayout({
             })
           }}
         />
-        <GoogleTagManager gtmId="AW-712270860" />
+        
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -205,7 +205,7 @@ export default async function RootLayout({
           }}
         />
         </Head>
-      
+        <GoogleTagManager gtmId="AW-712270860" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >

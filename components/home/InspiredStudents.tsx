@@ -30,34 +30,36 @@ function InspiredStudents() {
     "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
   ];
   return (
-     <section className="py-2 px-4 sm:px-10">
-        <div className="mb-4 text-left font-semibold break-words text-lg sm:text-xl md:text-2xl flex flex-col md:flex-row md:items-center md:gap-2">
-          <span className="block md:inline">Quality Education.</span>
-          <span className="text-primary font-semibold block md:inline">Record Breaking Results</span>
-        </div>
-        <div className="text-gray-500 py-2">
-          {/* <p>
-            Giving wings to a millions dreams,a million more to go
-          </p> */}
-        </div>
+    <section className="px-10 py-8">
+       <div className="flex flex-row py-1 mt-3">
+         <h1 className="text-2xl font-semibold">
+           Quality Education.{" "}
+           <span className="text-primary">Record Breaking Results</span>
+         </h1>
+       </div>
+       <div className="text-gray-500 py-2">
+         {/* <p>
+           Giving wings to a millions dreams,a million more to go
+         </p> */}
+       </div>
 
-        <Carousel className="rounded-lg shadow-lg">
-          <CarouselContent>
-            {sliderImages.map((img, index) => (
-              <CarouselItem key={index} className="flex justify-center">
-                <Card className="hover:shadow-xl p-0 gap-0 rounded-xl border-none bg-white shadow-md flex items-center justify-center w-full max-w-[340px] sm:max-w-[400px] md:max-w-[440px] mx-auto">
-                  <CardContent className="flex items-center justify-center w-full h-full p-4">
-                    <Image src={serverImage} width={400} height={250} alt="Books" className="object-contain w-full h-auto max-h-[180px] sm:max-h-[220px] md:max-h-[260px] rounded-lg" />
-                  </CardContent>
-                </Card>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="left-2" />
-          <CarouselNext className="right-2" />
-        </Carousel>
-      </section>
-  )
+       <Carousel className="rounded-lg shadow-lg">
+         <CarouselContent>
+           {sliderImages.map((img, index) => (
+             <CarouselItem key={index}>
+               <Card className={`hover:shadow-xl p-0 gap-0`}>
+                 <CardContent className="h-full p-0">
+                   <Image src={serverImage} width={1200} height={0}    alt="Books" />
+                 </CardContent>
+               </Card>
+             </CarouselItem>
+           ))}
+         </CarouselContent>
+         <CarouselPrevious className="left-2" />
+         <CarouselNext className="right-2" />
+       </Carousel>
+     </section>
+ )
 }
 
 export default InspiredStudents
