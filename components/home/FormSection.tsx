@@ -13,6 +13,17 @@ export default function FormSection() {
     <section className="px-2 sm:px-6 py-10 bg-[#FFFBEF] w-full">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-3 items-center">
         {/* Form Section */}
+      
+        <Card className="w-full md:w-1/2 rounded-lg border-none p-0 flex flex-col justify-between">
+          <CardContent className="p-0 flex flex-col items-center text-center">
+            <Image
+              src={QueryFormImg}
+              alt="Happy students learning"
+              className="object-cover"
+              priority
+            />
+          </CardContent>
+        </Card>
         <Card className="w-full  items-center md:w-1/2 rounded-xl border-none bg-white shadow p-6 flex flex-col justify-between">
           <CardContent className="p-0 flex flex-col items-center text-center">
             <h2 className="font-bold md:text-2xl sm:text-xl mb-6">
@@ -58,16 +69,6 @@ export default function FormSection() {
                 1 Millions+ Students Already Attended Demo
               </span>
             </div>
-          </CardContent>
-        </Card>
-        <Card className="w-full md:w-1/2 rounded-lg border-none p-0 flex flex-col justify-between">
-          <CardContent className="p-0 flex flex-col items-center text-center">
-            <Image
-              src={QueryFormImg}
-              alt="Happy students learning"
-              className="object-cover"
-              priority
-            />
           </CardContent>
         </Card>
 

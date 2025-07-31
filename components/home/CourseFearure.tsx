@@ -70,19 +70,17 @@ function CourseFeature() {
 						{cardData.map((card, index) => (
 							<Card
 								key={index}
-								className={`rounded-xl border-none ${card.bg} shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 max-w-full h-[180px] md:h-[220px]`}
+								className={`rounded-xl border-none ${card.bg} shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 w-full h-auto min-h-[180px] md:min-h-[220px] flex`}
 							>
-								<CardContent className="p-5 flex flex-col items-center text-center h-full justify-between min-h-0">
-									<div>
-										<Image
-											src={card.image}
-											width={140}
-											height={90}
-											alt={card.title}
-											className="w-full max-w-[160px] h-auto mb-2"
-										/>
-									</div>
-									<p className="text-[16px] font-semibold text-orange-700">
+								<CardContent className="flex flex-col items-center justify-center text-center h-full p-5">
+									<Image
+										src={card.image}
+										width={140}
+										height={90}
+										alt={card.title}
+										className="mx-auto mb-2 w-auto max-w-[120px] sm:max-w-[140px] md:max-w-[160px] lg:max-w-[180px] h-auto"
+									/>
+									<p className="text-[16px] font-semibold text-orange-700 mt-2">
 										{card.title}
 									</p>
 								</CardContent>
@@ -92,8 +90,8 @@ function CourseFeature() {
 				</div>
 
 				{/* Mobile Image */}
-				<div className="w-full lg:w-1/2 flex justify-center items-start py-6">
-					<div className="relative w-full max-w-[400px] lg:max-w-[500px] aspect-[9/16]">
+				<div className="w-full lg:w-1/2 flex justify-center items-center py-6">
+					<div className="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[500px] aspect-[9/16]">
 						<Image
 							src={MobileWithMsg}
 							alt="Mobile Features"
