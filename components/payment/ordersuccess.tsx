@@ -5,6 +5,18 @@ import { CheckCircle } from "lucide-react";
 import Link from "next/link";
 
 export default function OrderSuccess() {
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.gtag) {
+      window.gtag('event', 'conversion', {
+        send_to: 'AW-712270860/XsPOCMmuvvwaEIzI0dMC',
+        value: 1.0,
+        currency: 'INR',
+        transaction_id: '', // Optional: pass your order ID here
+      });
+    }
+  }, []);
+  
   const router = useRouter();
   useEffect(() => {
     const timer = setTimeout(() => {

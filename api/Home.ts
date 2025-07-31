@@ -187,6 +187,19 @@ export const getAllBatchesApi = async (batchDetails: any) => {
   }
 };
 
+export const getAllBatchesAfterLoginApi = async (batchDetails: any) => {
+  const { categorySlug, subCategorySlug, limit } = { ...batchDetails };
+  try {
+    const response = await axiosInstance.get(
+      `webContains/getAllBatchesDetails?categorySlug=${categorySlug}&limit=${limit}`
+    );
+    return response.data;
+  } catch (error) {
+    console.log("Error getting batches :", error);
+    throw error;
+  }
+};
+
 export const getFAQsApi = async (paramDetails: any) => {
   try {
     const response = await axiosInstance.get(
