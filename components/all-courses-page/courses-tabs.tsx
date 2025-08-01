@@ -6,27 +6,27 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 const tabs = [
-  { id: "all", label: "ALL" },
-  { id: "batches", label: "Batches for School Entrance Exams" },
-  { id: "jnv", label: "JNV SCHOOL" },
-  { id: "combo", label: "COMBO BATCH (JNV | SAINIK)" },
+	{ id: "all", label: "ALL" },
+	{ id: "batches", label: "Batches for School Entrance Exams" },
+	{ id: "jnv", label: "JNV SCHOOL" },
+	{ id: "combo", label: "COMBO BATCH (JNV | SAINIK)" },
 ];
 
 const SchoolEntranceExams = ({
-  categories,
-  batchesData,
+	categories,
+	batchesData,
 }: {
-  categories: any;
-  batchesData: any;
+	categories: any;
+	batchesData: any;
 }) => {
-  const params = useParams();
+	const params = useParams();
 
-  const matchedCategory = categories.find(
-	(category: any) => category.slug === params.catslug
-  );
+	const matchedCategory = categories.find(
+		(category: any) => category.slug === params.catslug
+	);
 
-  console.log(batchesData, "matched cated khdfjb");
-  const [activeTab, setActiveTab] = useState("all");
+	console.log(batchesData, "matched cated khdfjb");
+	const [activeTab, setActiveTab] = useState("all");
 
 	useEffect(() => {
 		const subCat = params?.subcatslug;
@@ -38,52 +38,60 @@ const SchoolEntranceExams = ({
 	//   console.log(batchesData, "getbacthes");
 	return (
 		<section className="py-8 px-4 sm:px-10 bg-[#fffefb]">
-			<p className="text-gray-500 mb-2">Home &gt;  {matchedCategory?.slug}</p>
-	  <h1 className="font-bold mb-6 whitespace-nowrap overflow-hidden text-ellipsis w-full text-base sm:text-2xl">
-		Batches for <span className="px-2 text-orange-500 whitespace-nowrap text-base sm:text-2xl">{matchedCategory?.slug}</span>
-	  </h1>
+			<p className="text-gray-500 mb-2">Home &gt;  {matchedCategory?.slug
 
-	  {/* Tabs */}
-	  <div className="flex flex-nowrap gap-2 sm:gap-4 border-b border-gray-200 mb-4 overflow-x-auto scrollbar-hide w-full">
-		<Link href={`/${matchedCategory?.slug}`}>
-		  <Button
-			className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${
-			activeTab === "all"
-			  ? "border-b-2 border-orange-600 bg-orange-500 text-white"
-			  : "text-gray-600 bg-white hover:text-white"
-			}`}
-			onClick={() => setActiveTab("all")}
-		  >
-		  All
-		  </Button>
-		</Link>
-		{matchedCategory &&
-		matchedCategory?.subCategories?.map((tab: any) => (
-		  <Link
-		  href={
-			params?.subcatslug
-			? `${tab?.slug}`
-			: `${matchedCategory.slug}/${tab?.slug}`
-		  }
-		  key={tab.id}
-		  >
-		  <Button
-			className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${
-			activeTab === tab.slug
-			  ? "border-b-2 border-orange-600 bg-orange-500 text-white"
-			  : "text-gray-600 bg-white hover:text-white"
-			}`}
-			onClick={() => setActiveTab(tab.slug)}
-		  >
-			{tab.title}
-		  </Button>
-		  </Link>
-		))}
-		<style>{`
+				?.split('-')
+				.map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
+				.join(' ')}
+			</p>
+			<h1 className="font-bold mb-6 whitespace-nowrap overflow-hidden text-ellipsis w-full text-base sm:text-2xl">
+				Batches for<span className="px-2 text-orange-500 whitespace-nowrap text-base sm:text-2xl">{
+					matchedCategory?.slug
+						?.split('-')
+						.map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
+						.join(' ')
+				}</span>
+			</h1>
+
+			{/* Tabs */}
+			<div className="flex flex-nowrap gap-2 sm:gap-4 border-b border-gray-200 mb-4 overflow-x-auto scrollbar-hide w-full">
+				<Link href={`/${matchedCategory?.slug}`}>
+					<Button
+						className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${activeTab === "all"
+							? "border-b-2 border-orange-600 bg-orange-500 text-white"
+							: "text-gray-600 bg-white hover:text-white"
+							}`}
+						onClick={() => setActiveTab("all")}
+					>
+						All
+					</Button>
+				</Link>
+				{matchedCategory &&
+					matchedCategory?.subCategories?.map((tab: any) => (
+						<Link
+							href={
+								params?.subcatslug
+									? `${tab?.slug}`
+									: `${matchedCategory.slug}/${tab?.slug}`
+							}
+							key={tab.id}
+						>
+							<Button
+								className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${activeTab === tab.slug
+									? "border-b-2 border-orange-600 bg-orange-500 text-white"
+									: "text-gray-600 bg-white hover:text-white"
+									}`}
+								onClick={() => setActiveTab(tab.slug)}
+							>
+								{tab.title}
+							</Button>
+						</Link>
+					))}
+				<style>{`
 		  .scrollbar-hide::-webkit-scrollbar { display: none; }
 		  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 		`}</style>
-	  </div>
+			</div>
 			{/* Tab Content */}
 			<div className="mt-4 text-gray-700">
 				{batchesData && (
@@ -91,32 +99,34 @@ const SchoolEntranceExams = ({
 						{batchesData?.batches.map((batch: any, index: number) => (
 							<div
 								key={index}
-								className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 "
+								className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 bg-white"
 							>
-								{batch?.language === "en" && (
-									// <div className="absolute top-2 right-2">
-										<span className="bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-										English
-										</span>
-									// </div>
-								) || (
-									// <div className="absolute top-2 right-2">
-										<span className="bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-											Hinglish
-										</span>
-									// </div>
-								)}
+								{/* Top tags row */}
+								<div className="flex justify-between items-center mb-2">
+									<span className={
+										batch?.language === "en"
+											? "bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide"
+											: "bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide"
+									}>
+										{batch?.language === "en" ? "English" : "Hinglish"}
+									</span>
+									<span className="bg-blue-900 text-white text-xs font-bold px-2 py-1 shadow-md uppercase tracking-wide">
+										{batch?.batchId}
+									</span>
+								</div>
 								<img
 									src={batch?.banner ?? ""}
 									alt="Batch"
-									className="w-full rounded-t-[12px]"
+									className="w-full rounded-t-[12px] -mt-0.5"
 								/>
 								<hr className="mb-3" />
 								<h4 className="text-gray-500 flex justify-center font-bold ">
-									{batch?.batchName}-{batch?.batchId}
+									{`${batch?.batchName}-${batch?.batchId}`.length > 50
+										? `${batch?.batchName}-${batch?.batchId}`.slice(0, 50) + '...'
+										: `${batch?.batchName}-${batch?.batchId}`}
 								</h4>
 
-								<div className="flex justify-between gap-2">
+								<div className="flex justify-between gap-2 mt-4">
 									<Link
 										className="w-full"
 										href={

@@ -34,7 +34,7 @@ function InspiredStudents() {
        <div className="flex flex-row py-1 mt-3">
          <h1 className="text-2xl font-semibold">
            Quality Education.{" "}
-           <span className="text-primary">Record Breaking Results</span>
+           <span className="text-primary">Record Breaking Results</span>
          </h1>
        </div>
        <div className="text-gray-500 py-2">
