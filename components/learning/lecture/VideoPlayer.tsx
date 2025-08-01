@@ -133,6 +133,10 @@ export default function VideoPlayer({ url }: { url: string }) {
     setDuration(player.getDuration());
     player.playVideo();
     setIsPlaying(true);
+    setTimeout(() => {
+      player.unMute();
+      setIsMuted(false);
+    }, 500);
     const levels = player.getAvailableQualityLevels();
     setQualityLevels(levels);
     setCurrentQuality(levels.includes('auto') ? 'auto' : levels[0]);
@@ -165,6 +169,7 @@ export default function VideoPlayer({ url }: { url: string }) {
       autoplay: 1,
       controls: 0,
       modestbranding: 1,
+      mute: 1,
       rel: 0,
       fs: 0,
       showinfo: 0,
