@@ -27,6 +27,10 @@ export default function LiveLecture({ params }: { params: any }) {
   const lectureId = searchParams.get("lectureId") as string;
   const batchSlug = searchParams.get("batchSlug") as string;
 
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [autoScroll, setAutoScroll] = useState(true);
+
   const {
     loading,
     data: lecturesData,
@@ -41,7 +45,7 @@ export default function LiveLecture({ params }: { params: any }) {
     sendComment();
   };
 console.log("comment",comment)
-  let roomId = lecturesData?.commonName;
+  let roomId = lecturesData?.data?.commonName;
   const details = JSON.parse(getItem("userProfile") as string);
   const name = details?.name || details?.FullName;
   const avatar = details?.profilePhoto || "/assets/images/avatar.png";
@@ -91,11 +95,36 @@ console.log("comment",comment)
   }, [lecturesData]);
   // console.log("Comments:", comments);
 
-  const messagesEndRef = useRef<HTMLDivElement | null>(null); // ← for auto scroll
-
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (autoScroll) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
+
+  const handleUserScroll = () => {
+    if (!containerRef.current) return;
+
+    const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
+    const isAtBottom = scrollHeight - scrollTop <= clientHeight + 10;
+
+    setAutoScroll(isAtBottom);
+  };
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    el.addEventListener('scroll', handleUserScroll);
+    return () => el.removeEventListener('scroll', handleUserScroll);
+  }, []);
+
+  // Simulate new messages
+  useEffect(() => {
+    const interval = setInterval(() => {
+      scrollToBottom();
+    }, 1000); // change if using actual socket messages
+    return () => clearInterval(interval);
+  }, [autoScroll]);
 
   useEffect(() => {
     scrollToBottom();
@@ -118,7 +147,7 @@ console.log("comment",comment)
           </div>
         )}
 
-        <div className="lg:w-1/3 bg-gray-100 rounded-md shadow-md p-4 relative">
+        <div className="lg:w-1/3 bg-gray-100 rounded-md shadow-md relative">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-semibold text-gray-700">
               <MessageCircle className="w-5 h-5" />
