@@ -180,7 +180,7 @@ export default function VideoPlayer({ url }: { url: string }) {
     <div
       ref={containerRef}
       className={`relative bg-black overflow-hidden rounded-xl shadow-md transition-all duration-500
-        ${isFullscreen ? 'fixed inset-0 z-50' : isMini ? 'fixed bottom-4 right-4 w-64 h-36 z-40' : 'w-full max-w-[768px] aspect-video mx-auto'}`}
+        ${isFullscreen ? 'fixed inset-0 z-50' : isMini ? 'fixed bottom-4 right-4 w-64 h-36 z-40' : 'w-full max-w-[768px] h-[220px] sm:h-[300px] md:h-[400px] lg:h-[500px]  aspect-video mx-auto'}`}
       onClick={handleContainerClick}
       onMouseMove={resetControlsTimer}
     >

@@ -28,8 +28,8 @@ export default function LiveLecture({ params }: { params: any }) {
   const batchSlug = searchParams.get("batchSlug") as string;
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [autoScroll, setAutoScroll] = useState(true);
+  const containerRef = useRef(null);
+  const [isAtBottom, setIsAtBottom] = useState(true);
 
   const {
     loading,
@@ -95,40 +95,22 @@ console.log("comment",comment)
   }, [lecturesData]);
   // console.log("Comments:", comments);
 
-  const scrollToBottom = () => {
-    if (autoScroll) {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  // Auto-scroll when new comment comes and user is at bottom
+  useEffect(() => {
+    if (isAtBottom) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  };
+  }, [comments]); // when comments update
 
-  const handleUserScroll = () => {
+  // Listen for scroll to detect if user is at bottom
+  const handleScroll = () => {
     if (!containerRef.current) return;
 
     const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
-    const isAtBottom = scrollHeight - scrollTop <= clientHeight + 10;
+    const bottomThreshold = 100; // pixels before reaching bottom
 
-    setAutoScroll(isAtBottom);
+    setIsAtBottom(scrollHeight - scrollTop - clientHeight < bottomThreshold);
   };
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    el.addEventListener('scroll', handleUserScroll);
-    return () => el.removeEventListener('scroll', handleUserScroll);
-  }, []);
-
-  // Simulate new messages
-  useEffect(() => {
-    const interval = setInterval(() => {
-      scrollToBottom();
-    }, 1000); // change if using actual socket messages
-    return () => clearInterval(interval);
-  }, [autoScroll]);
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [comments]);
 
   if (loading) return <div>Loading...</div>;
 
@@ -142,7 +124,7 @@ console.log("comment",comment)
 
       <div className="flex flex-col lg:flex-row gap-6">
         {lecturesData?.data?.link && (
-          <div className="w-full lg:w-2/3 rounded-md shadow-md aspect-video">
+          <div className="w-full lg:w-2/3 h-[220px] sm:h-[300px] md:h-[400px] lg:h-[500px] rounded-md shadow-md overflow-hidden">
             <VideoPlayer url={lecturesData.data.link} />
           </div>
         )}
@@ -159,7 +141,7 @@ console.log("comment",comment)
           </div>
 
           {showComments && (
-            <div className="mt-4 flex flex-col gap-2 max-h-[300px] overflow-y-auto bg-gray-50 rounded-md p-2 break-words overflow-x-hidden">
+            <div className="mt-4 flex flex-col gap-2 h-[250px] sm:h-[300px] md:h-[400px] lg:h-[500px] overflow-y-auto bg-gray-50 rounded-md p-2 break-words overflow-x-hidden"  >
               {comments.filter((c, i, arr) =>
                   i === 0 || !(c.text === arr[i - 1].text && c.name === arr[i - 1].name)
                 ).map((c: Comment, i: number) => (
@@ -167,7 +149,7 @@ console.log("comment",comment)
                     key={i}
                     className={`flex ${c.name === name ? 'justify-end' : 'justify-start'} w-full mb-2`}
                 >
-                  <div className="flex items-start gap-2 max-w-[80%]">
+                  <div className="flex items-start gap-2 max-w-[80%]" onScroll={handleScroll} ref={messagesEndRef} >
                     {/* Avatar on left (only for others) */}
                     {c.name !== name && (
                       <img
@@ -201,7 +183,7 @@ console.log("comment",comment)
                   </div>
                 </div>
               ))}
-              <div ref={messagesEndRef} />
+              {/* <div ref={messagesEndRef} /> */}
             </div>
           )}
           <div className={`text-center text-gray-500 mt-12`}>
