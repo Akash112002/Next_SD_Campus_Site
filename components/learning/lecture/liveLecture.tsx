@@ -147,7 +147,7 @@ console.log("comment",comment)
           </div>
         )}
 
-        <div className="lg:w-1/3 bg-gray-100 rounded-md shadow-md relative">
+        <div className="lg:w-1/3 bg-gray-100 rounded-md shadow-md p-4 relative">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 font-semibold text-gray-700">
               <MessageCircle className="w-5 h-5" />
