@@ -47,9 +47,9 @@ function InspiredStudents() {
          <CarouselContent>
            {sliderImages.map((img, index) => (
              <CarouselItem key={index}>
-               <Card className="hover:shadow-xl p-0 gap-0">
+               <Card className={`hover:shadow-xl p-0 gap-0`}>
                  <CardContent className="h-full p-0">
-                   <Image src={serverImage} width={1200} height={500} alt="Books" />
+                   <Image src={serverImage} width={1200} height={0}    alt="Books" />
                  </CardContent>
                </Card>
              </CarouselItem>
