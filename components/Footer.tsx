@@ -20,7 +20,7 @@ function Footer() {
         {/* QR Code and App Download Section */}
         <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-0">
           <div className="w-full">
-            <h3 className="text-2xl font-semibold ml-4">Scan The QR Code To</h3>
+            <h3 className="text-xl md:text-2xl font-semibold ml-4">Scan The QR Code To</h3>
             <h3 className="text-xl text-primary font-semibold ml-4">
               Download Our App
             </h3>
@@ -28,34 +28,38 @@ function Footer() {
             <div className="flex flex-col gap-3 mt-3 w-full">
               <div className="ml-4">
                 <Image
-                  width={200}
-                  height={200}
+                  width={180}
+                  height={180}
                   src={QrImage}
                   alt="SD Campus App"
                 />
               </div>
-              <div className="ml-4">
+              <div className="ml-4 md:-ml-1">
                 <Image
                   src={PlayStoreImg}
                   alt="SD Campus App"
-                  width={200}
+                  width={220}
                   height={200}
                   style={{ objectFit: 'contain' }}
                 />
               </div>
             </div>
           </div>
-          <div className="hidden md:block">
-            <Image src={FooterSideImage} alt="Sd Campus" />
+          <div className="">
+            <Image
+              src={FooterSideImage}
+              alt="Sd Campus"
+              height={590} />
           </div>
         </div>
-        <hr className="border-1 border-gray-500 mb-4" />
-
+        <div className="py-4 ">
+          <hr className="border-1 border-gray-500 mb-1" />
+        </div>
         {/* Footer Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-8 md:px-10 ml-4 md:ml-0">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-10 mb-6 md:px-10 ml-8 md:ml-0 ">
           {/* Company */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">COMPANY</h3>
+            <h3 className="text-x md:text-lg font-bold mb-4">COMPANY</h3>
             <ul className="space-y-2">
               <li>
                 <Link href="#" className="hover:text-orange-600">
@@ -72,17 +76,17 @@ function Footer() {
                   Contact Us
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href="#" className="hover:text-orange-600">
                   Exams
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </div>
 
           {/* Policies */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">POLICIES</h3>
+            <h3 className="text-x md:text-lg font-bold mb-4">POLICIES</h3>
             <ul className="space-y-2">
               <li>
                 <Link
@@ -107,26 +111,21 @@ function Footer() {
 
           {/* Courses */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">COURSES</h3>
+            <h3 className="text-x md:text-lg font-bold mb-4">COURSES</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-orange-600">
-                  Live Classes
+                <Link href="https://www.sdcampus.com/school-entrance-exams/sainik-school" className="hover:text-orange-600">
+                  Sainik School
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
-                  Mock Tests
+                <Link href="https://www.sdcampus.com/school-entrance-exams/jnv-school" className="hover:text-orange-600">
+                  JNV School
                 </Link>
               </li>
               <li>
-                <Link href="#" className="hover:text-orange-600">
-                  Study Material
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-orange-600">
-                  Stationery Items
+                <Link href="https://www.sdcampus.com/school-entrance-exams/combo-batch-jnv-sainik" className="hover:text-orange-600">
+                  Combo Batch (JNV | Sainik)
                 </Link>
               </li>
             </ul>
@@ -134,16 +133,11 @@ function Footer() {
 
           {/* Our Products */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">OUR PRODUCTS</h3>
+            <h3 className="text-x md:text-lg font-bold mb-4">Download Our App</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-orange-600">
-                  SD Campus Learning App
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-orange-600">
-                  SD Parent App
+                <Link href="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" className="hover:text-orange-600">
+                  SD Campus App
                 </Link>
               </li>
             </ul>
@@ -154,33 +148,33 @@ function Footer() {
 
         {/* Social Media Links */}
         <div className="flex flex-row justify-center gap-2 ml-4 md:ml-0">
-          <div className="border-gray-700">
+          <div className="border-gray-700 font-semibold">
             Copyright © 2025-26 SD Empire EdTech Pvt. Ltd. All Rights Reserved.
           </div>
-          <div className="flex space-x-2 text-center justify-center items-center">
+          <div className="flex space-x-2 text-center justify-center items-center mr-5 md:mr-0 -mt-2">
             <Link
               href="https://www.facebook.com/sdcampus1?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
-              className="text-gray-500 hover:text-orange-500"
+              className="text-blue-900 hover:text-orange-600"
             >
-              <BsFacebook size={30} />
+              <BsFacebook size={35} />
             </Link>
             <Link
               href="https://x.com/SdCampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
-              className="text-gray-500 hover:text-orange-500"
+              className="text-black hover:text-orange-600"
             >
-              <BsTwitterX size={30} />
+              <BsTwitterX size={35} />
             </Link>
             <Link
               href="https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
-              className="text-gray-500 hover:text-orange-500"
+              className="text-pink-600 hover:text-orange-500"
             >
-              <BsInstagram size={30} />
+              <BsInstagram size={35} />
             </Link>
             <Link
               href="https://www.linkedin.com/company/sd-campus/"
-              className="text-gray-500 hover:text-orange-500"
+              className="text-blue-600 hover:text-orange-500"
             >
-              <BsLinkedin size={30} />
+              <BsLinkedin size={35} />
             </Link>
           </div>
         </div>
