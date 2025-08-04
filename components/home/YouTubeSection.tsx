@@ -25,7 +25,7 @@ export default function YouTubeSection() {
 
   return (
     <section className="py-14 px-6 md:px-10 bg-gradient-to-b from-white to-[#f3f4f6]">
-      <div className="mb-6 text-left text-xl sm:text-xl md:text-2xl font-semibold" style={{fontFamily: 'inherit', fontWeight: 600}}>
+      <div className="mb-6 text-left text-x md:text-2xl font-semibold" style={{fontFamily: 'inherit', fontWeight: 600}}>
         Stay Tuned With <span className="text-[#FF0000] font-semibold">SD Campus YouTube</span> Channels
       </div>
 
