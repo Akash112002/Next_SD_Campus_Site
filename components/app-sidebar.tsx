@@ -47,7 +47,7 @@ const data = {
     { title: "Refer & Earn", url: "/learning/refer-earn", icon: IconGift },
     { title: "Wallet", url: "/learning/wallet", icon: IconCoins },
     { title: "Feeds", url: "/learning/feeds", icon: IconMessage2 },
-    { title: "Contact Us", url: "/contact-us", icon: IconHelp },
+    { title: "Contact Us", url: "/learning/contact-us", icon: IconHelp },
     { title: "About Us", url: "/about", icon: IconInfoCircle },
   ],
 };
