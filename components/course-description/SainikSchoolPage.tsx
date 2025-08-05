@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import DescriptionWithSeeMore from "./DescriptionWithSeeMore";
 import QueryForm from "../home/QueryForm";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +15,7 @@ import {
 import MobilePopup from '@/components/popups/MobilePopup';
 import Enroll from "./enroll";
 import ValidityMonths from "./validitymonths";
-import VideoPlayer from "@/components/learning/lecture/VideoPlayer";
+import CustomVideoPlayer from "@/components/custom-video-player/CutomVideoPlayer";
 
 // Demo video modal
 function DemoVideoModal({ open, onClose, videoUrl, poster }: { open: boolean; onClose: () => void; videoUrl: string; poster?: string }) {
@@ -219,9 +220,7 @@ export default function SainikSchoolPage({
         {/* Left Image */}
         <div className="md:w-1/2">
           {batchDetails?.description && (
-            <div
-              dangerouslySetInnerHTML={{ __html: batchDetails.description }}
-            />
+            <DescriptionWithSeeMore html={batchDetails.description} />
           )}
         </div>
 
@@ -247,27 +246,30 @@ export default function SainikSchoolPage({
       </div>
 
       {/* Demo Video Section with fullscreen modal logic (restored) */}
+    
       {Array.isArray(batchDetails?.demoVideo) && batchDetails.demoVideo.length > 0 && (
         <>
-          <div className="w-full max-w-6xl mx-auto mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {batchDetails?.demoVideo?.map((videoUrl: string, idx: number) => (
-              <div
-                key={idx}
-                className="group cursor-pointer w-full max-w-xs mx-auto bg-gradient-to-br from-orange-50 via-white to-orange-100 border border-orange-200 shadow-lg rounded-2xl overflow-hidden flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-2xl"
-                onClick={() => setShowDemoModal({ open: true, index: idx })}
-              >
-                <div className="relative w-full aspect-video bg-black rounded-t-2xl overflow-hidden flex items-center justify-center">
-                  <VideoPlayer url={videoUrl} />
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <span className="bg-black bg-opacity-60 text-white text-4xl rounded-full px-5 py-3 group-hover:bg-orange-500 group-hover:text-white transition">&#9654;</span>
+          <div className="w-full max-w-6xl mx-auto mt-10">
+            <h2 className="text-3xl font-bold text-orange-600 mb-8 text-left drop-shadow-sm">Demo Videos</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+              {batchDetails?.demoVideo?.map((videoUrl: string, idx: number) => (
+                <div
+                  key={idx}
+                  className="group cursor-pointer w-full max-w-xs mx-auto bg-gradient-to-br from-orange-50 via-white to-orange-100 border border-orange-200 shadow-lg rounded-2xl overflow-hidden flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-2xl"
+                  // onClick={() => setShowDemoModal({ open: true, index: idx })}
+                >
+                  <div className="relative w-full aspect-video bg-black rounded-t-2xl flex items-center justify-center">
+                    <CustomVideoPlayer url={videoUrl} autoplay={idx === 0} muted={idx === 0}/>
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="bg-black bg-opacity-60 text-white text-4xl rounded-full px-5 py-3 group-hover:bg-orange-500 group-hover:text-white transition">&#9654;</span>
+                    </div>
+                  </div>
+                  <div className="w-full px-4 py-3 flex flex-col items-center">
+                    <h3 className="text-base sm:text-lg font-semibold text-orange-600 mb-1">Demo Video {idx + 1}</h3>
                   </div>
                 </div>
-                <div className="w-full px-4 py-3 flex flex-col items-center">
-                  <h3 className="text-base sm:text-lg font-semibold text-orange-600 mb-1">Demo Video {idx + 1}</h3>
-                  {/* <p className="text-xs sm:text-sm text-gray-600 text-center">Click to play and watch the demo session for this batch.</p> */}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
           {/* Fullscreen modal for selected video */}
           {showDemoModal.open && showDemoModal.index !== null && (
