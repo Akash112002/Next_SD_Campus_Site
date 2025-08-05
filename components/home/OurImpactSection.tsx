@@ -5,7 +5,7 @@ import { FaUserGraduate, FaVideo, FaClipboardCheck, FaYoutube } from "react-icon
 export default function OurImpactSection() {
   return (
     <section className="bg-gradient-to-br from-yellow-50 via-orange-50 to-pink-50 py-14 px-4">
-      <div className="mb-10 text-left text-x md:text-2xl font-semibold px-6" style={{ fontFamily: 'inherit' }}>
+      <div className="mb-10 text-left text-x md:text-2xl font-semibold px-6 -ml-3 md:-ml-0" style={{ fontFamily: 'inherit' }}>
         Where Students Trust,<span className="text-primary"> Learning Thrives</span>
       </div>
       <div

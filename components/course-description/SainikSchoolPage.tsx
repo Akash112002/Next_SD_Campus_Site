@@ -14,7 +14,35 @@ import {
 import MobilePopup from '@/components/popups/MobilePopup';
 import Enroll from "./enroll";
 import ValidityMonths from "./validitymonths";
+import VideoPlayer from "@/components/learning/lecture/VideoPlayer";
 
+// Demo video modal
+function DemoVideoModal({ open, onClose, videoUrl, poster }: { open: boolean; onClose: () => void; videoUrl: string; poster?: string }) {
+  return open ? (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80">
+      <div className="relative w-full max-w-3xl mx-auto">
+        <button
+          onClick={onClose}
+          className="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-60 rounded-full px-3 py-1 z-10"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+        <video
+          controls
+          autoPlay
+          width="100%"
+          height="100%"
+          className="w-full h-[60vh] object-contain rounded-lg bg-black"
+          poster={poster || "/assets/images/demo-video-poster.jpg"}
+        >
+          <source src={videoUrl} type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  ) : null;
+}
 
 export default function SainikSchoolPage({
   batchDetails,
@@ -27,6 +55,7 @@ export default function SainikSchoolPage({
   const [selectedValidity, setSelectedValidity] = useState<any>(null);
   const [showModal, setShowModal] = useState(false);
   const [showEnroll, setShowEnroll] = useState(false);
+  const [showDemoModal, setShowDemoModal] = useState<{ open: boolean; index: number | null }>({ open: false, index: null });
 
   const [showValidityModal, setShowValidityModal] = useState(false);
   const handleOpenOverPopup = () => {
@@ -116,12 +145,12 @@ export default function SainikSchoolPage({
                   className="flex items-center gap-2 border rounded-lg p-2 shadow-sm text-xs sm:text-sm min-w-0 w-full bg-white"
                   style={{ minHeight: 48 }}
                 >
-                  <Image 
-                    src={item.icon} 
-                    alt={item.feature || 'feature'} 
-                    width={28} 
-                    height={28} 
-                    className="min-w-[28px] min-h-[28px] sm:w-[35px] sm:h-[35px] object-contain" 
+                  <Image
+                    src={item.icon}
+                    alt={item.feature || 'feature'}
+                    width={28}
+                    height={28}
+                    className="min-w-[28px] min-h-[28px] sm:w-[35px] sm:h-[35px] object-contain"
                   />
                   <span className="capitalize truncate block w-full">{item.feature}</span>
                 </div>
@@ -161,16 +190,16 @@ export default function SainikSchoolPage({
                   <span className="ml-1 text-xs">/ ₹{Math.round(validity.salePrice)}</span>
                 </button>
               ))}{
-                  batchDetails?.validities && batchDetails.validities.length === 1 && (
-                    <button
+                batchDetails?.validities && batchDetails.validities.length === 1 && (
+                  <button
                     className={`px-4 py-1.5 rounded-full border text-sm font-medium 
                       bg-orange-500 text-white`}
                   >
-                    
+
                     <span className="ml-1 text-xs">{batchDetails.validities[0].month === 24 ? "24 Months" : "Till Exam"}</span>
                   </button>
-                  )
-                }
+                )
+              }
 
 
               {/* Enroll Button */}
@@ -214,10 +243,44 @@ export default function SainikSchoolPage({
               </CardContent>
             </Card>
           </div>
-
-
         </div>
       </div>
+
+      {/* Demo Video Section with fullscreen modal logic (restored) */}
+      {Array.isArray(batchDetails?.demoVideo) && batchDetails.demoVideo.length > 0 && (
+        <>
+          <div className="w-full max-w-6xl mx-auto mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            {batchDetails?.demoVideo?.map((videoUrl: string, idx: number) => (
+              <div
+                key={idx}
+                className="group cursor-pointer w-full max-w-xs mx-auto bg-gradient-to-br from-orange-50 via-white to-orange-100 border border-orange-200 shadow-lg rounded-2xl overflow-hidden flex flex-col items-center transition-transform hover:-translate-y-1 hover:shadow-2xl"
+                onClick={() => setShowDemoModal({ open: true, index: idx })}
+              >
+                <div className="relative w-full aspect-video bg-black rounded-t-2xl overflow-hidden flex items-center justify-center">
+                  <VideoPlayer url={videoUrl} />
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <span className="bg-black bg-opacity-60 text-white text-4xl rounded-full px-5 py-3 group-hover:bg-orange-500 group-hover:text-white transition">&#9654;</span>
+                  </div>
+                </div>
+                <div className="w-full px-4 py-3 flex flex-col items-center">
+                  <h3 className="text-base sm:text-lg font-semibold text-orange-600 mb-1">Demo Video {idx + 1}</h3>
+                  {/* <p className="text-xs sm:text-sm text-gray-600 text-center">Click to play and watch the demo session for this batch.</p> */}
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Fullscreen modal for selected video */}
+          {showDemoModal.open && showDemoModal.index !== null && (
+            <DemoVideoModal
+              open={true}
+              onClose={() => setShowDemoModal({ open: false, index: null })}
+              videoUrl={batchDetails.demoVideo[showDemoModal.index]}
+            />
+          )}
+        </>
+      )}
+
+
       {/* Only show login/signin popups if user is NOT logged in */}
       {typeof window !== 'undefined' && !localStorage.getItem("authToken") && (
         <>
