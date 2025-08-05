@@ -6,6 +6,8 @@ import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import { X } from "lucide-react";
 import { Button } from "../ui/button";
+import { removeItem, setItem } from "@/lib/storage";
+import { removeCookie, setCookie } from "@/services/cookies";
 
 type Props = {
   isOpen: boolean;
@@ -90,8 +92,9 @@ const Enroll: React.FC<Props> = ({
       batchId: course?.id,
       amount: amount.toFixed(2),
     };
-    document.cookie = `paymentData=${encodeURIComponent(JSON.stringify(paymentData))}; path=/;`;
-    // window.location.href = res?.paymentUrl;
+    setCookie("paymentData", paymentData);
+    setItem("paymentData", JSON.stringify(paymentData));
+    window.location.href = res?.paymentUrl;
     // } else {
     //   freePurchaseCourses(course?.id);
     //   setTimeout(() => {

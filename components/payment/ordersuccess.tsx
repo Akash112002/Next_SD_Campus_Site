@@ -3,19 +3,21 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle } from "lucide-react";
 import Link from "next/link";
+import { getItem } from "@/lib/storage";
 
 export default function OrderSuccess() {
 
+  const paymentData = JSON.parse(getItem("paymentData") as string);
   useEffect(() => {
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', 'conversion', {
         send_to: 'AW-712270860/XsPOCMmuvvwaEIzI0dMC',
-        value: 1.0,
+        value: paymentData?.amount || 0,
         currency: 'INR',
-        transaction_id: '', // Optional: pass your order ID here
+        transaction_id: paymentData?.orderId || '', // Pass order ID from paymentData
       });
     }
-  }, []);
+  }, [paymentData]);
   
   const router = useRouter();
   useEffect(() => {
