@@ -84,12 +84,14 @@ const Enroll: React.FC<Props> = ({
     console.log("dataForGenerate", dataForGenerate);
     const res = await initiateCoursePayment(dataForGenerate);
     console.log("res", res);
-    localStorage.setItem("orderId", res?.orderId);
-
-    // setInitiatePaymnetDetails(res?.data);
-
-    // setVerifyCouponResponse("");
-    window.location.href = res?.paymentUrl;
+    // Store all payment-related data in a cookie
+    const paymentData = {
+      orderId: res?.orderId,
+      batchId: course?.id,
+      amount: amount.toFixed(2),
+    };
+    document.cookie = `paymentData=${encodeURIComponent(JSON.stringify(paymentData))}; path=/;`;
+    // window.location.href = res?.paymentUrl;
     // } else {
     //   freePurchaseCourses(course?.id);
     //   setTimeout(() => {
