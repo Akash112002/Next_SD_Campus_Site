@@ -119,8 +119,8 @@ const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => vo
         /> */}
         {/* VideoPlayer */}
         <VideoPlayer
-              url={videoUrl}
-            />
+          url={videoUrl}
+        />
         {/* <iframe
               src={videoUrl.replace("watch?v=", "embed/")}
               title={"Demo Video"}
@@ -185,12 +185,13 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
               >
                 <Image
                   src={educator.profilePhoto}
-                  width={100}
-                  height={100}
+                  width={160}
+                  height={160}
                   quality={100}
                   alt={educator.FullName}
-                  className="rounded-full object-cover w-[80px] h-[80px] xs:w-[100px] xs:h-[100px] sm:w-[120px] sm:h-[120px] md:w-[160px] md:h-[160px]"
+                  className="rounded-full object-cover w-[100px] h-[100px] sm:w-[120px] sm:h-[150px] md:w-[160px] md:h-[160px]"
                 />
+
               </CardContent>
               <CardFooter className="flex flex-col items-center justify-center p-3 sm:p-4 space-y-1 sm:space-y-2 bg-white rounded-b-2xl">
                 <h3 className="text-base sm:text-lg font-semibold">{educator.FullName}</h3>
