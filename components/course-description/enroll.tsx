@@ -6,6 +6,8 @@ import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import { X } from "lucide-react";
 import { Button } from "../ui/button";
+import { removeItem, setItem } from "@/lib/storage";
+import { removeCookie, setCookie } from "@/services/cookies";
 
 type Props = {
   isOpen: boolean;
@@ -84,11 +86,14 @@ const Enroll: React.FC<Props> = ({
     console.log("dataForGenerate", dataForGenerate);
     const res = await initiateCoursePayment(dataForGenerate);
     console.log("res", res);
-    localStorage.setItem("orderId", res?.orderId);
-
-    // setInitiatePaymnetDetails(res?.data);
-
-    // setVerifyCouponResponse("");
+    // Store all payment-related data in a cookie
+    const paymentData = {
+      orderId: res?.orderId,
+      batchId: course?.id,
+      amount: amount.toFixed(2),
+    };
+    setCookie("paymentData", paymentData);
+    setItem("paymentData", JSON.stringify(paymentData));
     window.location.href = res?.paymentUrl;
     // } else {
     //   freePurchaseCourses(course?.id);
