@@ -188,7 +188,7 @@ export default function SainikSchoolPage({
                     }`}
                 >
                   {validity.month} {validity.month === 5 ? "Days" : "Months"}
-                  <span className="ml-1 text-xs">/ ₹{Math.round(validity.salePrice)}</span>
+                  <span className="ml-1 text-xs">/ ₹{validity.salePrice}</span>
                 </button>
               ))}{
                 batchDetails?.validities && batchDetails.validities.length === 1 && (
