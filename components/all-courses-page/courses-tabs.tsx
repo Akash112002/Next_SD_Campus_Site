@@ -119,12 +119,14 @@ const SchoolEntranceExams = ({
 									alt="Batch"
 									className="w-full rounded-t-[12px] -mt-0.5"
 								/>
-								<hr className="mb-3" />
-								<h4 className="text-gray-500 flex justify-center font-bold ">
-									{`${batch?.batchName}-${batch?.batchId}`.length > 50
-										? `${batch?.batchName}-${batch?.batchId}`.slice(0, 50) + '...'
-										: `${batch?.batchName}-${batch?.batchId}`}
-								</h4>
+							<hr className="mb-3" />
+							{/* Truncate batch name + batch id to 50 chars, show ... if longer, as in HomeClient.tsx */}
+							<h4 className="text-gray-500 flex justify-center font-bold ">
+								{(() => {
+									const nameWithId = `${batch?.batchName}-${batch?.batchId}`;
+									return nameWithId.length > 50 ? nameWithId.slice(0, 50) + '...' : nameWithId;
+								})()}
+							</h4>
 
 								<div className="flex justify-between gap-2 mt-4">
 									<Link

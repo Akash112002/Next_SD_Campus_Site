@@ -81,13 +81,13 @@ const books = [
 export default function StudyResources() {
   return (
     <section className="w-full px-4 sm:px-6 lg:px-10 py-12">
-      <div className="mb-6 text-left text-x md:text-2xl font-semibold -ml-2 md:-ml-0" style={{fontFamily: 'inherit', fontWeight: 600}}>
+      <div className="mb-6 text-left text-x md:text-2xl font-semibold sm:-ml-0 md:-ml-6 mt-0 md:mt-1" style={{fontFamily: 'inherit', fontWeight: 600}}>
         Study Resources for <span className="text-[#FF0000] font-semibold">School Entrance Exam Preparation</span>
       </div>
       
       <Swiper
         modules={[Navigation, Autoplay]}
-        spaceBetween={20}
+        spaceBetween={20} 
         navigation
         autoplay={{
           delay: 3000,
@@ -141,7 +141,7 @@ function BookCard({
   return (
     <Link href={link} target="_blank" className="block group h-full">
       <div
-        className="relative w-full aspect-[3/3.7] overflow-hidden  shadow-md transform transition-transform duration-500 group-hover:scale-105"
+        className="relative w-full aspect-[3/3.7] overflow-hidden  shadow-md transform transition-transform duration-500 group-hover:scale-105 mt-6"
         onMouseEnter={() => setIsFlipped(true)}
         onMouseLeave={() => setIsFlipped(false)}
         onTouchStart={() => setIsFlipped(true)}
@@ -165,11 +165,11 @@ function BookCard({
         />
       </div>
 
-      <div className="mt-4 space-y-2 text-center">
+      <div className="mt-4 space-y-2 text-center cursor-pointer">
         <p className="text-sm sm:text-base font-semibold text-gray-800 line-clamp-2">
-          {title}
+          {title} 
         </p>
-        <Button className="w-full bg-orange-600 text-white hover:bg-orange-700 text-xs sm:text-sm rounded">
+        <Button className="w-full bg-orange-600 text-white hover:bg-orange-700 text-xs sm:text-sm rounded cursor-pointer">
           Buy Now
         </Button>
       </div>

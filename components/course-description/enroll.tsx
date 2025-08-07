@@ -230,12 +230,12 @@ const Enroll: React.FC<Props> = ({
                                 selectedValidity?.salePrice || 0;
 
                               if (couponData.couponType === "percentage") {
-                                discountAmount = Math.round(
+                                discountAmount = (
                                   (basePrice * (couponData.couponValue || 0)) /
                                     100
                                 );
                               } else {
-                                discountAmount = Math.round(
+                                discountAmount = (
                                   couponData.couponValue || 0
                                 );
                               }
@@ -321,7 +321,7 @@ const Enroll: React.FC<Props> = ({
                         }
                         // Ensure discount does not exceed base
                         base = Math.max(0, base - discount);
-                        return Math.round(
+                        return (
                           base + (withBook ? withBookPrice : 0)
                         );
                       })()}
