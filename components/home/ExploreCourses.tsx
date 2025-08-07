@@ -18,14 +18,14 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
 
   return (
     <section className="px-10">
-      <div className="flex flex-row py-4">
+      <div className="flex flex-row py-4 -ml-8">
         <span>
           <Image src={exploreNow} alt="" />
         </span>
         <span>
-          <h1 className="text-2xl py-2 -ml-2 font-semibold">
+          <h2 className="text-2xl md:text-2xl py-2  -ml-2 md:-ml-3 font-semibold">
             Explore <span className="text-primary">courses</span>
-          </h1>
+          </h2>
         </span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">

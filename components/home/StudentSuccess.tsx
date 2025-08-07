@@ -22,7 +22,7 @@ export default function StudentSuccess({
   return (
     <section className="bg-[#FDFBF6] py-8 px-4">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-6 text-xl sm:text-xl md:text-2xl font-semibold flex items-center gap-2 font-sans">
+        <div className="mb-6 sm:text-x md:text-2xl font-semibold flex items-center gap-2 font-sans">
           Our Success{" "}
           <span className="text-primary flex items-center gap-2">
             <BsHeartFill size={20} className="mt-1" /> Stories
