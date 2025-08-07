@@ -62,7 +62,7 @@ function Footer() {
             <h3 className="text-x md:text-lg font-bold mb-4">COMPANY</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#" className="hover:text-orange-600">
+                <Link href="https://www.sdcampus.com/" className="hover:text-orange-600">
                   Home
                 </Link>
               </li>

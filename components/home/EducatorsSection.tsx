@@ -139,7 +139,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
 
   return (
     <section className="py-12 px-4 sm:px-10 bg-[#fffefb]">
-      <h1 className="md:text-3xl sm:text-2xl font-Semibold sm:font-bold mb-4">
+      <h1 className="md:text-3xl font-Semibold sm:font-bold mb-10 -mt-4 ml-2">
         India's top{" "}
         <span className="text-primary relative inline-block">
           Educators

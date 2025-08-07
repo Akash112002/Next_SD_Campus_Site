@@ -30,20 +30,17 @@ function InspiredStudents() {
     "https://static.sdcampus.com/Banner/tuition_dvcsx/web_1745926401.jpg",
   ];
   return (
-    <section className="px-10 py-8">
-       <div className="flex flex-row py-1 mt-3">
-         <h1 className="text-2xl font-semibold">
-           Quality Education.{" "}
-           <span className="text-primary">Record Breaking Results</span>
-         </h1>
-       </div>
-       <div className="text-gray-500 py-2">
+    <section className="px-10 py-1">
+      <div className="mb-7  text-left text-x md:text-2xl font-semibold sm:-ml-5 md:-ml-1 sm:-mt-10 md:-mt-0 " style={{fontFamily: 'inherit', fontWeight: 600}}>
+        Quality Education <span className="text-[#FF0000] font-semibold">Record Breaking Results</span>
+      </div>
+       <div className="text-gray-500 py-0">
          {/* <p>
            Giving wings to a millions dreams,a million more to go
          </p> */}
        </div>
 
-       <Carousel className="rounded-lg shadow-lg">
+       <Carousel className="rounded-lg shadow-lg ">
          <CarouselContent>
            {sliderImages.map((img, index) => (
              <CarouselItem key={index}>

@@ -194,26 +194,34 @@ const HomeClient = () => {
                     key={index}
                     className="w-full rounded-[12px] border border-gray-300 shadow-md p-2 "
                   >
-                    {(batch?.language === "en" && (
-                      <span className="bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-                        English
+                    {/* Top tags row: language left, batch id right */}
+                    <div className="flex justify-between items-center mb-2">
+                      <span className={
+                        batch?.language === "en"
+                          ? "bg-gradient-to-r from-red-600 to-red-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide"
+                          : "bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide"
+                      }>
+                        {batch?.language === "en" ? "English" : "Hinglish"}
                       </span>
-                    )) || (
-                        <span className="bg-gradient-to-r from-green-600 to-green-200 text-[10px] sm:text-xs font-bold px-2 py-1 rounded shadow-md uppercase tracking-wide">
-                          Hinglish
-                        </span>
-                      )}
+                      <span className="bg-blue-900 text-white text-xs font-bold px-2 py-1 shadow-md uppercase tracking-wide">
+                        {batch?.batchId}
+                      </span>
+                    </div>
                     <img
                       src={batch?.banner ?? ""}
                       alt="Batch"
                       className="w-full rounded-t-[12px]"
                     />
                     <hr className="mb-3" />
+                    {/* Truncate batch name + batch id to 50 chars, show ... if longer, as in courses-tabs.tsx */}
                     <h4 className="text-gray-500 flex justify-center font-bold ">
-                      {batch?.batchName}-{batch?.batchId}
+                      {(() => {
+                        const nameWithId = `${batch?.batchName}-${batch?.batchId}`;
+                        return nameWithId.length > 40 ? nameWithId.slice(0, 40) + '...' : nameWithId;
+                      })()}
                     </h4>
 
-                    <div className="flex justify-between gap-2">
+                    <div className="flex justify-between gap-2 mt-3">
                       <Link
                         className="w-full"
                         href={`/${batch?.category?.slug}/${batch?.batchSlug || ''}`}
