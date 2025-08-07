@@ -36,7 +36,7 @@ interface PaidCoursesDetailsProps {
 
 const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   const [activeTab, setActiveTab] = useState<
-    "info" | "lecture" | "doubt" | "quiz"  | "announcement"
+    "info" | "lecture" | "doubt" | "quiz" | "announcement"
   >("info");
   const [showCommentPopup, setShowCommentPopup] = useState(false);
   const [showAskPopup, setShowAskPopup] = useState(false);
@@ -152,7 +152,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     });
   };
 
-  const handleSubmit = async(values: any) => {
+  const handleSubmit = async (values: any) => {
     // Build payload for createDoubt API
     const payload = {
       batchId: lectureDetails?.batchId,
@@ -356,7 +356,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
             <p className="border border-gray-200 mt-4 mb-4" />
           </div>
 
-          {/* Subject Container Grid */}  
+          {/* Subject Container Grid */}
 
           <div className="subject-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 hover:gap-6 transition-all duration-300">
             {/* {subjectDetails?.subjects && subjectDetails?.subjects.length === 0 && (
@@ -418,7 +418,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                       try {
                         const dateObj = new Date(doubt.createdAt);
                         displayDate = dateObj.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-                      } catch {}
+                      } catch { }
                     }
                     return (
                       <div
@@ -464,10 +464,17 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                             <span>Comment</span>
                             <span className="ml-1 text-xs font-semibold">{doubt.comments || 0}</span>
                           </button>
-                          <span className="flex items-center gap-1 text-orange-600 font-semibold bg-white px-3 py-1 rounded-full border border-blue-100 shadow-sm">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" /></svg>
-                            Pending
-                          </span>
+                          {doubt.isResolved ? (
+                            <span className="flex items-center gap-1 text-green-700 font-semibold bg-green-100 px-3 py-1 rounded-full border border-green-200 shadow-sm">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                              Resolved
+                            </span>
+                          ) : (
+                            <span className="flex items-center gap-1 text-orange-600 font-semibold bg-white px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" /></svg>
+                              Pending
+                            </span>
+                          )}
                         </div>
                       </div>
                     );
@@ -548,9 +555,12 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                                 💬 <span>Comment</span>
                               </span>
                             </div>
-                            <span className="flex items-center gap-1 text-orange-600">
-                              ⏳ <span>Pending</span>
-                            </span>
+                            <div
+                              className={`text-sm px-3 py-1 rounded-md font-semibold *:${doubt.isResolved ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-600"}`}
+                            >
+                              {doubt.isResolved ? "Resolved" : "Pending"}
+                            </div>
+
                           </div>
                         </div>
                       </Card>
