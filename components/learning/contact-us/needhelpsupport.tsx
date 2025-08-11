@@ -69,7 +69,7 @@ export default function NeedHelpPage() {
             </div>
             <div className="text-sm">
               {/* <p className="text-gray-700 font-bold text-x">Call Us</p> */}
-              <p className="text-white font-bold text-base cursor-pointer">+91 7428394519</p>
+              <p className="text-white font-bold text-base cursor-pointer">+91 8130700157</p>
             </div>  
           </div>
 

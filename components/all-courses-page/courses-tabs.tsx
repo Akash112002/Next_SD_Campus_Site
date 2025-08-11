@@ -57,7 +57,7 @@ const SchoolEntranceExams = ({
 			<div className="flex flex-nowrap gap-2 sm:gap-4 border-b border-gray-200 mb-4 overflow-x-auto scrollbar-hide w-full">
 				<Link href={`/${matchedCategory?.slug}`}>
 					<Button
-						className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${activeTab === "all"
+						className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm cursor-pointer ${activeTab === "all"
 							? "border-b-2 border-orange-600 bg-orange-500 text-white"
 							: "text-gray-600 bg-white hover:text-white"
 							}`}
@@ -77,7 +77,7 @@ const SchoolEntranceExams = ({
 							key={tab.id}
 						>
 							<Button
-								className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm ${activeTab === tab.slug
+								className={`py-2 px-3 sm:px-4 font-medium text-xs sm:text-sm cursor-pointer ${activeTab === tab.slug
 									? "border-b-2 border-orange-600 bg-orange-500 text-white"
 									: "text-gray-600 bg-white hover:text-white"
 									}`}
