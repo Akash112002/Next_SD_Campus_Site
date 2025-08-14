@@ -8,6 +8,7 @@ import useFetch from "@/hooks/use-fetch";
 import VideoPlayer from "./VideoPlayer";
 import io from "socket.io-client";
 import { getItem, removeItem } from "@/lib/storage";
+import JitsiComponent from "../../custom-video-player/JitsiComponent";
 
 const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3000");
 
@@ -210,6 +211,11 @@ console.log("comment",comment)
           </div>
         </div>
       </div>
+      {/* <div className="content-wrapper bg-white shadow-md p-4 rounded-md">
+        <h2 className="text-xl font-semibold text-gray-800 mb-4">Lecture Details</h2>
+        <JitsiComponent roomName={roomId} userName={name} />
+
+      </div> */}
 
       <div className="mt-8">
         <div className="flex gap-2 sm:gap-6 border-b pb-2 overflow-x-auto scrollbar-hide -mx-2 px-2 sm:mx-0 sm:px-0">
