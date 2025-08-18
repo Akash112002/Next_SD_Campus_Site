@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import { z } from "zod";
 import {
   Select,
@@ -20,7 +21,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import useFetch from "@/hooks/use-fetch";
 import { createCta } from "@/actions/home";
-import { toast as Toast } from 'react-toastify';
+import { toast as Toast } from "react-toastify";
+import { CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import Confetti from "react-confetti";
+
 const formSchema = z.object({
   username: z.string().min(2, {
     message: "Name must be at least 2 characters.",
@@ -52,31 +57,102 @@ function QueryForm() {
   });
 
   const { loading, data: queryFormResponse, fn: fnSubmitQueryForm } = useFetch(createCta);
-  const [ctaMessage, setCtaMessage] = React.useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [countdown, setCountdown] = useState(10);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    setCtaMessage(null);
     const Payload = {
       fullName: values.username,
       phoneNumber: values.mobileNumber,
-      msg: "rtyty",
+      msg: "Demo booking request",
       utm_campaign: "direct_search",
       standard: "",
-      utm_source:
-        "https://www.sdcampus.com/school-entrance-exams/jnv-exam-complete-live-foundation-batch-2025-27-two-year-program-for-class-6th",
+      utm_source: "https://www.sdcampus.com",
       utm_medium: "direct_search",
     };
     await fnSubmitQueryForm(Payload);
   }
 
-
   useEffect(() => {
-    console.log(queryFormResponse);
-    if (queryFormResponse) {
+    if (queryFormResponse?.msg) {
       Toast.dismiss();
-      Toast(queryFormResponse?.msg)
+      Toast(queryFormResponse?.msg);
+      setSuccess(true);
+      setShowConfetti(true);
+      setCountdown(10);
+
+      // stop confetti after 5 seconds
+      setTimeout(() => setShowConfetti(false), 5000);
     }
-  }, [queryFormResponse])
+  }, [queryFormResponse]);
+
+  // countdown + auto reset
+  useEffect(() => {
+    if (success && countdown > 0) {
+      const timer = setTimeout(() => setCountdown((c) => c - 1), 1000);
+      return () => clearTimeout(timer);
+    } else if (success && countdown === 0) {
+      setSuccess(false); // auto-redirect back to form
+    }
+  }, [success, countdown]);
+
+  if (success) {
+    return (
+      <motion.div
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="relative w-full max-w-md mx-auto flex flex-col items-center justify-center text-center bg-white shadow-lg rounded-2xl p-8 space-y-4"
+      >
+        {showConfetti && <Confetti recycle={false} numberOfPieces={300} />}
+
+        <motion.div
+          initial={{ rotate: -20, scale: 0 }}
+          animate={{ rotate: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 120, damping: 12 }}
+        >
+          <CheckCircle className="w-16 h-16 text-green-500" />
+        </motion.div>
+
+        <motion.h2
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="text-3xl font-bold text-gray-800"
+        >
+          Demo Booked!
+        </motion.h2>
+
+        <motion.p
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="text-gray-600"
+        >
+          🎉 Thank you for booking a demo. Our team will contact you shortly.
+        </motion.p>
+
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          className="space-y-2"
+        >
+          <Button
+            onClick={() => setSuccess(false)}
+            className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2 rounded-md shadow-md"
+          >
+            Book Another Demo
+          </Button>
+
+          <p className="text-sm text-gray-500">
+            Redirecting in {countdown}s...
+          </p>
+        </motion.div>
+      </motion.div>
+    );
+  }
 
   return (
     <Form {...form}>
@@ -162,14 +238,8 @@ function QueryForm() {
           className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-md transition cursor-pointer"
           disabled={!!loading}
         >
-          {loading ? 'Booking...' : 'BOOK A DEMO'}
+          {loading ? "Booking..." : "BOOK A DEMO"}
         </Button>
-
-        {ctaMessage && (
-          <div className="w-full text-center mt-2 text-base font-medium text-green-600 bg-green-50 border border-green-200 rounded p-2">
-            {ctaMessage}
-          </div>
-        )}
       </form>
     </Form>
   );

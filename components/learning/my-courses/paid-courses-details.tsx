@@ -22,7 +22,11 @@ import {
   getAnnouncementsByBatch,
   createBatchDoubtComment,
   createDoubt,
+  getDoubt,
+  
+
 } from "@/actions/home";
+
 import { Select } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getMyDoubtApi } from "@/api/Home";
@@ -30,6 +34,8 @@ import { getMyDoubtApi } from "@/api/Home";
 import DoubtsImg from "@/assets/images/my-courses/doubt.png";
 import Image from "next/image";
 import { AskQuestionForm } from "./AskQuestionForm";
+// Removed duplicate import
+
 interface PaidCoursesDetailsProps {
   batchSlug: string;
 }
@@ -68,6 +74,9 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     fn: fetchQuizDetails,
     loading: loadingQuiz,
   } = useFetch(getQuizzDetailsByBatchId);
+
+  console.log("quizDetails:", quizDetails);
+
   const {
     data: batchCommunities,
     fn: fetchBatchCommunities,
@@ -85,11 +94,26 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     loading: creatingDoubt,
   } = useFetch(createDoubt);
 
+  const {
+    data: getDoubtData,
+    fn: fnGetDoubts,
+    loading: loadingGetDoubts,
+  } = useFetch(getDoubt);
+
+  const {
+    data: commentData,
+    fn: fnCreateDoubtsComment,
+    loading: creatingDoubtComment,
+  } = useFetch(createBatchDoubtComment);
+
+
   const [comment, setComment] = useState("");
   const [chatMessages, setChatMessages] = useState<string[]>([]);
   const [selectedMessages, setSelectedMessages] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedDoubtId, setSelectedDoubtId] = useState<string | null>(null);
+
+
 
   useEffect(() => {
     const fetchAll = async () => {
@@ -136,20 +160,57 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   }, [lectureDetails]);
 
   useEffect(() => {
+    const fetchDoubt = async () => {
+      try {
+        if (!selectedDoubtId) return; // avoid undefined
+        await fnGetDoubts({ batchDoubtId: selectedDoubtId });
+      } catch (err) {
+        console.error("Failed to fetch doubt details", err);
+      }
+    };
+
+    fetchDoubt();
+  }, [selectedDoubtId]);
+
+
+  useEffect(() => {
     if (dataCreated) {
       console.log(dataCreated, "docubt creation response");
     }
   }, [dataCreated]);
 
+  // const handleSubmitComment = async () => {
+  //   if (!selectedDoubtId || !comment.trim()) return;
+  //   // Add message to chat box
+  //   setChatMessages((prev) => [...prev, comment]);
+  //   setComment("");
+  //   await fnCreateDoubtsComment({
+  //     batchDoubtId: selectedDoubtId,
+  //     msg: comment,
+  //   });
+  // };
+
   const handleSubmitComment = async () => {
     if (!selectedDoubtId || !comment.trim()) return;
-    // Add message to chat box
-    setChatMessages((prev) => [...prev, comment]);
-    setComment("");
-    await fnCreateDoubts({
-      batchDoubtId: selectedDoubtId,
-      msg: comment,
-    });
+
+    setLoading(true);
+    try {
+      // Call API to add the comment
+      await fnCreateDoubtsComment({
+        batchDoubtId: selectedDoubtId,
+        msg: comment,
+      });
+
+      // Clear input
+      setComment("");
+
+      // Refresh chat list from backend after successful post
+      await fnGetDoubts({ batchDoubtId: selectedDoubtId });
+    } catch (err) {
+      console.error("Failed to add comment", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleSubmit = async (values: any) => {
@@ -184,6 +245,9 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   console.log(quizDetails, "quizDetails");
   console.log(batchCommunities, "batchCommunities");
   console.log(myDoubts, "My Doubts");
+  console.log("quizDetails.data:", quizDetails?.data);
+
+
 
   const [showQuizPopup, setShowQuizPopup] = useState(false);
   const [selectedQuiz, setSelectedQuiz] = useState<any>(null);
@@ -209,6 +273,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
     "quiz",
     "announcement",
   ];
+
   return (
     <div className="p-4 space-y-6">
       {/* Heading */}
@@ -626,26 +691,30 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                   </div>
                 )}
                 <div className="flex-1 overflow-y-auto px-8 py-6 bg-gradient-to-br from-white via-gray-50 to-white rounded-xl" id="chat-messages">
-                  {chatMessages.length === 0 && (
+                  {loadingGetDoubts && (
+                    <div className="text-center text-gray-400 text-sm">Loading comments...</div>
+                  )}
+
+                  {!loadingGetDoubts && getDoubtData?.comments?.length === 0 && (
                     <div className="text-center text-gray-400 text-sm">No comments yet. Be the first one to comment.</div>
                   )}
-                  {chatMessages.map((msg, idx) => (
-                    <div
-                      key={idx}
-                      className={`flex items-end mb-2 justify-center group cursor-pointer select-none ${selectedMessages.includes(idx) ? 'ring-2 ring-blue-400 bg-blue-50' : ''}`}
-                      onClick={() => {
-                        setSelectedMessages(selected =>
-                          selected.includes(idx)
-                            ? selected.filter(i => i !== idx)
-                            : [...selected, idx]
-                        );
-                      }}
-                    >
-                      <div className="flex flex-col items-center relative w-full">
-                        <div className="bg-white text-gray-700 px-5 py-3 rounded-xl max-w-md text-base shadow border border-gray-200">
-                          {msg}
-                        </div>
-                        <span className="text-xs text-gray-400 mt-1">You</span>
+                  {getDoubtData?.comments?.map((c: any) => (
+                    <div key={c.commentId} className="flex items-start gap-3 mb-3">
+                      <img
+                        src={c.user?.profilePhoto || "/default-avatar.png"}
+                        alt={c.user?.name}
+                        className="w-10 h-10 rounded-full"
+                      />
+                      <div className="bg-white px-4 py-3 rounded-xl shadow border border-gray-200 w-full">
+                        <p className="font-medium text-gray-700">
+                          {c.user?.name}{" "}
+                          {c.user?.isVerified && <span className="text-blue-500">✔</span>}
+                        </p>
+                        <p className="text-gray-800">{c.msg}</p>
+                        <p className="text-xs text-gray-500">{c.createdAt}</p>
+                        {c.isMyComment && (
+                          <span className="text-xs text-green-600">Your Comment</span>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -698,82 +767,109 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           <div className="text-center">
             <h1 className="text-3xl font-bold text-gray-800">All Quizzes</h1>
             <p className="text-gray-500 mb-6">
-              Total: {quizDetails?.data?.not_attempted?.length || 0} quizzes
+              Total:{" "}
+              {(quizDetails?.data?.not_attempted?.length || 0) +
+                (quizDetails?.data?.is_attempted?.length || 0)}{" "}
+              quizzes
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {quizDetails?.data?.not_attempted.map(
-              (quiz: any, index: number) => (
-                <Link className="w-full"
-                  href={`/quiz-description/${quiz.id}`}>
-                  <Card
-                    key={index}
-                    className="bg-gradient-to-br from-orange-50 via-white to-white border border-orange-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
-                  >
-                    <div className="p-5 space-y-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold">
-                          📝
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-semibold text-gray-800">
-                            {quiz.quiz_title}
-                          </h3>
-                          <p className="text-sm text-gray-500">
-                            {quiz.no_ques} Questions •{" "}
-                            {quiz.no_ques * quiz.eachQueMarks} Marks
-                          </p>
-                        </div>
-                      </div>
+          {console.log("quizDetails.data:", quizDetails?.data)}
 
-                      <div className="flex justify-between items-center text-sm text-gray-600">
-                        <span>
-                          📅 {new Date(quiz.quiz_created_at).toLocaleDateString()}
-                        </span>
-                        <span className="font-medium">
-                          ⏳ {quiz.time_duration} mins
-                        </span>
-                      </div>
+          {(() => {
+            const attemptedQuizzes = quizDetails?.data?.is_attempted || [];
+            const notAttemptedQuizzes = quizDetails?.data?.not_attempted || [];
+            const allQuizzes = [...attemptedQuizzes, ...notAttemptedQuizzes];
 
-                      <Link href={`/quiz-description/${quiz.id}`} className="w-full">
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {allQuizzes.length > 0 ? (
+                  allQuizzes.map((quiz: any) => (
+                    <Card
+                      key={quiz.id}
+                      className="bg-gradient-to-br from-orange-50 via-white to-white border border-orange-200 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
+                    >
+                      <div className="p-5 space-y-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold">
+                            📝
+                          </div>
+                          <div>
+                            <h3 className="text-lg font-semibold text-gray-800">
+                              {quiz.quiz_title}
+                            </h3>
+                            <p className="text-sm text-gray-500">
+                              {quiz.no_ques} Questions •{" "}
+                              {quiz.no_ques * quiz.eachQueMarks} Marks
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center text-sm text-gray-600">
+                          <span>
+                            📅{" "}
+                            {new Date(quiz.quiz_created_at).toLocaleDateString()}
+                          </span>
+                          <span className="font-medium">
+                            ⏳ {quiz.time_duration} mins
+                          </span>
+                        </div>
+
                         <Button
                           className={`w-full mt-2 cursor-pointer ${quiz.is_attempted
                             ? "bg-green-500 hover:bg-green-600"
-                            : "bg-orange-500 hover:bg-amber-600"} text-white transition`}
+                            : "bg-orange-500 hover:bg-amber-600"
+                            } text-white transition`}
                           disabled={quiz.is_attempted}
+                          onClick={() => {
+                            if (!quiz.is_attempted) {
+                              setSelectedQuiz(quiz);
+                              setShowQuizPopup(true);
+                            }
+                          }}
                         >
                           {quiz.is_attempted ? "View Quiz" : "Start Quiz"}
                         </Button>
-                      </Link>
-                    </div>
-                  </Card>
-                </Link>
-              )
-            )}
-          </div>
+                      </div>
+                    </Card>
+                  ))
+                ) : (
+                  <p>No quizzes available</p>
+                )}
+              </div>
+            );
+          })()}
 
-          {/* Quiz Popup Modal - Only one button centered on white bg */}
-          {showQuizPopup && selectedQuiz && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-white">
-              <Link href={`/quiz-description/${selectedQuiz.id}`}>
-                <Button
-                  className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
-                >
-                  Go Full Screen
-                </Button>
-              </Link>
+          {/* Quiz Popup Modal */}
+          {showQuizPopup && (
+            <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white h-full">
+              <h2 className="text-2xl font-bold mb-4">Get Ready!</h2>
+              <p className="mb-6 text-gray-600">
+                Please switch to fullscreen before starting your quiz.
+              </p>
+              <Button
+                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
+                onClick={() => {
+                  if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen();
+                  }
+                  setShowWeeklyTest(true); // show WeeklyTest component
+                }}
+              >
+                Go Full Screen
+              </Button>
             </div>
           )}
 
-          {/* WeeklyTest Full Screen Overlay */}
-          {/* {showWeeklyTest && (
-            <div className="fixed inset-0 z-[100] bg-white flex items-center justify-center">
-              <WeeklyTestPage />
-            </div>
-          )} */}
+          {/* Render WeeklyTest when user confirms */}
+          {showWeeklyTest && selectedQuiz && (
+            <WeeklyTestPage quizeData={selectedQuiz} onClose={() => setShowWeeklyTest(false)} />
+          )}
+
         </div>
       )}
+
+
 
       {/* Announcement tab */}
 
