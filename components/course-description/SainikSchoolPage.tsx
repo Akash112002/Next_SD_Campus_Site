@@ -259,7 +259,7 @@ export default function SainikSchoolPage({
                   // onClick={() => setShowDemoModal({ open: true, index: idx })}
                 >
                   <div className="relative w-full aspect-video bg-black rounded-t-2xl flex items-center justify-center">
-                    <CustomVideoPlayer url={videoUrl} autoplay={idx === 0} muted={idx === 0}/>
+                    <CustomVideoPlayer url={videoUrl} autoplay={idx === 100} muted={idx === 0}/>
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                       <span className="bg-black bg-opacity-60 text-white text-4xl rounded-full px-5 py-3 group-hover:bg-orange-500 group-hover:text-white transition">&#9654;</span>
                     </div>

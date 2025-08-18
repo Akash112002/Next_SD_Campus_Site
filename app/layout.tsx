@@ -222,7 +222,7 @@ export const metadata: Metadata = {
         "alexaVerifyID": "B2B59D78AE99C8D945049DDDBDBA76FF",
         // Security & Crawling
         "robots": "index, follow",
-        "author": "Your Name / Company",
+        "author": "Atul Yadav",
         "theme-color": "#ffffff",
         "application-name": "SD Campus",
         "mobile-web-app-capable": "yes",
