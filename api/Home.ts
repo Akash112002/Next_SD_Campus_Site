@@ -236,6 +236,18 @@ export const getDoubtApi = async (paramDetails: any) => {
   }
 };
 
+export const deleteDoubtCommentApi = async (paramDetails: any) => {
+  try {
+    const response = await axiosInstance.delete(
+      `user/deleteDoubtComment?commentId=${paramDetails?.commentId}`
+    );
+    return response.data;
+  } catch (error) {
+    console.log("Error deleting comment:", error);
+    throw error;
+  }
+};
+
 
 export const getMyDoubtApi = async (formData: any) => {
   try {
