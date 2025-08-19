@@ -114,19 +114,19 @@ function ExploreCourses({ categoryData }: { categoryData: any }) {
           </CardFooter>
         </Card>
         </Link>
-        <Link href="/tuition-classes" passHref>
+        <Link href="https://test-series.sdcampus.com/" target="_blank" passHref>
         <Card
           className={`hover:shadow-xl bg-[url('../assets/images/home/tuitionai.png')] bg-no-repeat bg-right h-[414px]`}
         >
           <CardHeader>
-            <CardTitle className="text-xl">Tuition Classes</CardTitle>
-            <CardDescription>Class 9th & 10th</CardDescription>
+            <CardTitle className="text-xl">Test Series</CardTitle>
+            <CardDescription>Class 6th & 9th</CardDescription>
           </CardHeader>
           <CardContent className="h-full">
             <div className="flex flex-col w-1/2 gap-2">
-              <Button className="cursor-pointer">CBSE Board</Button>
+              <Button className="cursor-pointer">Sainik</Button>
               <Button className="cursor-pointer" variant="secondary">
-                State Board{" "}
+                JNV{" "}
               </Button>
             </div>
           </CardContent>

@@ -8,6 +8,8 @@ import 'aos/dist/aos.css';
 import { ToastContainer } from 'react-toastify';
 import { GoogleTagManager } from '@next/third-parties/google'
 import Head from 'next/head';
+import { getCanonicalUrl } from "@/lib/canonical";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -39,6 +41,22 @@ export const metadata: Metadata = {
   title: 'SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations',
   description:
     'SD Campus is India’s premier online learning platform. Trusted by thousands of students...',
+  alternates: {
+      canonical: getCanonicalUrl("/"),
+    },
+  authors: [{ name: 'Aruna Yadav', url: 'https://www.sdcampus.com' }, {name: 'Aruna Yadav', url: 'https://aanura.com'}, { name: 'SD Campus', url: 'https://www.sdcampus.com' }, { name: 'SDEmpire', url: 'https://www.sdempire.com' }, { name: 'Atul Yadav', url: 'https://www.sdcampus.com' }],
+  creator: 'Atul Yadav',
+  colorScheme: 'light dark',
+  themeColor: '#ffffff',
+  generator: 'Next.js',
+  metadataBase: new URL('https://www.sdcampus.com'),
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    noarchive: false,
+    nosnippet: false,
+  },
   keywords: ["sainik school preparation", "sainik school", "best sainik school preparation", 
     "sainik school entrance exam", "sainik school entrance exam preparation", "sainik school entrance exam coaching", 
     "sainik school entrance exam online coaching", "sainik school entrance exam online classes", 
@@ -275,7 +293,6 @@ export default async function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
-        <link rel="canonical" href="https://www.sdcampus.com/" />
         <meta name="theme-color" content="#ffffff" />
         <meta name="description" content="SD Campus is India’s premier online learning platform. Trusted by thousands of students..." />
         <meta name="keywords" content="SD Campus, Ed-tech, Online Learning, School Exams, Government Exams, Affordable Education" />

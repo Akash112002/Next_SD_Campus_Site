@@ -49,7 +49,9 @@ import {
   getCategoriesPageApi,
   resendOtpApi,
   createBatchDoubtCommentApi,
-  createMyDoubtApi
+  createMyDoubtApi,
+  getDoubtApi,
+  deleteDoubtCommentApi
 
 } from "@/api/Home";
 
@@ -144,6 +146,12 @@ export async function getAllNotifications() {
   return notificationInfo?.data;
 }
 
+export async function deleteDoubtComment() {
+  const deleteDoubtInfo = await deleteDoubtCommentApi();
+  return deleteDoubtInfo?.data;
+}
+
+
 export async function getBatchDetailsBySlug(paramDetails: any) {
   const batchDetailsInfo = await getBatchDetailsBySlugApi(paramDetails);
   console.log(batchDetailsInfo, "Batch Details Info");
@@ -210,6 +218,11 @@ export async function getMyCoursesByBatch(paramDetails: any) {
 
 export async function createBatchDoubtComment(paramDetails: any) {
   const batchDoubtInfo = await createBatchDoubtCommentApi(paramDetails);
+  return batchDoubtInfo?.data;
+}
+
+export async function getDoubt(paramDetails: any) {
+  const batchDoubtInfo = await getDoubtApi(paramDetails);
   return batchDoubtInfo?.data;
 }
 
