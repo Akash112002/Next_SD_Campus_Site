@@ -154,15 +154,25 @@ export default function Navbar() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
-              <NavigationMenuItem>
+              {/* <NavigationMenuItem> */}
+                 <NavigationMenuItem>
+                <NavigationMenuLink
+                  className={navigationMenuTriggerStyle()}
+                  asChild
+                >
+                  <Link target="_blank" href="https://test-series.sdcampus.com/">
+                     Test Series
+                  </Link>
+                </NavigationMenuLink>
+              {/* </NavigationMenuItem>
                 <NavigationMenuTrigger className="cursor-pointer">
                   Test Series
                 </NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
+                <NavigationMenuContent> */}
+                  {/* <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
                     <div className="text-muted-foreground text-sm p-4 text-center">
                       Coming Soon
-                    </div>
+                    </div> */}
                     {/* {components.map((component) => (
                       <ListItem
                         key={component.title}
@@ -172,8 +182,8 @@ export default function Navbar() {
                         {component.description}
                       </ListItem>
                     ))} */}
-                  </div>
-                </NavigationMenuContent>
+                  {/* </div> */}
+                {/* </NavigationMenuContent> */}
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink

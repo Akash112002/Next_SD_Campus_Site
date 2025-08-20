@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import QuizResultPage from "@/components/learning/quiz/quiz-score";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -12,15 +12,74 @@ import {
   Clock,
 } from "lucide-react";
 
-export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
-  // Example structure: quizeData = { title, description, questions: [{ question, options: [] }], ... }
+import useFetch from "@/hooks/use-fetch";
+import {
+  getQuizzById,
+  getQuestionsByQuizzId
+} from "@/actions/home";
+
+export default function WeeklyTestPage({
+  quizId,
+  onClose
+}: {
+  quizId: any;
+  onClose?: () => void;
+}) 
+ {
+
+  // console.log("WeeklyTestPage rendered with quizId:", quizId);
+  
+  const {
+    data: quizData,
+    fn: fnGetQuiz,
+    loading: creatingQuizLoading,
+  } = useFetch(getQuizzById);
+
+  
+  const {
+    data: quizQuestionsData,
+    fn: fnGetQuizQuestions,
+    loading: quizQuestionsLoading,
+  } = useFetch(getQuestionsByQuizzId);
+
   const [showResultPage, setShowResultPage] = useState(false);
   const [started, setStarted] = useState(false);
-  const [activeQuestion, setActiveQuestion] = useState(0); // 0-based index
+  const [activeQuestion, setActiveQuestion] = useState(0);
   const [showSubmitPopup, setShowSubmitPopup] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState<{ [key: number]: number | null }>({});
 
-  const questions = Array.isArray(quizeData?.questions) ? quizeData.questions : [];
+  
+  useEffect(() => {
+    if (quizId) {
+      // console.log("Fetching quiz data for quizId:", quizId.id);
+      const quizeTestId = { quizzId: quizId.id };
+      // console.log("Calling fnGetQuiz with:", quizeTestId);
+      fnGetQuiz(quizeTestId);
+      fnGetQuizQuestions(quizeTestId); 
+    }   // are call tho dekh lete 
+  }, [quizId]);
+
+  // useEffect(() => {
+  //   if (quizData && quizQuestionsData) {
+  //     // console.log("Quiz data and questions loaded successfully");
+  //     setStarted(false);
+  //     setActiveQuestion(0);
+  //     setSelectedOptions({});
+  //   }
+  // }, [quizData, quizQuestionsData]);
+
+
+  // fallback loader
+  if (creatingQuizLoading || quizQuestionsLoading) {
+    return <div className="p-10 text-center">Loading quiz...</div>;
+  }
+
+  
+  if (!quizData) {
+    return <div className="p-10 text-center text-red-500">No quiz found.</div>;
+  }
+
+  const questions = Array.isArray(quizQuestionsData) ? quizQuestionsData : [];
   const totalQuestions = questions.length;
   const attempted = Object.values(selectedOptions).filter((v) => v !== null && v !== undefined).length;
   const skipped = totalQuestions - attempted;
@@ -28,13 +87,14 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
   if (showResultPage) {
     return <QuizResultPage />;
   }
-  if (!started) {
+
+  if (quizData) {
     return (
       <div className="min-h-screen bg-white flex flex-col">
         {/* Banner */}
         <div className="relative w-full">
           <Image
-            src={quizeData?.banner}
+            src={quizData?.quiz_banner || "/default-banner.jpg"}
             alt="Weekly Test Banner"
             width={1920}
             height={600}
@@ -46,11 +106,11 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         <div className="w-full flex justify-center mt-[-80px] px-4">
           <div className="w-full max-w-6xl bg-white border rounded-xl shadow-md p-6 z-10">
             <h2 className="text-2xl font-semibold mb-2">
-              {quizeData?.title || "Weekly Test"}
+              {quizData?.quiz_title || "Weekly Test"}
             </h2>
             <hr />
             <p className="text-gray-600 mb-4 text-sm leading-relaxed py-4">
-              {quizeData?.description || "This test contains multiple choice questions."}
+              {quizData?.quiz_desc || "This test contains multiple choice questions."}
             </p>
             <hr />
 
@@ -62,11 +122,11 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
               </div>
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <Timer className="w-10 h-10" />
-                <span className="text-black">{quizeData?.duration || "30 Mins"}</span>
+                <span className="text-black">{quizData?.quiz_duration || "30 Mins"}</span>
               </div>
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <AlertTriangle className="w-10 h-10" />
-                <span className="text-black">{quizeData?.negativeMarking ? "Negative Marks" : "No Negative Marking"}</span>
+                <span className="text-black">{quizData?.is_negative ? "Negative Marks" : "No Negative Marking"}</span>
               </div>
             </div>
 
@@ -87,6 +147,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
 
   // Quiz Mode
   const currentQ = questions[activeQuestion];
+
   return (
     <div className="min-h-screen bg-white p-2 max-w-7xl">
       {/* Header */}
@@ -94,7 +155,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         <div className="font-semibold">{totalQuestions} Questions :</div>
         <div className="flex items-center gap-2 text-orange-600">
           <Clock size={18} />
-          <span>{quizeData?.duration || "00:30:00"}</span>
+          <span>{quizData?.quiz_duration || "00:30:00"}</span>
         </div>
       </div>
 
@@ -103,28 +164,18 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         <Button className="p-2" onClick={() => setActiveQuestion((q) => Math.max(0, q - 1))} disabled={activeQuestion === 0}>
           <ChevronLeft />
         </Button>
-        <div
-          className="flex gap-2 justify-center overflow-x-auto whitespace-nowrap w-full"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
+        <div className="flex gap-2 justify-center overflow-x-auto whitespace-nowrap w-full hide-scrollbar">
           {questions.map((_: any, idx: any) => (
             <Button
               key={idx}
               onClick={() => setActiveQuestion(idx)}
-              className={`w-8 h-8 rounded-full text-sm inline-block ${
-                idx === activeQuestion
-                  ? "bg-orange-600 text-white"
-                  : "bg-white border text-black"
-              }`}
+              className={`w-8 h-8 rounded-full text-sm inline-block ${idx === activeQuestion ? "bg-orange-600 text-white" : "bg-white border text-black"
+                }`}
               style={{ minWidth: "2rem" }}
             >
               {idx + 1}
             </Button>
           ))}
-          <style>{`
-            .hide-scrollbar::-webkit-scrollbar { display: none; }
-            .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
-          `}</style>
         </div>
         <Button className="p-2" onClick={() => setActiveQuestion((q) => Math.min(totalQuestions - 1, q + 1))} disabled={activeQuestion === totalQuestions - 1}>
           <ChevronRight />
@@ -140,7 +191,8 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
           {currentQ?.options?.map((option: string, i: number) => (
             <label
               key={i}
-              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer ${selectedOptions[activeQuestion] === i ? "bg-orange-100 border-orange-400" : ""}`}
+              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer ${selectedOptions[activeQuestion] === i ? "bg-orange-100 border-orange-400" : ""
+                }`}
             >
               <input
                 type="radio"
@@ -155,7 +207,10 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
         </div>
 
         <div className="mt-4 text-right">
-          <Button className="text-white text-sm hover:underline cursor-pointer" onClick={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: null }))}>
+          <Button
+            className="text-white text-sm hover:underline cursor-pointer"
+            onClick={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: null }))}
+          >
             Clear Option
           </Button>
         </div>
@@ -195,9 +250,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
       {showSubmitPopup && (
         <div className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50 bg-black/50">
           <div className="bg-white w-[90%] max-w-md rounded-md shadow-lg p-6 text-center">
-            <h2 className="text-lg font-bold mb-4">
-              Are you sure to submit the Quiz?
-            </h2>
+            <h2 className="text-lg font-bold mb-4">Are you sure to submit the Quiz?</h2>
 
             <div className="flex justify-center gap-4 mb-6">
               <div className="text-center">
@@ -221,10 +274,7 @@ export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
             </div>
 
             <div className="flex justify-around items-center text-sm font-medium">
-              <Button
-                className="text-white font-semibold hover:underline"
-                onClick={() => setShowSubmitPopup(false)}
-              >
+              <Button className="text-white font-semibold hover:underline" onClick={() => setShowSubmitPopup(false)}>
                 No
               </Button>
               <Button
