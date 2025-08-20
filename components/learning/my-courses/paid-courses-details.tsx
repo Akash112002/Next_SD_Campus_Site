@@ -864,7 +864,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
 
           {/* Render WeeklyTest when user confirms */}
           {showWeeklyTest && selectedQuiz && (
-            <WeeklyTestPage quizId={selectedQuiz} onClose={() => setShowWeeklyTest(false)} />
+            <WeeklyTestPage quizeData={selectedQuiz} onClose={() => setShowWeeklyTest(false)} />
           )}
 
         </div>
