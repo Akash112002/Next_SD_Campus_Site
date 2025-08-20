@@ -146,8 +146,8 @@ export async function getAllNotifications() {
   return notificationInfo?.data;
 }
 
-export async function deleteDoubtComment() {
-  const deleteDoubtInfo = await deleteDoubtCommentApi();
+export async function deleteDoubtComment(paramDetails: any) {
+  const deleteDoubtInfo = await deleteDoubtCommentApi(paramDetails);
   return deleteDoubtInfo?.data;
 }
 
