@@ -248,7 +248,6 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
   console.log("quizDetails.data:", quizDetails?.data);
 
 
-
   const [showQuizPopup, setShowQuizPopup] = useState(false);
   const [selectedQuiz, setSelectedQuiz] = useState<any>(null);
   const [showWeeklyTest, setShowWeeklyTest] = useState(false);
@@ -774,7 +773,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
             </p>
           </div>
 
-          {console.log("quizDetails.data:", quizDetails?.data)}
+          {/* {console.log("quizDetails.data:", quizDetails?.data)} */}
 
           {(() => {
             const attemptedQuizzes = quizDetails?.data?.is_attempted || [];
@@ -850,14 +849,16 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
               <Button
                 className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
                 onClick={() => {
-                  if (document.documentElement.requestFullscreen) {
-                    document.documentElement.requestFullscreen();
-                  }
-                  setShowWeeklyTest(true); // show WeeklyTest component
+                  // if (document.documentElement.requestFullscreen) {
+                  //   document.documentElement.requestFullscreen();
+                  // }
+                  setShowWeeklyTest((pre)=>!pre); // show WeeklyTest component
                 }}
               >
                 Go Full Screen
               </Button>
+
+                
             </div>
           )}
 
