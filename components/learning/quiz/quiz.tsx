@@ -12,7 +12,12 @@ import {
   Clock,
 } from "lucide-react";
 
-export default function WeeklyTestPage({ quizeData }: { quizeData: any }) {
+type Props = {
+  quizeData: any;
+  onClose: () => void;
+};
+
+export default function WeeklyTestPage({ quizeData, onClose }: Props) {
   // Example structure: quizeData = { title, description, questions: [{ question, options: [] }], ... }
   const [showResultPage, setShowResultPage] = useState(false);
   const [started, setStarted] = useState(false);

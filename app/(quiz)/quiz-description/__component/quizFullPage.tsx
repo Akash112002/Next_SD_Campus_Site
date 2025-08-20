@@ -20,7 +20,7 @@ console.log(quizId)
 
   if (quizLoading) return <div>Loading...</div>;
   if (!quizData) return <div>No quiz found.</div>;
-  return <div><WeeklyTestPage quizeData={quizData} /></div>;
+  return <div><WeeklyTestPage quizeData={quizData} onClose={() => { /* Handle close action */ }} /></div>;
 }
 
 export default QuizFullPage;
