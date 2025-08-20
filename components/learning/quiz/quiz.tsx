@@ -12,36 +12,13 @@ import {
   Clock,
 } from "lucide-react";
 
-import useFetch from "@/hooks/use-fetch";
-import {
-  getQuizzById,
-  getQuestionsByQuizzId
-} from "@/actions/home";
+type Props = {
+  quizeData: any;
+  onClose: () => void;
+};
 
-export default function WeeklyTestPage({
-  quizId,
-  onClose
-}: {
-  quizId: any;
-  onClose?: () => void;
-}) 
- {
-
-  // console.log("WeeklyTestPage rendered with quizId:", quizId);
-  
-  const {
-    data: quizData,
-    fn: fnGetQuiz,
-    loading: creatingQuizLoading,
-  } = useFetch(getQuizzById);
-
-  
-  const {
-    data: quizQuestionsData,
-    fn: fnGetQuizQuestions,
-    loading: quizQuestionsLoading,
-  } = useFetch(getQuestionsByQuizzId);
-
+export default function WeeklyTestPage({ quizeData, onClose }: Props) {
+  // Example structure: quizeData = { title, description, questions: [{ question, options: [] }], ... }
   const [showResultPage, setShowResultPage] = useState(false);
   const [started, setStarted] = useState(false);
   const [activeQuestion, setActiveQuestion] = useState(0);

@@ -6,6 +6,8 @@ import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
 import { X } from "lucide-react";
 import { Button } from "../ui/button";
+import { removeItem, setItem } from "@/lib/storage";
+import { removeCookie, setCookie } from "@/services/cookies";
 
 type Props = {
   isOpen: boolean;
@@ -90,8 +92,9 @@ const Enroll: React.FC<Props> = ({
       batchId: course?.id,
       amount: amount.toFixed(2),
     };
-    document.cookie = `paymentData=${encodeURIComponent(JSON.stringify(paymentData))}; path=/;`;
-    // window.location.href = res?.paymentUrl;
+    setCookie("paymentData", paymentData);
+    setItem("paymentData", JSON.stringify(paymentData));
+    window.location.href = res?.paymentUrl;
     // } else {
     //   freePurchaseCourses(course?.id);
     //   setTimeout(() => {
@@ -227,12 +230,12 @@ const Enroll: React.FC<Props> = ({
                                 selectedValidity?.salePrice || 0;
 
                               if (couponData.couponType === "percentage") {
-                                discountAmount = Math.round(
+                                discountAmount = (
                                   (basePrice * (couponData.couponValue || 0)) /
                                     100
                                 );
                               } else {
-                                discountAmount = Math.round(
+                                discountAmount = (
                                   couponData.couponValue || 0
                                 );
                               }
@@ -318,7 +321,7 @@ const Enroll: React.FC<Props> = ({
                         }
                         // Ensure discount does not exceed base
                         base = Math.max(0, base - discount);
-                        return Math.round(
+                        return (
                           base + (withBook ? withBookPrice : 0)
                         );
                       })()}

@@ -25,7 +25,7 @@ const SchoolEntranceExams = ({
 		(category: any) => category.slug === params.catslug
 	);
 
-	console.log(batchesData, "matched cated khdfjb");
+	// console.log(batchesData, "matched cated khdfjb");
 	const [activeTab, setActiveTab] = useState("all");
 
 	useEffect(() => {

@@ -154,8 +154,28 @@ export default function Navbar() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
 
-              {/* <NavigationMenuItem> */}
-                 <NavigationMenuItem>
+              {/* <NavigationMenuItem>
+                <NavigationMenuTrigger className="cursor-pointer">
+                  Test Series
+                </NavigationMenuTrigger>
+                <NavigationMenuContent> */}
+                  {/* <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
+                    <div className="text-muted-foreground text-sm p-4 text-center">
+                      Coming Soon
+                    </div>
+                    {components.map((component) => (
+                      <ListItem
+                        key={component.title}
+                        title={component.title}
+                        href={component.href}
+                      >
+                        {component.description}
+                      </ListItem>
+                    ))}
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem> */}
+              <NavigationMenuItem>
                 <NavigationMenuLink
                   className={navigationMenuTriggerStyle()}
                   asChild
@@ -164,26 +184,6 @@ export default function Navbar() {
                      Test Series
                   </Link>
                 </NavigationMenuLink>
-              {/* </NavigationMenuItem>
-                <NavigationMenuTrigger className="cursor-pointer">
-                  Test Series
-                </NavigationMenuTrigger>
-                <NavigationMenuContent> */}
-                  {/* <div className="grid w-[100px] gap-2 md:w-[200px] md:grid-cols-2 lg:w-[300px] p-0">
-                    <div className="text-muted-foreground text-sm p-4 text-center">
-                      Coming Soon
-                    </div> */}
-                    {/* {components.map((component) => (
-                      <ListItem
-                        key={component.title}
-                        title={component.title}
-                        href={component.href}
-                      >
-                        {component.description}
-                      </ListItem>
-                    ))} */}
-                  {/* </div> */}
-                {/* </NavigationMenuContent> */}
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuLink

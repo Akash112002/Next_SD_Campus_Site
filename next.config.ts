@@ -6,10 +6,25 @@ const nextConfig: NextConfig = {
       'www.sdcampus.com',
       'static.sdcampus.com',
       'd1mbj426mo5twu.cloudfront.net',
-      'https://www.youtube.com',
+      'www.youtube.com',
       'storage-upschindi.s3.ap-south-1.amazonaws.com'
     ],
   },
+
+  async headers() {
+    return [
+      {
+        source: '/.well-known/assetlinks.json',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'application/json',
+          },
+        ],
+      },
+    ];
+  },
 };
+
 
 export default nextConfig;
