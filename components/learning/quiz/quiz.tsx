@@ -12,13 +12,36 @@ import {
   Clock,
 } from "lucide-react";
 
-type Props = {
-  quizeData: any;
-  onClose: () => void;
-};
+import useFetch from "@/hooks/use-fetch";
+import {
+  getQuizzById,
+  getQuestionsByQuizzId
+} from "@/actions/home";
 
-export default function WeeklyTestPage({ quizeData, onClose }: Props) {
-  // Example structure: quizeData = { title, description, questions: [{ question, options: [] }], ... }
+export default function WeeklyTestPage({
+  quizeData,
+  onClose
+}: {
+  quizeData: any;
+  onClose?: () => void;
+}) 
+ {
+
+  console.log("WeeklyTestPage rendered with quizId:", quizeData);
+  
+  const {
+    data: quizData,
+    fn: fnGetQuiz,
+    loading: creatingQuizLoading,
+  } = useFetch(getQuizzById);
+
+  
+  const {
+    data: quizQuestionsData,
+    fn: fnGetQuizQuestions,
+    loading: quizQuestionsLoading,
+  } = useFetch(getQuestionsByQuizzId);
+
   const [showResultPage, setShowResultPage] = useState(false);
   const [started, setStarted] = useState(false);
   const [activeQuestion, setActiveQuestion] = useState(0);
@@ -28,23 +51,12 @@ export default function WeeklyTestPage({ quizeData, onClose }: Props) {
   
   useEffect(() => {
     if (quizeData) {
-      // console.log("Fetching quiz data for quizId:", quizId.id);
-      const quizeTestId = { quizzId: quizeData.id };
-      // console.log("Calling fnGetQuiz with:", quizeTestId);
-      fnGetQuiz(quizeTestId);
-      fnGetQuizQuestions(quizeTestId); 
-    }   
+      console.log("Fetching quiz data for quizId:", quizeData.id);
+      const quizeId = { id: quizeData.id };
+      fnGetQuiz({ id: quizeData?.id });
+      fnGetQuizQuestions({ quizeData }); 
+    }   // are call tho dekh lete 
   }, [quizeData]);
-
-  // useEffect(() => {
-  //   if (quizData && quizQuestionsData) {
-  //     // console.log("Quiz data and questions loaded successfully");
-  //     setStarted(false);
-  //     setActiveQuestion(0);
-  //     setSelectedOptions({});
-  //   }
-  // }, [quizData, quizQuestionsData]);
-
 
   // fallback loader
   if (creatingQuizLoading || quizQuestionsLoading) {
@@ -52,7 +64,7 @@ export default function WeeklyTestPage({ quizeData, onClose }: Props) {
   }
 
   
-  if (!quizeData) {
+  if (!quizData) {
     return <div className="p-10 text-center text-red-500">No quiz found.</div>;
   }
 
@@ -65,13 +77,13 @@ export default function WeeklyTestPage({ quizeData, onClose }: Props) {
     return <QuizResultPage />;
   }
 
-  if (quizeData) {
+  if (!started) {
     return (
       <div className="min-h-screen bg-white flex flex-col">
         {/* Banner */}
         <div className="relative w-full">
           <Image
-            src={quizeData?.quiz_banner || "/default-banner.jpg"}
+            src={quizData?.quiz_banner || "/default-banner.jpg"}
             alt="Weekly Test Banner"
             width={1920}
             height={600}
@@ -83,11 +95,11 @@ export default function WeeklyTestPage({ quizeData, onClose }: Props) {
         <div className="w-full flex justify-center mt-[-80px] px-4">
           <div className="w-full max-w-6xl bg-white border rounded-xl shadow-md p-6 z-10">
             <h2 className="text-2xl font-semibold mb-2">
-              {quizeData?.quiz_title || "Weekly Test"}
+              {quizData?.quiz_title || "Weekly Test"}
             </h2>
             <hr />
             <p className="text-gray-600 mb-4 text-sm leading-relaxed py-4">
-              {quizeData?.quiz_desc || "This test contains multiple choice questions."}
+              {quizData?.quiz_desc || "This test contains multiple choice questions."}
             </p>
             <hr />
 
@@ -99,11 +111,11 @@ export default function WeeklyTestPage({ quizeData, onClose }: Props) {
               </div>
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <Timer className="w-10 h-10" />
-                <span className="text-black">{quizeData?.quiz_duration || "30 Mins"}</span>
+                <span className="text-black">{quizData?.quiz_duration || "30 Mins"}</span>
               </div>
               <div className="flex items-center gap-2 bg-orange-100 px-4 py-2 rounded-lg text-orange-600 text-sm font-medium">
                 <AlertTriangle className="w-10 h-10" />
-                <span className="text-black">{quizeData?.is_negative ? "Negative Marks" : "No Negative Marking"}</span>
+                <span className="text-black">{quizData?.is_negative ? "Negative Marks" : "No Negative Marking"}</span>
               </div>
             </div>
 
@@ -132,7 +144,7 @@ export default function WeeklyTestPage({ quizeData, onClose }: Props) {
         <div className="font-semibold">{totalQuestions} Questions :</div>
         <div className="flex items-center gap-2 text-orange-600">
           <Clock size={18} />
-          <span>{quizeData?.quiz_duration || "00:30:00"}</span>
+          <span>{quizData?.quiz_duration || "00:30:00"}</span>
         </div>
       </div>
 
