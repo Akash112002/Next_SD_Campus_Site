@@ -178,7 +178,7 @@ export default function SainikSchoolPage({
 
             {/* Validity Tabs */}
             <div className="flex justify-between items-center gap-4 flex-wrap">
-              {batchDetails?.validities && batchDetails.validities.length > 1 && batchDetails?.validities.map((validity: any) => (
+              {/* {batchDetails?.validities && batchDetails.validities.length > 1 && batchDetails?.validities.map((validity: any) => (
                 <button
                   key={validity.month}
                   onClick={() => setSelectedTab(validity.month)}
@@ -200,7 +200,38 @@ export default function SainikSchoolPage({
                     <span className="ml-1 text-xs">{batchDetails.validities[0].month === 24 ? "24 Months" : "Till Exam"}</span>
                   </button>
                 )
-              }
+              } */}
+
+              {batchDetails?.validities && (
+                (batchDetails.validities.length === 4 || batchDetails.validities.length === 1) ? (
+                  // ✅ Case 1: Exactly 4 validities or 1 validity
+                  <button
+                    className="px-4 py-1.5 rounded-full border text-sm font-medium bg-orange-500 text-white"
+                  >
+                    <span className="ml-1 text-xs">
+                      {batchDetails.validities[0].month === 24 ? "24 Months" : "Till Exam"}
+                    </span>
+                  </button>
+                ) : (
+                  // ✅ Case 2: More than 1 validity → map
+                  batchDetails.validities.length > 1 &&
+                  batchDetails.validities.map((validity: any) => (
+                    <button
+                      key={validity.month}
+                      onClick={() => setSelectedTab(validity.month)}
+                      className={`px-4 py-1.5 rounded-full border text-sm font-medium ${
+                        selectedTab === validity.month
+                          ? "bg-orange-500 text-white"
+                          : "text-orange-500 border-orange-500 bg-white hover:bg-orange-100"
+                      }`}
+                    >
+                      {validity.month} {validity.month === 5 ? "Days" : "Months"}
+                      <span className="ml-1 text-xs">/ ₹{validity.salePrice}</span>
+                    </button>
+                  ))
+                )
+              )}
+
 
 
               {/* Enroll Button */}
