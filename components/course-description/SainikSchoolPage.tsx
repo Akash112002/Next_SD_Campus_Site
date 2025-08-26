@@ -135,7 +135,7 @@ export default function SainikSchoolPage({
             </p>
             <p className="text-sm text-gray-600">
               <span className="font-semibold">Targeted for: </span>
-              {batchDetails?.categoryDetails?.tags.join(", ")}
+              {batchDetails?.subCategories[0]?.title}
             </p>
 
             {/* Feature Icons */}

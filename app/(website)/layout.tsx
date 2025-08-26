@@ -11,7 +11,7 @@ function WebsiteLayout({ children }: { children: React.ReactNode }) {
       <FlashNotice />
 
       {/* Header stays below the banner; sticky keeps it visible on scroll */}
-      <div className="sticky top-0 z-40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+      <div className="sticky top-0 z-40 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/50">
         <Header />
       </div>
 
