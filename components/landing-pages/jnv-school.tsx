@@ -192,7 +192,7 @@ export default function JnvSchool() {
             </section>
 
             <section className="max-w-7xl mx-auto px-6 py-12">
-                <StudentSuccess />
+                {/* <StudentSuccess /> */}
             </section>
 
             <section className="max-w-7xl mx-auto px-6 py-12">

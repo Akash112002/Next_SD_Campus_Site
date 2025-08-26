@@ -75,11 +75,11 @@ export default function SainikSchool() {
 
       {/* Other Components Section */}
       <section className="max-w-7xl mx-auto px-6 py-12">
-        <EducatorsSection teachersData={pageData?.getAllStaff?.data}/>
+        {/* <EducatorsSection teachersData={pageData?.getAllStaff?.data}/> */}
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-12">
-        <StudentSuccess />
+        {/* <StudentSuccess /> */}
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-12">
