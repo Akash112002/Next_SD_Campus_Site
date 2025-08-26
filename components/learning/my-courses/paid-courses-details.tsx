@@ -842,21 +842,28 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           {/* Quiz Popup Modal */}
           {showQuizPopup && (
             <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white h-full">
-              <h2 className="text-2xl font-bold mb-4">Get Ready!</h2>
-              <p className="mb-6 text-gray-600">
-                Please switch to fullscreen before starting your quiz.
-              </p>
-              <Button
-                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
-                onClick={() => {
-                  // if (document.documentElement.requestFullscreen) {
-                  //   document.documentElement.requestFullscreen();
-                  // }
-                  setShowWeeklyTest((pre)=>!pre); // show WeeklyTest component
-                }}
-              >
-                Go Full Screen
-              </Button>
+               {showWeeklyTest && selectedQuiz ? (
+                  // <p>hdfivdbdkv dfk</p>
+                  <WeeklyTestPage quizeData={selectedQuiz} onClose={() => setShowWeeklyTest(false)} />
+                ) : (
+                  <>
+                    <h2 className="text-2xl font-bold mb-4">Get Ready!</h2>
+                    <p className="mb-6 text-gray-600">
+                      Please switch to fullscreen before starting your quiz.
+                    </p>
+                    <Button
+                      className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
+                      onClick={() => {
+                        // if (document.documentElement.requestFullscreen) {
+                        //   document.documentElement.requestFullscreen();
+                        // }
+                        setShowWeeklyTest((pre) => !pre); // show WeeklyTest component
+                      }}
+                    >
+                      Go Full Screen
+                    </Button>
+                  </>
+                )}
 
                 
             </div>
