@@ -51,10 +51,10 @@ export default function WeeklyTestPage({
   
   useEffect(() => {
     if (quizeData) {
-      console.log("Fetching quiz data for quizId:", quizeData.id);
-      const quizeId = { id: quizeData.id };
-      fnGetQuiz({ id: quizeData?.id });
-      fnGetQuizQuestions({ quizeData }); 
+      // console.log("Fetching quiz data for quizId:", quizeData.id);
+      const quizeParams = { quizzId: quizeData.id };
+      fnGetQuiz(quizeParams);
+      fnGetQuizQuestions(quizeParams); 
     }   // are call tho dekh lete 
   }, [quizeData]);
 
@@ -79,7 +79,7 @@ export default function WeeklyTestPage({
 
   if (!started) {
     return (
-      <div className="min-h-screen bg-white flex flex-col">
+      <div className="min-h-screen bg-white flex flex-col scroll-auto">
         {/* Banner */}
         <div className="relative w-full">
           <Image
@@ -136,6 +136,7 @@ export default function WeeklyTestPage({
 
   // Quiz Mode
   const currentQ = questions[activeQuestion];
+  // console.log("Current Question:", currentQ);
 
   return (
     <div className="min-h-screen bg-white p-2 max-w-7xl">
@@ -174,25 +175,70 @@ export default function WeeklyTestPage({
       {/* Question Body */}
       <div className="p-6 text-center max-w-5xl mx-auto">
         <h2 className="font-semibold text-lg mb-10">
-          {currentQ?.question || "No question"}
+          {currentQ?.question_title?.e || "No question"}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto text-left">
-          {currentQ?.options?.map((option: string, i: number) => (
-            <label
-              key={i}
-              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer ${selectedOptions[activeQuestion] === i ? "bg-orange-100 border-orange-400" : ""
+          <label
+              key={currentQ?.option1?._id}
+              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer 
                 }`}
             >
               <input
                 type="radio"
                 name={`question-${activeQuestion}`}
                 className="accent-orange-600"
-                checked={selectedOptions[activeQuestion] === i}
-                onChange={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: i }))}
+                // checked={selectedOptions[activeQuestion] === i}
+                // onChange={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: i }))}
               />
-              {option}
+              {currentQ?.option1?.e}
             </label>
-          ))}
+
+            <label
+              key={currentQ?.option2?._id}
+              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer 
+                }`}
+            >
+              <input
+                type="radio"
+                name={`question-${activeQuestion}`}
+                className="accent-orange-600"
+                // checked={selectedOptions[activeQuestion] === i}
+                // onChange={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: i }))}
+              />
+              {currentQ?.option2?.e}
+            </label>
+
+            <label
+              key={currentQ?.option3?._id}
+              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer 
+                }`}
+            >
+              <input
+                type="radio"
+                name={`question-${activeQuestion}`}
+                className="accent-orange-600"
+                // checked={selectedOptions[activeQuestion] === i}
+                // onChange={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: i }))}
+              />
+              {currentQ?.option3?.e}
+            </label>
+
+            <label
+              key={currentQ?.option4?._id}
+              className={`flex items-center gap-2 p-4 border rounded-md hover:bg-gray-50 cursor-pointer 
+                }`}
+            >
+              <input
+                type="radio"
+                name={`question-${activeQuestion}`}
+                className="accent-orange-600"
+                // checked={selectedOptions[activeQuestion] === i}
+                // onChange={() => setSelectedOptions((prev) => ({ ...prev, [activeQuestion]: i }))}
+              />
+              {currentQ?.option4?.e}
+            </label>
+
+
         </div>
 
         <div className="mt-4 text-right">

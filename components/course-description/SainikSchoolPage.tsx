@@ -259,7 +259,7 @@ export default function SainikSchoolPage({
         <div className="md:w-1/2 space-y-2">
           <div className={`flex flex-col gap-6`}>
             <Card>
-              <CardHeader>
+              <CardHeader className="flex flex-col items-center justify-center text-center">
                 <CardTitle className="text-2xl">
                   Book A
                   <span className="text-primary"> Free Demo Session Now</span>

@@ -1,5 +1,6 @@
 import React from "react";
 import Footer from "@/components/Footer";
+import FlashNotice from "@/components/notification-popup/page";
 import { AppSidebar } from "@/components/app-sidebar"
 import { ChartAreaInteractive } from "@/components/chart-area-interactive"
 import { DataTable } from "@/components/data-table"
@@ -18,6 +19,7 @@ function StudentLayout({
 }>) {
   return (
     <ProtectedRoute>
+      <FlashNotice />
       <Header />
       <SidebarProvider
         style={
