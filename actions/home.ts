@@ -51,7 +51,8 @@ import {
   createBatchDoubtCommentApi,
   createMyDoubtApi,
   getDoubtApi,
-  deleteDoubtCommentApi
+  deleteDoubtCommentApi,
+  batchDoubtLikeAndDislikeApi
 
 } from "@/api/Home";
 
@@ -338,6 +339,11 @@ export async function likeOrRemoveLike(paramDetails: any) {
 export async function getPostById(paramDetails: any) {
   const postInfo = await getPostByIdApi(paramDetails);
   return postInfo?.data;
+}
+
+export async function batchDoubtLikeAndDislike(paramDetails: any) {
+  const batchDoubtLikeAndDislikeInfo = await batchDoubtLikeAndDislikeApi(paramDetails);
+  return batchDoubtLikeAndDislikeInfo?.data;
 }
 
 export async function getCommentsByPostId(paramDetails: any) {
