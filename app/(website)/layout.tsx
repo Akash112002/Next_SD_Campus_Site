@@ -3,6 +3,7 @@ import React from "react";
 import Footer from "@/components/Footer";
 import FlashNotice from "@/components/notification-popup/page";
 import Header from "@/components/header";
+import FloatingWidget from "@/components/floating-page/floating";
 
 function WebsiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -20,6 +21,7 @@ function WebsiteLayout({ children }: { children: React.ReactNode }) {
 
       {/* Footer */}
       <Footer />
+      <FloatingWidget />
     </div>
   );
 }
