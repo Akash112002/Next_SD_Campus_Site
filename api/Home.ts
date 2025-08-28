@@ -128,6 +128,16 @@ export const getAllTestimonalApi = async () => {
   }
 };
 
+export const batchDoubtLikeAndDislikeApi = async (likeData: any) => {
+  try {
+    const response = await axiosInstance.post("user/batchDoubtLikeAndDislike", likeData);
+    return response.data;
+  } catch (error) {
+    console.log("Error liking/disliking batch doubt:", error);
+    throw error;
+  }
+};
+
 export const createBatchDoubtCommentApi = async (commentData: any) => {
   try {
     const response = await axiosInstance.post("user/createBatchDoubtComment", commentData);

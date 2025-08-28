@@ -23,7 +23,8 @@ import {
   createBatchDoubtComment,
   createDoubt,
   getDoubt,
-  
+  batchDoubtLikeAndDislike
+
 
 } from "@/actions/home";
 
@@ -49,10 +50,17 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
 
   // Fetch hooks for each API
   const {
+    data: LikeData,
+    fn: fnbatchDoubtLikeAndDislike,
+    loading: loadingLike,
+  } = useFetch(batchDoubtLikeAndDislike);
+
+  const {
     data: lectureDetails,
     fn: fetchLectureDetails,
     loading: loadingLecture,
   } = useFetch(getMyCoursesByBatch);
+
   const {
     data: subjectDetails,
     fn: fetchSubjectDetails,
@@ -512,7 +520,14 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                         </div>
                         {/* Footer - Like, Comment, Pending (centered comment) */}
                         <div className="flex items-center justify-between px-6 py-4 border-t rounded-b-2xl">
-                          <button className="flex items-center gap-1 text-gray-400 hover:text-orange-500 transition font-medium">
+                          <button
+                            onClick={async () => {
+                              if (loadingLike) return; // prevent multiple clicks
+
+                              await batchDoubtLikeAndDislike({ batchDoubtId: doubt.id});
+                            }}
+
+                            className="flex items-center gap-1 text-gray-400 hover:text-orange-500 transition font-medium">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 21.364l-7.682-7.682a4.5 4.5 0 010-6.364z" /></svg>
                             <span>Like</span>
                             <span className="ml-1 text-xs font-semibold">{doubt.likes || 0}</span>
@@ -526,7 +541,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                           >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8h2a2 2 0 012 2v8a2 2 0 01-2 2H7a2 2 0 01-2-2v-8a2 2 0 012-2h2m2-4h4a2 2 0 012 2v2a2 2 0 01-2 2h-4a2 2 0 01-2-2V6a2 2 0 012-2z" /></svg>
                             <span>Comment</span>
-                            <span className="ml-1 text-xs font-semibold">{doubt.comments || 0}</span>
+                            <span className="ml-1 text-xs font-semibold">{doubt?.totalComments || 0}</span>
                           </button>
                           {doubt.isResolved ? (
                             <span className="flex items-center gap-1 text-green-700 font-semibold bg-green-100 px-3 py-1 rounded-full border border-green-200 shadow-sm">
@@ -616,7 +631,7 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
                                   setShowCommentPopup(true);
                                 }}
                               >
-                                💬 <span>Comment</span>
+                                💬 <span>Comment  </span>
                               </span>
                             </div>
                             <div
@@ -842,30 +857,30 @@ const PiadCoursesDetails = ({ batchSlug }: PaidCoursesDetailsProps) => {
           {/* Quiz Popup Modal */}
           {showQuizPopup && (
             <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white h-full">
-               {showWeeklyTest && selectedQuiz ? (
-                  // <p>hdfivdbdkv dfk</p>
-                  <WeeklyTestPage quizeData={selectedQuiz} onClose={() => setShowWeeklyTest(false)} />
-                ) : (
-                  <>
-                    <h2 className="text-2xl font-bold mb-4">Get Ready!</h2>
-                    <p className="mb-6 text-gray-600">
-                      Please switch to fullscreen before starting your quiz.
-                    </p>
-                    <Button
-                      className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
-                      onClick={() => {
-                        // if (document.documentElement.requestFullscreen) {
-                        //   document.documentElement.requestFullscreen();
-                        // }
-                        setShowWeeklyTest((pre) => !pre); // show WeeklyTest component
-                      }}
-                    >
-                      Go Full Screen
-                    </Button>
-                  </>
-                )}
+              {showWeeklyTest && selectedQuiz ? (
+                // <p>hdfivdbdkv dfk</p>
+                <WeeklyTestPage quizeData={selectedQuiz} onClose={() => setShowWeeklyTest(false)} />
+              ) : (
+                <>
+                  <h2 className="text-2xl font-bold mb-4">Get Ready!</h2>
+                  <p className="mb-6 text-gray-600">
+                    Please switch to fullscreen before starting your quiz.
+                  </p>
+                  <Button
+                    className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-xl text-xl font-bold shadow-lg cursor-pointer"
+                    onClick={() => {
+                      // if (document.documentElement.requestFullscreen) {
+                      //   document.documentElement.requestFullscreen();
+                      // }
+                      setShowWeeklyTest((pre) => !pre); // show WeeklyTest component
+                    }}
+                  >
+                    Go Full Screen
+                  </Button>
+                </>
+              )}
 
-                
+
             </div>
           )}
 
