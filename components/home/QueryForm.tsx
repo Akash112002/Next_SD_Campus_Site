@@ -233,13 +233,22 @@ function QueryForm() {
           )}
         />
 
-        <Button
-          type="submit"
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-md transition cursor-pointer"
-          disabled={!!loading}
-        >
-          {loading ? "Booking..." : "BOOK A DEMO"}
-        </Button>
+        <motion.button
+  type="submit"
+  disabled={!!loading}
+  className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-md cursor-pointer"
+  animate={{
+    scale: [1, 1.05, 1],
+    boxShadow: [
+      "0 0 0px rgba(249,115,22,0.8)",
+      "0 0 20px rgba(249,115,22,0.8)",
+      "0 0 0px rgba(249,115,22,0.8)",
+    ],
+  }}
+  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+>
+  {loading ? "Booking..." : "BOOK A DEMO"}
+</motion.button>
       </form>
     </Form>
   );

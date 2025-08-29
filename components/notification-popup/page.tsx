@@ -3,6 +3,36 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
+function Marquee({ children, speed = 40 }: { children: React.ReactNode; speed?: number }) {
+  return (
+    <div style={{
+      overflow: 'hidden',
+      whiteSpace: 'nowrap',
+      width: '100%',
+      position: 'relative',
+      height: '1.5em',
+      display: 'flex',
+      alignItems: 'center',
+    }}>
+      <div
+        style={{
+          display: 'inline-block',
+          whiteSpace: 'nowrap',
+          animation: `marquee ${speed}s linear infinite`,
+        }}
+      >
+        {children}
+      </div>
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(100%); }
+          100% { transform: translateX(-100%); }
+        }
+      `}</style>
+    </div>
+  );
+}
+
 export default function FlashNotice() {
   const [visible, setVisible] = useState(true);
   const [entered, setEntered] = useState(false);
@@ -34,19 +64,20 @@ export default function FlashNotice() {
       ].join(" ")}
     >
       <div className="relative bg-orange-600 text-white px-3 md:px-6 py-3 md:py-4 shadow-md">
-        <p className="text-sm sm:text-base md:text-xl font-semibold md:font-bold tracking-wide text-center leading-snug">
-          Few Seats are Left! Admission for{" "}
-          <span className="underline">Sainik &amp; JNV</span> are closing soon (till
-          31st August 2025),{" "}
-          <a
-            href="https://www.sdcampus.com/school-entrance-exams"
-            className="inline-block font-extrabold text-yellow-300 animate-bounce motion-reduce:animate-none"
-            // Optional: slow the bounce a bit
-            // style={{ animationDuration: "1.5s" }}
-          >
-            Enroll Now
-          </a>
-        </p>
+        <Marquee speed={18}>
+          <span className="text-sm sm:text-base md:text-xl font-semibold md:font-bold tracking-wide text-center leading-snug">
+            Few Seats are Left! Admission for{' '}
+            <span className="underline">Sainik &amp; JNV</span> are closing soon (till
+            31st August 2025),{' '}
+            <a
+              href="https://www.sdcampus.com/school-entrance-exams"
+              className="inline-block font-extrabold text-yellow-300"
+            >
+              Enroll Now
+            </a>
+          </span>
+        </Marquee>
+        {/* Close button */}
 
         <button
           type="button"
