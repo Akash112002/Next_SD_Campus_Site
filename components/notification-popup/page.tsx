@@ -68,7 +68,7 @@ export default function FlashNotice() {
           <span className="text-sm sm:text-base md:text-xl font-semibold md:font-bold tracking-wide text-center leading-snug">
             Few Seats are Left! Admission for{' '}
             <span className="underline">Sainik &amp; JNV</span> are closing soon (till
-            31st August 2025),{' '}
+            10th September 2025),{' '}
             <a
               href="https://www.sdcampus.com/school-entrance-exams"
               className="inline-block font-extrabold text-yellow-300"
@@ -85,7 +85,7 @@ export default function FlashNotice() {
           aria-label="Close flash notice"
           className="absolute right-3 top-3 md:top-1/2 md:-translate-y-1/2 hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5 cursor-pointer" />
         </button>
       </div>
     </div>
