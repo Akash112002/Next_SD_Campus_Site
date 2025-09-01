@@ -58,11 +58,11 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="relative top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container max-w-7xl mx-auto flex h-16 items-center justify-between px-6">
 
         {/* ==== Left side logo ==== */}
-        <Link href="/" className="flex items-center space-x-2">
+        <Link href="/" className="hidden md:flex items-center space-x-2">
           <Image src={logoImage} alt="SD Campus Logo" width={50} height={50} />
         </Link>
 
@@ -143,13 +143,13 @@ export default function Navbar() {
                   asChild
                 >
                   <Link
+                  className="relative flex items-center justify-center bg-gradient-to-r from-orange-400 to-orange-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:bg-gradient-to-l transition-transform duration-300"
+    
                     href="https://test-series.sdcampus.com/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="text-red-600 font-bold blink-fast">
-                      Test Series
-                    </span>
+                    <TestSeriesMenu />
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -177,6 +177,7 @@ export default function Navbar() {
                     className="flex-row gap-2"
                     href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   >
+                    
                     <Image src={CartCheckout} alt="cart" />
                     Books
                   </Link>
@@ -262,11 +263,17 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* ==== Mobile View (sm only) ==== */}
-        <div className="flex md:hidden items-center gap-3">
-          {/* All Courses toggle */}
+
+        {/* ==== Mobile (sm only) ==== */}
+        <div className="md:hidden flex items-center w-full gap-2">
+          {/* Mobile Logo */}
+          <Link href="/" className="flex items-center">
+            <Image src={logoImage} alt="SD Campus Logo" width={32} height={32} className="rounded-md" />
+          </Link>
+
+          {/* All Courses (orange pill) with better spacing */}
           <button
-            className="px-3 py-2 rounded-md text-sm font-semibold bg-muted text-primary flex items-center"
+            className="ml-2 px-3 py-1 rounded-2xl text-[12px] font-semibold bg-orange-600 text-white flex items-center shadow-sm"
             onClick={() =>
               setSubmenuOpen(submenuOpen === "all-courses" ? null : "all-courses")
             }
@@ -278,20 +285,41 @@ export default function Navbar() {
             />
           </button>
 
-          {/* User avatar + Hi User */}
+          {/* Test Series (gift pack design) */}
+          <Link
+            href="https://test-series.sdcampus.com/"
+            target="_blank"
+            className="relative group flex items-center justify-center px-4 py-2 rounded-md bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg hover:scale-105 transition-transform"
+          >
+            {/* <span className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-50 blur-md rounded-md"></span> */}
+            {/* <span className="relative flex items-center gap-2"> */}
+              
+              <img
+                src="/new-badge.svg"
+                alt="New Badge"
+                className="absolute top-0 left-0 transform -translate-xl-1/5 -translate-y-1/2 w-6 h-6"
+              />
+              <i className="animation animate-pulse"></i>
+              <span className="text-white text-xs font-bold tracking-wide">
+                Test Series
+              </span>
+            {/* </span> */}
+          </Link>
+
+          {/* push right */}
+          <div className="flex-1" />
+
+          {/* Grey Avatar (click opens menu) */}
           {isLoggedIn && profile ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <div className="flex items-center gap-2 cursor-pointer">
-                  <Avatar className="h-8 w-8">
+                <div className="cursor-pointer">
+                  <Avatar className="h-7 w-7 bg-gray-100">
                     <AvatarImage src={profile?.profilePhoto ?? ""} />
-                    <AvatarFallback>
+                    <AvatarFallback className="text-gray-500">
                       {profile?.name?.charAt(0).toUpperCase() ?? "U"}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="text-sm font-medium">
-                    Hi, {profile?.name?.split(" ")[0] ?? "User"}
-                  </span>
                 </div>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
@@ -315,9 +343,9 @@ export default function Navbar() {
             </DropdownMenu>
           ) : (
             <Link href="/login" passHref>
-              <Button className="bg-orange-600 text-white hover:bg-orange-700 text-xs px-3 py-1">
-                Sign In
-              </Button>
+              <Avatar className="h-7 w-7 bg-gray-100">
+                <AvatarFallback className="text-gray-400">U</AvatarFallback>
+              </Avatar>
             </Link>
           )}
 
@@ -325,54 +353,61 @@ export default function Navbar() {
           <Button
             variant="ghost"
             size="icon"
+            className="h-8 w-8"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Open menu"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
+
+        {/* Mobile All Courses */}
+        {submenuOpen === "all-courses" && (
+          <div className="md:hidden absolute left-0 right-0 top-full z-[70] px-4 pb-4 pt-2 space-y-2 bg-white shadow-lg rounded-b-xl animate-slide-down">
+            {categoryData?.map((cat: any, idx: number) => (
+              <div key={idx}>
+                <Link
+                  href={`/${cat.slug}`}
+                  className="flex justify-between items-center px-3 py-2 rounded-md text-sm font-medium hover:bg-muted"
+                  onClick={() => {
+                    setIsOpen(false);
+                    setSubmenuOpen(null);
+                  }}
+                >
+                  {cat.name}
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+                {cat.subCategories?.length > 0 && (
+                  <div className="ml-6 space-y-1">
+                    {cat.subCategories.map((sub: any, subIdx: number) => (
+                      <Link
+                        key={subIdx}
+                        href={`/${cat.slug}/${sub.slug}`}
+                        className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
+                        onClick={() => {
+                          setIsOpen(false);
+                          setSubmenuOpen(null);
+                        }}
+                      >
+                        {sub.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Mobile other menus */}
+        {isOpen && (
+          <div className="md:hidden absolute left-0 right-0 top-full z-[60] px-4 pb-4 pt-2 space-y-2 bg-white shadow-lg rounded-b-xl animate-slide-down">
+            <Link href="https://blog.sdcampus.com/" target="_blank" className="block px-3 py-2 text-sm hover:bg-muted">Blogs</Link>
+            <Link href="https://sdpublication.com/" target="_blank" className="block px-3 py-2 text-sm hover:bg-muted">Books</Link>
+            <Link href="/about" className="block px-3 py-2 text-sm hover:bg-muted">About Us</Link>
+          </div>
+        )}
       </div>
-
-      {/* Mobile All Courses */}
-      {submenuOpen === "all-courses" && (
-        <div className="md:hidden px-4 pb-4 pt-2 space-y-2 bg-muted animate-slide-down">
-          {categoryData?.map((cat: any, idx: number) => (
-            <div key={idx}>
-              <Link
-                href={`/${cat.slug}`}
-                className="flex justify-between items-center px-3 py-2 rounded-md text-sm font-medium hover:bg-accent"
-                onClick={() => setIsOpen(false)}
-              >
-                {cat.name}
-                <ChevronRight className="w-4 h-4" />
-              </Link>
-              {cat.subCategories?.length > 0 && (
-                <div className="ml-6 space-y-1">
-                  {cat.subCategories.map((sub: any, subIdx: number) => (
-                    <Link
-                      key={subIdx}
-                      href={`/${cat.slug}/${sub.slug}`}
-                      className="block px-3 py-2 rounded-md text-sm hover:bg-muted"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {sub.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Mobile other menus */}
-      {isOpen && (
-        <div className="md:hidden px-4 pb-4 pt-2 space-y-2 animate-slide-down">
-          <Link href="https://test-series.sdcampus.com/" target="_blank" className="block px-3 py-2 text-sm hover:bg-muted">Test Series</Link>
-          <Link href="https://blog.sdcampus.com/" target="_blank" className="block px-3 py-2 text-sm hover:bg-muted">Blogs</Link>
-          <Link href="https://sdpublication.com/" target="_blank" className="block px-3 py-2 text-sm hover:bg-muted">Books</Link>
-          <Link href="/about" className="block px-3 py-2 text-sm hover:bg-muted">About Us</Link>
-        </div>
-      )}
     </header>
   );
 }
@@ -403,3 +438,21 @@ function ListItem({
     </div>
   );
 }
+
+const TestSeriesMenu = () => (
+  <button
+    
+  >
+    <img
+      src="/new-badge.svg"
+      alt="New Badge"
+      className="absolute top-0 left-0 transform -translate-xl-1/5 -translate-y-1/2 w-6 h-6"
+    />
+    <i className="animation animate-pulse"></i>
+    <span className="hidden md:block animate-bounce">Test Series</span>
+    <span className="block md:hidden animate-bounce">TS</span>
+    <i className="animation animate-pulse"></i>
+  </button>
+);
+
+export { TestSeriesMenu };
