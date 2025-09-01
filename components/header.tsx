@@ -72,7 +72,7 @@ export default function Navbar() {
             <NavigationMenuList>
               {/* All Courses */}
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="cursor-pointer">
+                <NavigationMenuTrigger className="cursor-pointer bg-orange-600 text-white hover:bg-orange-700 rounded-lg px-4 py-2">
                   All Courses
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
@@ -90,9 +90,8 @@ export default function Navbar() {
                               href={category.slug}
                               title={category?.name ?? ""}
                               icon={true}
-                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${
-                                hoveredCategory === index ? "bg-muted" : ""
-                              }`}
+                              className={`cursor-pointer p-2 hover:p-2 hover:shadow ${hoveredCategory === index ? "bg-muted" : ""
+                                }`}
                             />
                           </div>
                         ))}
@@ -100,9 +99,9 @@ export default function Navbar() {
                     {/* Right: Subcategories */}
                     <div className="row-span-3 min-h-[200px]">
                       {hoveredCategory !== null &&
-                      categoryData &&
-                      categoryData[hoveredCategory]?.subCategories &&
-                      categoryData[hoveredCategory].subCategories.length > 0 ? (
+                        categoryData &&
+                        categoryData[hoveredCategory]?.subCategories &&
+                        categoryData[hoveredCategory].subCategories.length > 0 ? (
                         categoryData[hoveredCategory].subCategories.map(
                           (sub: any, subIdx: number) => (
                             <ListItem
@@ -143,8 +142,14 @@ export default function Navbar() {
                   className={navigationMenuTriggerStyle()}
                   asChild
                 >
-                  <Link target="_blank" href="https://test-series.sdcampus.com/">
-                    Test Series
+                  <Link
+                    href="https://test-series.sdcampus.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="text-red-600 font-bold blink-fast">
+                      Test Series
+                    </span>
                   </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -268,9 +273,8 @@ export default function Navbar() {
           >
             All Courses
             <ChevronRight
-              className={`ml-1 w-4 h-4 transition-transform ${
-                submenuOpen === "all-courses" ? "rotate-90" : ""
-              }`}
+              className={`ml-1 w-4 h-4 transition-transform ${submenuOpen === "all-courses" ? "rotate-90" : ""
+                }`}
             />
           </button>
 
