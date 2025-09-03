@@ -175,31 +175,35 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
       >
         {teachersData.map((educator: any, index: number) => (
           <SwiperSlide key={index}>
-            <Card className="rounded-2xl bg-[#F2F9FF] hover:shadow-xl transition-all duration-300 w-full max-w-xs mx-auto">
+            <Card className="rounded-2xl bg-white hover:shadow-xl transition-all duration-300 w-full max-w-[300px] sm:max-w-xs mx-auto">
               <CardContent
-                className="p-4 sm:p-6 flex flex-col items-center text-center h-[140px] xs:h-[180px] sm:h-[200px]"
+                className="p-4 flex flex-col items-center text-center min-h-[180px] sm:min-h-[200px]"
                 style={{
                   background:
-                    "linear-gradient(180deg, #fef9e6 0%, #fef9e6 50%, white 50%, #F2F9FF 100%)",
+                    "linear-gradient(175deg,  #ffffff 20%, #fef9e6 100%, white 80%, #F2F9FF 80%)",
                 }}
               >
                 <Image
                   src={educator.profilePhoto}
-                  width={160}
-                  height={160}
+                  width={140}
+                  height={140}
                   quality={100}
                   alt={educator.FullName}
-                  className="rounded-full object-cover w-[100px] h-[100px] sm:w-[120px] sm:h-[150px] md:w-[160px] md:h-[160px]"
+                  className="rounded-full object-cover w-[150px] h-[170px] sm:w-[140px] sm:h-[140px] md:w-[160px] md:h-[160px]"
                 />
-
               </CardContent>
+
               <CardFooter className="flex flex-col items-center justify-center p-3 sm:p-4 space-y-1 sm:space-y-2 bg-white rounded-b-2xl">
-                <h3 className="text-base sm:text-lg font-semibold">{educator.FullName}</h3>
-                <p className="text-xs sm:text-sm text-red-500 font-medium">{educator.subject[0]}</p>
+                <h3 className="text-base sm:text-lg md:text-xl font-semibold text-center">
+                  {educator.FullName}
+                </h3>
+                <p className="text-sm sm:text-base text-red-500 font-medium">
+                  {educator.subject[0]}
+                </p>
                 <Button
                   onClick={() => setSelectedEducator(educator)}
                   variant="outline"
-                  className="rounded-full border border-gray-400 hover:bg-gray-100 cursor-pointer px-4 py-1 sm:px-6 sm:py-2 text-xs sm:text-base"
+                  className="rounded-full border border-gray-400 hover:bg-gray-100 cursor-pointer px-4 py-1.5 sm:px-6 sm:py-2 text-sm sm:text-base"
                 >
                   View Details
                 </Button>
@@ -207,6 +211,7 @@ const EducatorsSection = ({ teachersData }: { teachersData: any }) => {
             </Card>
           </SwiperSlide>
         ))}
+
       </Swiper>
 
       {/* Modals */}
