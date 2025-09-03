@@ -17,13 +17,13 @@ function Footer() {
   return (
     <footer className="bg-(--footer-bg-color)  text-gray-600  py-12 xl:px-20 lg:px-20 md:10 w-full">
       <div className="lg:px-18 xl:px-18 md:px-5 sm:px-10">
+        <h3 className="text-x md:text-2xl font-semibold ml-4">Scan The QR Code To</h3>
+            <h3 className="text-x md:text-xl text-primary font-semibold ml-4 -mb-5 md:-mb-5">
+              Download Our App
+            </h3>
         {/* QR Code and App Download Section */}
         <div className="w-full flex sm:flex-col lg:flex-row md:flex-row items-end gap-0">
           <div className="w-full">
-            <h3 className="text-xl md:text-2xl font-semibold ml-4">Scan The QR Code To</h3>
-            <h3 className="text-xl text-primary font-semibold ml-4">
-              Download Our App
-            </h3>
 
             <div className="flex flex-col gap-3 mt-3 w-full">
               <div className="ml-4">
