@@ -28,7 +28,7 @@ import Confetti from "react-confetti";
 
 const formSchema = z.object({
   username: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
+    // message: "Name must be at least 2 characters.",
   }),
   course: z.string({
     required_error: "Please select a course.",
