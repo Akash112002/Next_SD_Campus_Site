@@ -146,7 +146,7 @@ export default function Navbar() {
                   asChild
                 >
                   <Link
-                    className="relative flex items-center justify-center bg-gradient-to-r from-orange-400 to-orange-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:bg-gradient-to-l transition-transform duration-300"
+                    className="relative flex items-center justify-center"
 
                     href="https://test-series.sdcampus.com/"
                     target="_blank"
@@ -289,25 +289,20 @@ export default function Navbar() {
           </button>
 
           {/* Test Series (gift pack design) */}
+          {/* Test Series (with NEW badge) */}
           <Link
             href="https://test-series.sdcampus.com/"
             target="_blank"
-            className="relative group flex items-center justify-center px-2 py-2 rounded-md bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg hover:scale-105 transition-transform"
+            className="relative"
           >
-            {/* <span className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-50 blur-md rounded-md"></span> */}
-            {/* <span className="relative flex items-center gap-2"> */}
-
-            <img
-              src="/new-badge.svg"
-              alt="New Badge"
-              className="absolute top-0 left-0 transform -translate-xl-1/1 -translate-y-1/2 w-10 h-20"
-            />
-            <i className="animation animate-pulse"></i>
-            <span className="text-white text-xs font-bold tracking-wide animate-bounce">
-              Test Series
+            <span className="relative text-orange-600 text-xs font-bold tracking-wide">
+              <span className="animate-blink">Test Series</span>
+              {/* <span className="absolute -top-3 left-2  bg-red-600 text-white text-[9px] font-bold px-1 rounded-full">
+                NEW
+              </span> */}
             </span>
-            {/* </span> */}
           </Link>
+
 
           {/* push right */}
           <div className="flex-1" />
@@ -450,19 +445,15 @@ function ListItem({
 }
 
 const TestSeriesMenu = () => (
-  <button
+  <span className="relative hidden md:block font-semibold text-orange-600">
+    <span className="animate-blink">Test Series</span>
+    {/* <span className="absolute -top-3.5 -left-4 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+      NEW
+    </span> */}
+  </span>
 
-  >
-    <img
-      src="/new-badge.svg"
-      alt="New Badge"
-      className="absolute top-0 left-0 transform -translate-xl-1/5 -translate-y-1/2 w-6 h-6"
-    />
-    <i className="animation animate-pulse"></i>
-    <span className="hidden md:block animate-bounce">Test Series</span>
-    <span className="block md:hidden animate-bounce">TS</span>
-    <i className="animation animate-pulse"></i>
-  </button>
+
 );
+
 
 export { TestSeriesMenu };
