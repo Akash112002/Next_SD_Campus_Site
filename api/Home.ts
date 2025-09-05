@@ -188,7 +188,7 @@ export const getAllBatchesApi = async (batchDetails: any) => {
   const { categorySlug, subCategorySlug, limit } = { ...batchDetails };
   try {
     const response = await axiosInstance.get(
-      `webContains/getAllBatch esDetails?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}&limit=${limit}`
+      `webContains/getAllBatchesDetails?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}&limit=${limit}`
     );
     return response.data;
   } catch (error) {
