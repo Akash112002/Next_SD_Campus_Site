@@ -723,3 +723,14 @@ export const createCtaApi = async (paramDetails: any) => {
     throw error;
   }
 };
+
+// mypurchaseapi
+export const getMyPurchaseApi = async() =>{
+  try{
+    const response = await axiosInstance.get("webcontains/myPurchase");
+    return response.data;
+  } catch(error){
+    console.log("Please Purchase an Cource:", error);
+    throw error;
+  }
+};
