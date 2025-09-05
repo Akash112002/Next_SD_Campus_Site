@@ -173,11 +173,10 @@ body {
 }
 
 @keyframes blink {
-  50% {
-    opacity: 0;
-  }
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
 }
 
-.blink-fast {
-  animation: blink 0.4s step-start infinite;
+.animate-blink {
+  animation: blink 0.7s infinite; /* adjust speed here */
 }

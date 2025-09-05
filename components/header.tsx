@@ -8,6 +8,8 @@ import {
   X,
   Phone,
   ChevronRight,
+  LogIn,
+  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,6 +26,7 @@ import GooglePlayIconImg from "@/public/gplay-arrow.svg";
 import { getCat } from "@/actions/home";
 import useFetch from "@/hooks/use-fetch";
 import logoImage from "@/public/logo.webp";
+import UserSignIn from "@/assets/images/user-signIn/user.png";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -143,8 +146,8 @@ export default function Navbar() {
                   asChild
                 >
                   <Link
-                  className="relative flex items-center justify-center bg-gradient-to-r from-orange-400 to-orange-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg hover:bg-gradient-to-l transition-transform duration-300"
-    
+                    className="relative flex items-center justify-center"
+
                     href="https://test-series.sdcampus.com/"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -177,7 +180,7 @@ export default function Navbar() {
                     className="flex-row gap-2"
                     href="https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   >
-                    
+
                     <Image src={CartCheckout} alt="cart" />
                     Books
                   </Link>
@@ -226,11 +229,11 @@ export default function Navbar() {
                     <Avatar>
                       <AvatarImage src={profile?.profilePhoto ?? ""} />
                       <AvatarFallback>
-                        {profile?.name?.charAt(0).toUpperCase() ?? "U"}
+                        {profile?.name?.charAt(0).toUpperCase() ?? ""}
                       </AvatarFallback>
                     </Avatar>
                     <span className="font-medium text-sm text-gray-800">
-                      Hi, {profile?.name?.split(" ")[0] ?? "User"}
+                      Hi, {profile?.name?.split(" ")[0] ?? ""}
                     </span>
                   </div>
                 </DropdownMenuTrigger>
@@ -286,25 +289,20 @@ export default function Navbar() {
           </button>
 
           {/* Test Series (gift pack design) */}
+          {/* Test Series (with NEW badge) */}
           <Link
             href="https://test-series.sdcampus.com/"
             target="_blank"
-            className="relative group flex items-center justify-center px-4 py-2 rounded-md bg-gradient-to-r from-purple-500 to-pink-500 shadow-lg hover:scale-105 transition-transform"
+            className="relative"
           >
-            {/* <span className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 opacity-50 blur-md rounded-md"></span> */}
-            {/* <span className="relative flex items-center gap-2"> */}
-              
-              <img
-                src="/new-badge.svg"
-                alt="New Badge"
-                className="absolute top-0 left-0 transform -translate-xl-1/5 -translate-y-1/2 w-6 h-6"
-              />
-              <i className="animation animate-pulse"></i>
-              <span className="text-white text-xs font-bold tracking-wide">
-                Test Series
-              </span>
-            {/* </span> */}
+            <span className="relative text-orange-600 text-xs font-bold tracking-wide">
+              <span className="animate-blink">Test Series</span>
+              {/* <span className="absolute -top-3 left-2  bg-red-600 text-white text-[9px] font-bold px-1 rounded-full">
+                NEW
+              </span> */}
+            </span>
           </Link>
+
 
           {/* push right */}
           <div className="flex-1" />
@@ -317,7 +315,7 @@ export default function Navbar() {
                   <Avatar className="h-7 w-7 bg-gray-100">
                     <AvatarImage src={profile?.profilePhoto ?? ""} />
                     <AvatarFallback className="text-gray-500">
-                      {profile?.name?.charAt(0).toUpperCase() ?? "U"}
+                      {profile?.name?.charAt(0).toUpperCase() ?? ""}
                     </AvatarFallback>
                   </Avatar>
                 </div>
@@ -343,9 +341,16 @@ export default function Navbar() {
             </DropdownMenu>
           ) : (
             <Link href="/login" passHref>
-              <Avatar className="h-7 w-7 bg-gray-100">
+              {/* <Avatar className="h-7 w-7 bg-gray-100">
                 <AvatarFallback className="text-gray-400">U</AvatarFallback>
-              </Avatar>
+              </Avatar> */}
+              <Image
+                src={UserSignIn}
+                alt="Login"
+                width={28}
+                height={28}
+              />
+              {/* <LogIn className="w-7 h-7 -mb-6 text-gray-700" />; */}
             </Link>
           )}
 
@@ -440,19 +445,15 @@ function ListItem({
 }
 
 const TestSeriesMenu = () => (
-  <button
-    
-  >
-    <img
-      src="/new-badge.svg"
-      alt="New Badge"
-      className="absolute top-0 left-0 transform -translate-xl-1/5 -translate-y-1/2 w-6 h-6"
-    />
-    <i className="animation animate-pulse"></i>
-    <span className="hidden md:block animate-bounce">Test Series</span>
-    <span className="block md:hidden animate-bounce">TS</span>
-    <i className="animation animate-pulse"></i>
-  </button>
+  <span className="relative hidden md:block font-semibold text-orange-600">
+    <span className="animate-blink">Test Series</span>
+    {/* <span className="absolute -top-3.5 -left-4 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+      NEW
+    </span> */}
+  </span>
+
+
 );
+
 
 export { TestSeriesMenu };

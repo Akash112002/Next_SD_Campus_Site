@@ -27,22 +27,25 @@ import { motion } from "framer-motion";
 import Confetti from "react-confetti";
 
 const formSchema = z.object({
-  username: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
+  username: z
+  .string({
+    //  required_error: "Name is Required."
+  }).min(1, {
+    message: "Name is Required.",
   }),
   course: z.string({
     required_error: "Please select a course.",
   }),
   mobileNumber: z
-    .string({ required_error: "Mobile Number is Required." })
-    .min(10, {
-      message: "Mobile number must be 10 digits.",
+    .string()
+    .min(1, {
+      message: "Mobile Number is Required.",
     })
     .max(10, {
       message: "Mobile number must be 10 digits.",
     })
     .regex(/^[6-9]\d{9}$/, {
-      message: "Please enter a valid Indian mobile number.",
+      message: "Please enter a valid mobile number.",
     }),
 });
 
