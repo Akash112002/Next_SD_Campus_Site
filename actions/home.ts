@@ -52,7 +52,8 @@ import {
   createMyDoubtApi,
   getDoubtApi,
   deleteDoubtCommentApi,
-  batchDoubtLikeAndDislikeApi
+  batchDoubtLikeAndDislikeApi,
+  getMyPurchaseApi
 
 } from "@/api/Home";
 
@@ -364,4 +365,9 @@ export async function updateIsReadNotification(paramDetails: any) {
 export async function createCta(paramDetails: any) {
   const createCtaInfo = await createCtaApi(paramDetails);
   return createCtaInfo;
+}
+
+export async function getMyPurchase() {
+  const notificationInfo = await getMyPurchaseApi();
+  return notificationInfo?.data;
 }

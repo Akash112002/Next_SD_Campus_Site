@@ -188,7 +188,7 @@ export const getAllBatchesApi = async (batchDetails: any) => {
   const { categorySlug, subCategorySlug, limit } = { ...batchDetails };
   try {
     const response = await axiosInstance.get(
-      `webContains/getAllBatchesDetails?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}&limit=${limit}`
+      `webContains/getAllBatch esDetails?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}&limit=${limit}`
     );
     return response.data;
   } catch (error) {
@@ -720,6 +720,17 @@ export const createCtaApi = async (paramDetails: any) => {
     return response.data;
   } catch (error) {
     console.log("Error while creating Cta :", error);
+    throw error;
+  }
+};
+
+// mypurchaseapi
+export const getMyPurchaseApi = async() =>{
+  try{
+    const response = await axiosInstance.get("webcontains/myPurchase");
+    return response.data;
+  } catch(error){
+    console.log("Please Purchase an Cource:", error);
     throw error;
   }
 };

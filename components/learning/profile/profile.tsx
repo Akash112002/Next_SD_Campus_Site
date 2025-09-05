@@ -82,7 +82,7 @@ export default function ProfilePage() {
 
         {/* Purchases */}
         <Card className="cursor-pointer hover:shadow-md transition">
-          <Link href="/learning/my-purchases">
+          <Link href="/learning/my-purchase">
             <CardContent className="flex items-center justify-between px-6">
               <div className="flex items-center gap-4">
                 <ShoppingBag className="w-6 h-6 text-primary" />
