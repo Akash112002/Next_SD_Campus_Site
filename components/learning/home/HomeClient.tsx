@@ -86,7 +86,7 @@ const HomeClient = () => {
             <div className="p-4">
               {todayLoading ? (
                 <div>Loading...</div>
-              ) : todayClasses.length > 0 ? (
+              ) : todayClasses?.length > 0 ? (
                 <div className="flex flex-wrap gap-6 justify-start">
                   {todayClasses.map((cls: any, idx: number) => {
                     // Calculate duration from starting_time and ending_time if not present
