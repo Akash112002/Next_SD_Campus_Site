@@ -3,7 +3,6 @@ import { EndPoints } from "./constant";
 import { error } from "console";
 import { IconEmpathizeOff } from "@tabler/icons-react";
 import { access } from "fs";
-import { AnyCaaRecord } from "dns";
 
 const CategoryFullPageEndpoints = [
   { name: "getBanner", type: "get", uri: "webContains/getBanner" },
