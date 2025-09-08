@@ -3,6 +3,7 @@ import { EndPoints } from "./constant";
 import { error } from "console";
 import { IconEmpathizeOff } from "@tabler/icons-react";
 import { access } from "fs";
+import { AnyCaaRecord } from "dns";
 
 const CategoryFullPageEndpoints = [
   { name: "getBanner", type: "get", uri: "webContains/getBanner" },
@@ -724,6 +725,29 @@ export const createCtaApi = async (paramDetails: any) => {
   }
 };
 
+
+// export const updateUserInfoApi = async (paramDetails: any) => {
+//   try {
+//     const response = await axiosInstance.put(
+//       "webContains/updateProfile",
+//       paramDetails  
+//     );
+//     return response.data;
+//   } catch (error) {
+//     console.log("User Not Found :", error);
+//     throw error;
+//   }
+// };
+
+
+export const updateUserInfoApi = async (paramDetails: any) => {
+  try {
+    const response = await axiosInstance.put("webContains/updateProfile", paramDetails);
+    return response.data;
+  } catch (error) {
+    console.error("Error updating user info:", error);
+  }
+}
 // mypurchaseapi
 export const getMyPurchaseApi = async() =>{
   try{

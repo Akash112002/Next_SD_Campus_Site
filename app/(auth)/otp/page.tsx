@@ -49,6 +49,7 @@ export default function OTP() {
             email: responseInfo?.email,
             mobile: responseInfo?.mobileNumber ?? "",
             profilePhoto: responseInfo?.profilePhoto ?? "",
+            enrollId: responseInfo?.enrollId ?? "",
           })
         );
       }
