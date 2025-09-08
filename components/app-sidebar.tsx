@@ -40,7 +40,7 @@ const data = {
   navMain: [
     { title: "Home", url: "/learning/home", icon: IconDashboard },
     { title: "My Courses", url: "/learning/my-courses", icon: IconListDetails },
-    { title: "Quick-Learning", url: "#", icon: IconChartBar },
+    { title: "Quick-Learning", url: "/learning/quick-learning", icon: IconChartBar },
     { title: "Test Series", url: "https://exams.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: IconFolder },
     { title: "Exams", url: "#", icon: IconBook2 },
     { title: "Publication", url: "https://sdpublication.com/", icon: IconSpeakerphone },
