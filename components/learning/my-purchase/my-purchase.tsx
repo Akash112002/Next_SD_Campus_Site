@@ -93,9 +93,9 @@ const MyPurchases = () => {
               >
                 View Invoice
               </a>
-               <a
+              <a
                 href={`/learning/my-courses/c/${item?.batchDetails?.batchSlug}`}
-                target="_blank"
+                // target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block bg-orange-600 text-white px-2 py-1 rounded hover:bg-orange-700 transition cursor-pointer"
               >
