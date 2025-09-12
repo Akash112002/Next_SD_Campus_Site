@@ -16,7 +16,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     const storedUser = JSON.parse(getItem("userProfile") as string);
-    console.log(storedUser, "stroed user ");
+    console.log(storedUser, "stroed user "); 
     if (storedUser) {
 
       // const initials = parsed.name?.split(" ").map((n: string) => n[0]).join("").toUpperCase() || "U";

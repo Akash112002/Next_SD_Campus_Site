@@ -74,6 +74,7 @@ const MobilePopup = ({ isOpen, onClose, children }: Props) => {
                 email: responseInfo?.email,
                 mobile: responseInfo?.mobileNumber ?? "",
                 profilePhoto: responseInfo?.profilePhoto ?? "",
+                enrollId:responseInfo?.enrollId ?? "",
               })
             );
           }
