@@ -23,7 +23,8 @@ export default function ProfilePage() {
   });
   var storedUser = JSON.parse(getItem("userProfile") as string);
   useEffect(() => {
-    
+    const storedUser = JSON.parse(getItem("userProfile") as string);
+    console.log(storedUser, "stroed user ");
     if (storedUser) {
       setUser(storedUser);
       setFormData({

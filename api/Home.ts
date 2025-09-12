@@ -758,3 +758,25 @@ export const getMyPurchaseApi = async() =>{
     throw error;
   }
 };
+
+// report api 
+export const postReportApi = async (reportText: string) => {
+  try {
+    const response = await axiosInstance.post("lecture/postReport", { message: reportText });
+    return response.data;
+  } catch (error) {
+    console.log("Report submission failed:", error);
+    throw error;
+  }
+};
+
+// rating api
+export const postRatingApi = async (payload: { rating: number; review: string }) => {
+  try {
+    const response = await axiosInstance.post("lecture/postRating", payload);
+    return response.data;
+  } catch (error) {
+    console.log("Rating submission failed:", error);
+    throw error;
+  }
+};

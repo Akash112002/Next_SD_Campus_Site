@@ -53,8 +53,10 @@ import {
   getDoubtApi,
   deleteDoubtCommentApi,
   batchDoubtLikeAndDislikeApi,
-  updateUserInfoApi,
-  getMyPurchaseApi
+  getMyPurchaseApi,
+  postReportApi,
+  postRatingApi,
+  updateUserInfoApi
 
 } from "@/api/Home";
 
@@ -377,3 +379,14 @@ export async function getMyPurchase() {
   const notificationInfo = await getMyPurchaseApi();
   return notificationInfo?.data;
 }
+
+export async function postReport(reportText: string) {
+  const notificationInfo = await postReportApi(reportText);
+  return notificationInfo?.data;
+}
+
+export async function postRatings(payload: { rating: number; review: string }) {
+  const notificationInfo = await postRatingApi(payload);
+  return notificationInfo?.data;
+}
+
