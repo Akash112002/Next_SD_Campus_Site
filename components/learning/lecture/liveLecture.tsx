@@ -90,9 +90,9 @@ export default function LiveLecture({ params }: { params: any }) {
   }, [lectureId, batchSlug]);
 
   useEffect(() => {
-    if (!lecturesData?.data?.commonName) return;
+    if (!roomId) return;
 
-    socket.emit("create", lecturesData.data.commonName);
+    socket.emit("create", roomId);
 
     const handleReceiveMessage = (
       message: string,
@@ -106,7 +106,8 @@ export default function LiveLecture({ params }: { params: any }) {
         { text: message, name, avatar: userIconUrl, batchName, batchId },
       ]);
     };
-
+    console.log(lecturesData);
+    console.log(roomId);
     // Send joined message once
     setComment("Joined the lecture");
     sendComment();
