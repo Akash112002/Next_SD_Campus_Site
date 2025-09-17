@@ -103,7 +103,7 @@ const VideoModal = ({ videoUrl, onClose }: { videoUrl: string; onClose: () => vo
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center px-2 sm:px-4"
       onClick={handleBackdropClick}
     >
-      <div className="relative w-full max-w-xs sm:max-w-2xl md:w-1/3 aspect-video rounded-2xl shadow-lg">
+      <div className="relative w-full max-w-xs sm:max-w-2xl md:w-1/2 aspect-video rounded-2xl shadow-lg">
         <Button
           onClick={onClose}
           className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10 bg-white text-black rounded-full px-2 sm:px-3 py-1 text-xl sm:text-2xl font-bold hover:bg-gray-200 transition"
