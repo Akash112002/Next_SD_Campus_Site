@@ -68,7 +68,7 @@ export default function FlashNotice() {
           <span className="text-sm sm:text-base md:text-xl font-semibold md:font-bold tracking-wide text-center leading-snug">
             Few Seats are Left! Admission for{' '}
             <span className="underline">Sainik &amp; JNV</span> are closing soon (till
-            20th September 2025),{' '}
+            30th September 2025),{' '}
             <a
               href="https://www.sdcampus.com/school-entrance-exams"
               className="inline-block font-extrabold text-yellow-300"
