@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 function Marquee({ children, speed = 40 }: { children: React.ReactNode; speed?: number }) {
+  const [paused , setPaused] = useState(false);
   return (
-    <div style={{
+    <div
+    onMouseEnter={() => setPaused(true)}
+    onMouseLeave={() => setPaused(false)}
+     style={{
       overflow: 'hidden',
       whiteSpace: 'nowrap',
       width: '100%',
@@ -19,6 +23,7 @@ function Marquee({ children, speed = 40 }: { children: React.ReactNode; speed?: 
           display: 'inline-block',
           whiteSpace: 'nowrap',
           animation: `marquee ${speed}s linear infinite`,
+          animationPlayState: paused? 'paused' : 'running',
         }}
       >
         {children}
