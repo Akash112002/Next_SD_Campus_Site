@@ -21,7 +21,7 @@ export default function OurImpactSection() {
 
           {/* Big Number */}
           <p className="text-yellow-100 text-4xl sm:text-5xl font-black mb-2 tracking-tight z-20 transition-all duration-500 opacity-80 group-hover:-translate-y-6 group-hover:opacity-100 group-hover:text-white text-center">
-            150K+
+            170K+
           </p>
 
           {/* Description */}
