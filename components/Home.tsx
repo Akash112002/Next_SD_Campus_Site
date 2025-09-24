@@ -11,6 +11,7 @@ import StudentSuccess from "./home/StudentSuccess";
 import OurImpactSection from "./home/OurImpactSection";
 import YouTubeSection from "./home/YouTubeSection";
 import AOS from "aos";
+import JNVPopup from "./home/home_popup";
 // import useFetch from "@/hooks/use-fetch";
 // import { getBanner } from "@/actions/home";
 function Home({ bannerData, categoryData, teachersData, testimonalData }: { bannerData: any, categoryData: any, teachersData: any, testimonalData: any }) {
@@ -35,6 +36,7 @@ function Home({ bannerData, categoryData, teachersData, testimonalData }: { bann
 
   return (
     <div className="w-full max-w-7xl mx-auto">
+      <JNVPopup/>
       <Banner bannerData={bannerData} />
       <ExploreCourses categoryData={categoryData} />
       <CourseFearure />

@@ -149,9 +149,9 @@ function QueryForm() {
             Book Another Demo
           </Button>
 
-          <p className="text-sm text-gray-500">
+          {/* <p className="text-sm text-gray-500">
             Redirecting in {countdown}s...
-          </p>
+          </p> */}
         </motion.div>
       </motion.div>
     );

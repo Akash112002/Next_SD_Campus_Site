@@ -8,11 +8,11 @@ function JNVPopup() {
   const [showNotice, setShowNotice] = useState(false);
   const [showForm, setShowForm] = useState(false);
 
-  // Show notice popup after 1 second
+  // Show notice popup after 0.5 second
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowNotice(true);
-    }, 1000);
+    }, 500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -102,7 +102,15 @@ function JNVPopup() {
           animate={{ opacity: 1, scale: 1 }}
           className="fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-black/20 z-50"
         >
-          <div className="bg-white rounded-2xl shadow-lg p-6 w-full max-w-2xl flex flex-col md:flex-row items-center md:items-start gap-6">
+          <div className="relative bg-white rounded-2xl shadow-lg p-6 w-full max-w-2xl flex flex-col md:flex-row items-center md:items-start gap-6">
+            {/* ❌ Close Button */}
+            <button
+              className="absolute top-3 right-3 text-grey-500 hover:text-red-500"
+              onClick={() => setShowForm(false)}
+            >
+              ✖
+            </button>
+
             {/* Left side image */}
             <div className="w-full md:w-1/2 flex justify-center">
               <img
@@ -114,18 +122,9 @@ function JNVPopup() {
 
             {/* Right side form */}
             <div className="w-full md:w-1/2">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl md:text-2xl text-orange-500 font-bold leading-snug">
-                   School Entrance Exam Preparation - JNV & SAINIK
-                </h2>
-
-                <button
-                  className="text-gray-500 hover:text-red-500"
-                  onClick={() => setShowForm(false)}
-                >
-                  ✖
-                </button>
-              </div>
+              <h2 className="text-xl md:text-2xl text-orange-500 font-bold leading-snug mb-4">
+                School Entrance Exam Preparation - JNV & SAINIK
+              </h2>
 
               {/* ✅ Wrapped in container for observer */}
               <div id="query-form-container">
