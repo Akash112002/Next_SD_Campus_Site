@@ -100,33 +100,32 @@ function JNVPopup() {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="fixed inset-0 flex items-center justify-center backdrop-blur-sm bg-black/20 z-50"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm px-2 py-4"
         >
-          <div className="relative bg-white rounded-2xl shadow-lg p-6 w-full max-w-2xl flex flex-col md:flex-row items-center md:items-start gap-6">
+          <div className="relative bg-white rounded-2xl mt-6 md:mt-2 mb-5 md:mb-0 shadow-lg w-full max-w-md sm:max-w-xl md:max-w-2xl mx-auto p-4 sm:p-6 flex flex-col sm:flex-row gap-6">
             {/* ❌ Close Button */}
             <button
-              className="absolute top-3 right-3 text-grey-500 hover:text-red-500"
+              className="absolute top-1 right-1 text-gray-500 hover:text-red-500 text-l md:text-xl"
               onClick={() => setShowForm(false)}
+              aria-label="Close"
             >
               ✖
             </button>
 
-            {/* Left side image */}
-            <div className="w-full md:w-1/2 flex justify-center">
+            {/* Left Side Image */}
+            <div className="w-full sm:w-1/2">
               <img
-                src="/BookDemo_.jpg" // place the image in your public folder
+                src="/BookDemo_.jpg"
                 alt="Book Demo"
-                className="rounded-xl shadow-md object-contain max-h-[350px]"
+                className="w-full object-cover rounded-xl shadow-md  sm:-mt-5 md:-mt-0"
               />
             </div>
 
-            {/* Right side form */}
-            <div className="w-full md:w-1/2">
-              <h2 className="text-xl md:text-2xl text-orange-500 font-bold leading-snug mb-4">
+            {/* Right Side Form */}
+            <div className="w-full sm:w-1/2">
+              <h2 className="text-lg sm:text-l md:text-2xl text-orange-500 font-bold leading-snug mb-4 text-center sm:text-left">
                 School Entrance Exam Preparation - JNV & SAINIK
               </h2>
-
-              {/* ✅ Wrapped in container for observer */}
               <div id="query-form-container">
                 <QueryForm />
               </div>

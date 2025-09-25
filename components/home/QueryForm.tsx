@@ -181,7 +181,7 @@ function QueryForm() {
         />
 
         <FormField
-          control={form.control}
+          control={form.control} 
           name="course"
           render={({ field }) => (
             <FormItem>
