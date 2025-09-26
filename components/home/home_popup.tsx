@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import QueryForm from "./QueryForm"; // keep your form code in QueryForm.tsx
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 function JNVPopup() {
   const [showNotice, setShowNotice] = useState(false);
@@ -102,28 +103,29 @@ function JNVPopup() {
           animate={{ opacity: 1, scale: 1 }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm px-2 py-4"
         >
-          <div className="relative bg-white rounded-2xl mt-6 md:mt-2 mb-5 md:mb-0 shadow-lg w-full max-w-md sm:max-w-xl md:max-w-2xl mx-auto p-4 sm:p-6 flex flex-col sm:flex-row gap-6">
-            {/* ❌ Close Button */}
+          {/* Scrollable container for mobile */}
+          <div className="relative bg-white rounded-2xl shadow-lg w-full max-w-md md:max-w-2xl mx-auto p-4 sm:p-6 flex flex-col sm:flex-row gap-6 max-h-[90vh] overflow-y-auto">
+            {/* Close Button */}
             <button
-              className="absolute top-1 right-1 text-gray-500 hover:text-red-500 text-l md:text-xl"
+              className="absolute top-1 right-1 p-1 hover:bg-red-100 text-gray-600 hover:text-red-600 transition-colors font-bold text-4xl"
               onClick={() => setShowForm(false)}
               aria-label="Close"
             >
-              ✖
+              <X className="w-7 h-7" />
             </button>
 
-            {/* Left Side Image */}
-            <div className="w-full sm:w-1/2">
+            {/* Left Side Image (hidden on very small screens if needed) */}
+            <div className="w-full sm:w-1/2 flex-shrink-0 mr-0.5 md:mr-0">
               <img
                 src="/BookDemo_.jpg"
                 alt="Book Demo"
-                className="w-full object-cover rounded-xl shadow-md  sm:-mt-5 md:-mt-0"
+                className="w-full object-cover rounded-xl shadow-md"
               />
             </div>
 
             {/* Right Side Form */}
             <div className="w-full sm:w-1/2">
-              <h2 className="text-lg sm:text-l md:text-2xl text-orange-500 font-bold leading-snug mb-4 text-center sm:text-left">
+              <h2 className="text-lg sm:text-xl md:text-2xl text-orange-500 font-bold leading-snug mb-4 text-center sm:text-left">
                 School Entrance Exam Preparation - JNV & SAINIK
               </h2>
               <div id="query-form-container">
