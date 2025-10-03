@@ -57,19 +57,22 @@ function JNVPopup() {
           <div className="bg-white p-6 rounded-2xl shadow-lg max-w-md w-full text-center space-y-4">
             <h2 className="text-xl font-bold text-gray-800">Dear Students,</h2>
             <p className="text-gray-600">
-              JNV Class 9 Entrance Exam application submission last date has
-              been extended till{" "}
-              <span className="font-semibold">7th October</span>.
+             <span className ="font-semibold"> The Application for the UP Sainik School Entrance Exam is now LIVE{" "}</span>
+              {/* <span className="font-semibold">7th October</span>. */}
             </p>
             <p className="text-red-600 font-medium">
-              👉 Don’t miss this opportunity!
+              Don't miss this golden opportunity to study in India's top Sainik School!
             </p>
+            {/* <div className="bg-white p-6 rounded-2xl shadow-lg max-w-md w-full text-center space-y-4"> */}
+              <span className ="font-semibold"> 📅 Last Date to Apply: 20th October, 5:00 PM{" "}</span><br/>
+              <span className ="font-semibold"> 🕒 With Late Fee of ₹2000: 31st October, 5:00 PM{" "}</span><br/>
+            {/* </div> */}
             <a
-              href="https://cbseitms.nic.in/2025/nvsix_9"
+              href="https://upsainikschool.org/entranceexam2025/public/"
               target="_blank"
               className="text-blue-600 underline"
             >
-              🔗 Apply here
+              🔗 Apply Now
             </a>
 
             <div className="flex justify-center gap-3 mt-4">
