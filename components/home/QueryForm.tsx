@@ -205,7 +205,7 @@ function QueryForm() {
                     JNV School - Class 9
                   </SelectItem>
                   <SelectItem value="tuition-9">
-                    Tuition - Class 9
+                    Tuition - Class 94
                   </SelectItem>
                   <SelectItem value="tuition-10">
                     Tuition - Class 10

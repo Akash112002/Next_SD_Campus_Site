@@ -10,6 +10,7 @@ import { ChevronRight, LogOut, BookOpen, UserCircle, ShoppingBag, Pencil } from 
 import { getItem, removeItem, setItem } from "@/lib/storage";
 import { updateUserProfile } from "@/actions/home";
 import { getMyProfile  } from "@/actions/home";
+// import AdmitCardPopup from "@/components/AdmitCardPopup";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -202,6 +203,10 @@ export default function ProfilePage() {
           </div>
         </DialogContent>
       </Dialog>
+
+       {/* <div>
+      <AdmitCardPopup />
+    </div> */}
     </section>
   );
 }
